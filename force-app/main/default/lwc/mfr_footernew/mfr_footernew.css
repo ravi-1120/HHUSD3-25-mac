@@ -1,0 +1,348 @@
+* {
+  font-family: Invention !important;
+}
+
+.copy {
+    background: #fff;
+    border-top: 1px solid #D8D8D8;
+    padding: 40px 24px 24px 24px;
+    font-family: 'Invention';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
+	height: 110px;
+}
+
+.copy .container {
+    width: auto !important;
+    max-width: none !important;
+    /* height: auto; */
+    color: #333;
+    font-feature-settings: 'liga' off, 'clig' off;
+    font-family: Invention;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 18px;
+    line-height-step: 1px;
+    flex: none;
+    order: 1;
+    align-self: stretch;
+}
+
+/* .copy p {
+    height: 36px;
+} */
+
+/* Optional adjustments if span overrides height */
+.copy p span {
+    /* line-height: 36px; */
+	margin-bottom: 8px;
+    display: inline-block;
+}
+
+.ftr .container {
+	width: auto !important;
+	max-width: none !important;
+}
+
+.ftr {
+	background-color: #fff !important;
+	/* padding: 40px 40px 49.1px 40px !important; */
+	padding: 24px 24px 40px 24px !important;
+	border-top: 4px solid #00857C;
+}
+
+.ftr h3 {
+	font-family: 'Invention';
+	font-style: normal;
+	font-weight: 700;
+	font-size: 36px;
+	margin: 0 0 40px;
+	color: #000;
+	line-height: 45px;
+}
+
+.ftrow {
+	display: flex;
+}
+
+.ftcolhalf {
+	padding-right: 80px;
+}
+
+.ftcolhalf ul {
+	display: block;
+	margin: 0 -15px;
+	padding: 0 0 40px;
+}
+
+.ftcolhalf ul li {
+	padding: 0 12px;
+	display: inline-block;
+	border-right: 1px solid #333333;
+	/* line-height: 15px; */
+}
+
+.ftcolhalf ul li a {
+	font-family: 'Invention';
+	font-style: normal;
+	font-weight: 400;
+	font-size: 16px;
+	line-height: 24px;
+	text-decoration: underline !important;
+	color: #00857C !important;
+}
+
+.ftcolhalf_lst {
+	padding-right: 80px;
+}
+
+.ftcolhalf_lst ul {
+	display: block;
+	margin: 0 -15px;
+	padding: 0 0 30px;
+}
+
+.ftcolhalf_lst ul li {
+	padding: 0 15px;
+	display: inline-block;
+	border-right: none;
+	/* line-height: 15px; */
+}
+
+.ftcolhalf_lst ul li a {
+	font-family: 'Invention';
+	font-style: normal;
+	font-weight: 400;
+	font-size: 16px;
+	line-height: 20px;
+	text-decoration: none !important;
+	color: #00857C !important;
+}
+
+.ftlogos {
+	display: flex;
+}
+
+/*.logol{padding-right: 28px !important;}*/
+.logor img {
+	padding: 0 10px;
+}
+
+.ftcolhalf ul li:nth-child(5) {
+	border: none !important;
+}
+
+.cntbx h6 {
+	font-family: 'Invention';
+	font-style: normal;
+	font-weight: 700;
+	font-size: 18px;
+	color: #000;
+	line-height: 27px;
+}
+
+.cntbx a {
+	color: #00857C !important;
+	/* display: inline-block; */
+	margin: 10px 0 0;
+}
+
+.margin_below {
+	padding-bottom: 8px;
+}
+.content-height {
+	height: 36px;
+}
+
+.logol {
+	padding-right: 80px !important;
+}
+
+.logor img {
+	padding: 0 10px;
+}
+
+.ftlogos {
+	display: flex;
+}
+
+/*.logol img{ max-width:162px ;}*/
+
+.hr.solid {
+	border-top: 3px solid #bbb;
+}
+
+footer {
+	padding: 60px 0 0 !important;
+}
+
+/* .copy {
+	background: #fff;
+} */
+
+.b {
+	text-decoration: none;
+	color: black;
+}
+
+.b:hover {
+	color: black;
+	text-decoration: none;
+}
+
+.hoverstyle:hover {
+	color: black;
+	text-decoration: none;
+}
+
+.hoverstyle {
+	color: black;
+	text-decoration: none;
+}
+
+.cursorcls {
+	cursor: default;
+}
+
+.lione {
+	font-family: 'Invention';
+	font-style: normal;
+	font-weight: 400;
+	font-size: 16px;
+	line-height: 24px;
+	text-decoration: underline !important;
+	color: #00857C !important;
+}
+
+.litwo {
+	font-family: 'Invention';
+	font-style: normal;
+	font-weight: 400;
+	font-size: 16px;
+	line-height: 24px;
+	text-decoration: underline !important;
+	color: #00857C !important;
+	border-right: none !important;
+}
+
+.margin-top {
+	margin-top: 12px;
+}
+
+.paddingleft {
+	padding-left: 12px;
+}
+
+.logotwo {
+	padding-top: 10px;
+}
+
+.ftlogo {
+	width: 125px;
+	height: 40px;
+}
+
+.contcls {
+	margin-bottom: 16px;
+}
+
+.btwo {
+	text-decoration: none;
+}
+
+.phcls {
+	color: #000;
+	margin: 0px;
+	font-family: 'Invention';
+}
+
+.mycontactcls {
+	font-size: 14px;
+	text-decoration: underline !important;
+	color: #00857C !important;
+	font-family: 'Invention';
+	font-style: normal;
+	font-weight: 400;
+}
+
+.br_tag {
+	display: none;
+}
+
+/* For mobile screen added below css  */
+@media only screen and (max-width:767px) {
+	.ftr {
+		padding: 24px !important;
+	}
+
+	.ftrow {
+		display: block;
+	}
+
+	.ftlogos {
+		display: block;
+	}
+
+	.ftcolhalf {
+		padding-right: 0;
+		margin-top: 15px;
+		padding-bottom: 32.1px;
+	}
+
+	.ftcolhalf ul {
+		display: grid;
+	}
+
+	.ftcolhalf ul a li {
+		border: none;
+		margin: 12px 0;
+	}
+
+	.ftcolhalf ul li {
+		border: none;
+	}
+
+	.br_tag {
+		display: block;
+	}
+
+	.logor img {
+		padding-right: 10px;
+		padding-left: 0;
+	}
+
+	.logol {
+		margin-bottom: 30px;
+	}
+
+	.copy {
+		/* margin: 0 24px;	 */
+		height: 140px;
+	}
+
+	.copy .container {
+		height: auto;
+	}
+
+	.ftlogo {
+		margin-top: 24px !important;
+	}
+
+	/* End of Mobile screen CSS */
+
+	.margin-top {
+		margin-top: 0px;
+	}
+
+	.ftcolhalf {
+		margin-top: 0px;
+	}
+
+	.margin-bottom {
+		margin-bottom: 0px !important;
+	}
+
+}

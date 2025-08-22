@@ -1,0 +1,27 @@
+<template>
+    <div class="breadcrumbs">
+        <span class="breadcrumb1" onclick={redirectToHome}> {labels.home} ></span>
+        <!-- <span class="breadcrumb1" onclick={handleBrowseAll}>Browse all ></span> -->
+        <span class="breadcrumb2">{title}</span>
+    </div>
+
+    <div class="breadcrumbs-mobile">
+        <span class="breadcrumb1-mobile" onclick={redirectToHome}> {labels.home} ></span>
+        
+        <span class="breadcrumb2-mobile">Customize</span>
+    </div>
+
+    <div class="slds-m-around_medium temp-bg-color" style="background-color: #F4F4F4;">
+        <iframe src={finalIframeUrl} width="100%" height="888px" style="border:none"></iframe>
+    </div>
+    <div class="mobile-class">
+        <div class="middle-class">
+            <div class="description-class">
+                <div class="information-class">View not available in mobile</div>
+            </div>
+            <div class="button-class">
+                <button class="slds-button slds-button_brand button mob-btn" onclick={redirectToHome}>Back to home</button>
+            </div>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,40 @@
+<template>
+    <div class="container">
+        <div class="infodiv">
+            <div class="subhead">
+                Contract, Financial, and Supply Review
+            </div>
+            <div class="mainhead">
+                Evaluate contract opportunities and discuss pricing and supply inquires.
+            </div>
+            <div class="tilesdiv">
+                <template if:true={configurations}>
+                    <template for:each={configurations} for:item="config">
+                        <div key={config.Id} class="tilesbox">
+                            <div class="tilesicon">
+                                <img src={config.imagelink}/>
+                            </div>
+                            <div class="tilesinfo">
+                                <!-- <p><strong>{config.DeveloperName}</strong></p> -->
+                                <p>{config.MSD_CORE_MFR_Learn_More_info__c}</p>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+                <template if:true={error}>
+                    <p>Error loading configurations</p>
+                </template>
+            </div>
+        </div>
+        <div>
+            <c-m-s-d_-c-o-r-e_-m-f-r_-scheduled_-business_-review></c-m-s-d_-c-o-r-e_-m-f-r_-scheduled_-business_-review>
+        </div> 
+        <div class="maindiv">
+            <div class="">
+            </div>
+            <div >
+                <c-m-s-d_-c-o-r-e_-m-f-r_-learn-more_-appointments></c-m-s-d_-c-o-r-e_-m-f-r_-learn-more_-appointments>
+            </div>
+        </div>
+    </div>
+</template>

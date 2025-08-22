@@ -1,0 +1,308 @@
+<template>
+  <template if:true={showContent}>
+    <template if:true={showTandC}>
+      <div class="tandc-popup">
+        <c-m-s-d_-c-o-r-e_-h-e-q_-tand-c_-customer is-popup="true"
+          onclosepopup={handleClosePopup}></c-m-s-d_-c-o-r-e_-h-e-q_-tand-c_-customer>
+      </div>
+    </template>
+
+    <div class="header-wrapper">
+      <header class="header-container" role="banner">
+        <div class="menu-section-mb" onclick={handleMobileMenu} data-id="mobileMenu" onkeydown={handleKeyEvent}
+          tabindex="0">
+          <template if:true={mobileVersionMenu}>
+            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none" role="presentation">
+              <path
+                d="M3.5 5.5C3.5 4.94772 3.90294 4.5 4.4 4.5H20.6C21.0971 4.5 21.5 4.94772 21.5 5.5C21.5 6.05229 21.0971 6.5 20.6 6.5L4.4 6.5C3.90294 6.5 3.5 6.05229 3.5 5.5Z"
+                fill="#333333" />
+              <path
+                d="M3.5 12.5C3.5 11.9477 3.90294 11.5 4.4 11.5L20.6 11.5C21.0971 11.5 21.5 11.9477 21.5 12.5C21.5 13.0523 21.0971 13.5 20.6 13.5L4.4 13.5C3.90294 13.5 3.5 13.0523 3.5 12.5Z"
+                fill="#333333" />
+              <path
+                d="M4.4 18.5C3.90294 18.5 3.5 18.9477 3.5 19.5C3.5 20.0523 3.90294 20.5 4.4 20.5L20.6 20.5C21.0971 20.5 21.5 20.0523 21.5 19.5C21.5 18.9477 21.0971 18.5 20.6 18.5L4.4 18.5Z"
+                fill="#333333" />
+            </svg>
+            {labels.menu}
+          </template>
+          <template if:false={mobileVersionMenu}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="presentation">
+              <path d="M6.4 19L5 17.6L10.6 12L5 6.4L6.4 5L12 10.6L17.6 5L19 6.4L13.4 12L19 17.6L17.6 19L12 13.4L6.4 19Z"
+                fill="#1D1B20" />
+            </svg>
+            {labels.close}
+          </template>
+
+        </div>
+        <!-- logo section -->
+        <div class="logo-container">
+          <div class="logo" title="HealthEQ logo" onclick={redirectHomePage}>
+            <img src={mainLogo} alt={labels.logoAlt} />
+          </div>
+
+          <!-- <nav class="nav-links" aria-label="Primary Navigation">
+            <ul>
+              <template for:each={profileMenuList} for:item="profilemenu">
+                <li key={profilemenu.Id}><a href="javascript:void(0)" data-name={profilemenu.URL__c}
+                    onclick={handleRedirection}>{profilemenu.Label}</a>
+                    </li>
+              </template>
+            </ul>
+          </nav> -->
+          <div class="linksCls">
+            <nav class="nav-links" aria-label="Primary Navigation">
+              <ul>
+                <template for:each={profileMenuList} for:item="profilemenu">
+                  <li key={profilemenu.Id}>
+                    <a href="javascript:void(0)" data-name={profilemenu.URL__c} data-label={profilemenu.Label}
+                      onclick={handleRedirection}>
+                      {profilemenu.Label}
+                    </a>
+                  </li>
+                </template>
+              </ul>
+
+            </nav>
+
+            <template if:false={isShow}>
+              <!-- Customer Help Dropdown -->
+              <div class="dropCls">
+                <!-- Separate Help Dropdown -->
+                <template if:true={showHelpDropdown}>
+                  <div class="dropdown">
+                    <ul>
+                      <template for:each={helpSubMenuItems} for:item="helpItem">
+                        <li key={helpItem.label}>
+                          <a href={helpItem.url}>{helpItem.label}</a>
+                        </li>
+                      </template>
+                    </ul>
+                  </div>
+                </template>
+
+                <template if:true={showHelpDropdown}>
+                  <lightning-icon icon-name="utility:chevronup" class="iconCls" size="x-small"
+                    onclick={toggleHelpDropdown}>
+                  </lightning-icon>
+                </template>
+                <template if:false={showHelpDropdown}>
+                  <lightning-icon icon-name="utility:chevrondown" class="iconCls" size="x-small"
+                    onclick={toggleHelpDropdown}>
+                  </lightning-icon>
+                </template>
+              </div>
+            </template>
+
+
+            <template if:true={isShow}>
+              <!-- AE Help Dropdown -->
+              <div class="dropCls">
+                <!-- Separate Help Dropdown -->
+                <template if:true={showHelpDropdown}>
+                  <div class="dropdownCls">
+                    <ul>
+                      <template for:each={helpSubMenuItems} for:item="helpItem">
+                        <li key={helpItem.label}>
+                          <a href={helpItem.url}>{helpItem.label}</a>
+                        </li>
+                      </template>
+                    </ul>
+                  </div>
+                </template>
+
+                <template if:true={showHelpDropdown}>
+                  <lightning-icon icon-name="utility:chevronup" class="iconCls" size="x-small"
+                    onclick={toggleHelpDropdown}>
+                  </lightning-icon>
+                </template>
+                <template if:false={showHelpDropdown}>
+                  <lightning-icon icon-name="utility:chevrondown" class="iconCls" size="x-small"
+                    onclick={toggleHelpDropdown}>
+                  </lightning-icon>
+                </template>
+              </div>
+            </template>
+          </div>
+
+
+
+        </div>
+        <!-- logo section end -->
+        <!-- Profile section -->
+        <div class="header-right">
+          <div class="search-box">
+            <label for="searchInput" class="slds-assistive-text">{labels.search}</label>
+            <div title={labels.searchPlaceholder} class="search-container">
+              <input type="search" id="searchInput" value={keyword} onkeyup={handleChange}
+                placeholder={labels.searchPlaceholder} aria-label={labels.searchPlaceholder}
+                class="custom-search-input" />
+              <div class="search-icon-container" onclick={searchKeyword}>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none" role="presentation">
+                  <path
+                    d="M21.3187 20.5273L15.232 14.4406C16.1766 13.2195 16.6875 11.7266 16.6875 10.1562C16.6875 8.27656 15.9539 6.51406 14.6273 5.18516C13.3008 3.85625 11.5336 3.125 9.65625 3.125C7.77891 3.125 6.01172 3.85859 4.68516 5.18516C3.35625 6.51172 2.625 8.27656 2.625 10.1562C2.625 12.0336 3.35859 13.8008 4.68516 15.1273C6.01172 16.4562 7.77656 17.1875 9.65625 17.1875C11.2266 17.1875 12.7172 16.6766 13.9383 15.7344L20.025 21.8187C20.0428 21.8366 20.064 21.8508 20.0874 21.8604C20.1107 21.8701 20.1357 21.8751 20.1609 21.8751C20.1862 21.8751 20.2112 21.8701 20.2345 21.8604C20.2578 21.8508 20.279 21.8366 20.2969 21.8187L21.3187 20.7992C21.3366 20.7814 21.3508 20.7602 21.3604 20.7369C21.3701 20.7135 21.3751 20.6885 21.3751 20.6633C21.3751 20.638 21.3701 20.613 21.3604 20.5897C21.3508 20.5664 21.3366 20.5452 21.3187 20.5273ZM13.3688 13.8688C12.375 14.8602 11.0578 15.4062 9.65625 15.4062C8.25469 15.4062 6.9375 14.8602 5.94375 13.8688C4.95234 12.875 4.40625 11.5578 4.40625 10.1562C4.40625 8.75469 4.95234 7.43516 5.94375 6.44375C6.9375 5.45234 8.25469 4.90625 9.65625 4.90625C11.0578 4.90625 12.3773 5.45 13.3688 6.44375C14.3602 7.4375 14.9062 8.75469 14.9062 10.1562C14.9062 11.5578 14.3602 12.8773 13.3688 13.8688Z"
+                    fill="#555555" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-icon" role="list" tabindex="0" aria-label="Menu" data-id="profileIcon"
+            onkeydown={handleKeyEvent} onclick={toggleDropdown}>
+            <div if:false={isShow} class="profile-icon-container">
+              {userChar}
+            </div>
+            <div if:true={isShow}>
+              <img if:true={userprofilephoto} role="presentation" src={userVar.FullPhotoUrl} class="profile-image"/>
+              <div if:false={userprofilephoto} class="profile-icon-container">
+                {userChar}
+              </div>
+            </div>
+            <span class="username">
+              <template if:true={userVar}>
+                {userVar.FirstName} {userVar.LastName}
+              </template>
+            </span>
+            <template if:false={isDropdownOpen}>
+              <lightning-icon class="chevron-icon" icon-name="utility:chevrondown" size="x-small"></lightning-icon>
+            </template>
+            <template if:true={isDropdownOpen}>
+              <lightning-icon class="chevron-icon" icon-name="utility:chevronup" size="x-small"></lightning-icon>
+              <div class="dropdown-menu">
+                <ul>
+                  <template for:each={myaccountList} for:item="myaccount">
+                    <li key={myaccount.Id}>
+                      <div class="menu-ls-container">
+                        <img src={myaccount.Icon__c} role="presentation" width="24px" height="24px" />
+                        <a href="javascript:void(0)" data-name={myaccount.URL__c} data-id={myaccount.Label} data-label={myaccount.Label}
+                          onclick={handleRedirection} onkeydown={handleKeystroke}>{myaccount.Label}</a>
+                      </div>
+                    </li>
+                  </template>
+                </ul>
+              </div>
+            </template>
+          </div>
+        </div>
+        <!-- Profile section end-->
+      </header>
+      <!-- Mobile menu overlay -->
+      <!-- <template if:false={mobileVersionMenu}>
+        <section class="menu-section">
+          <nav class="menu">
+            <ul>
+              <template for:each={profileMenuList} for:item="profilemenu">
+                <li key={profilemenu.Id}><a href="javascript:void(0)" data-name={profilemenu.URL__c}
+                    onclick={handleRedirection}>{profilemenu.Label}</a></li>
+              </template>
+              
+            </ul>
+          </nav>
+        </section>
+      </template> -->
+      <!-- Mobile menu overlay -->
+      <template if:false={mobileVersionMenu}>
+        <section class="menu-section">
+          <template if:false={showMobileHelpMenu}>
+            <!-- Main mobile menu -->
+            <nav class="menu">
+              <ul>
+                <template for:each={profileMenuList} for:item="profilemenu">
+                  <li key={profilemenu.Id}>
+                    <a class="profile-name" href="javascript:void(0)" data-name={profilemenu.URL__c}
+                      data-label={profilemenu.Label} onclick={handleRedirection}>
+                      <span>{profilemenu.Label}</span>
+                    </a>
+                  </li>
+                </template>
+
+                <!-- Help option to open submenu -->
+                <div class="help-op-right">
+                  <a onclick={toggleHelpDropdown}>
+                    <lightning-icon icon-name="utility:chevronright" size="x-small" onclick={toggleHelpDropdown}></lightning-icon>
+                  </a>
+                </div>
+              </ul>
+            </nav>
+          </template>
+
+          <!-- Help submenu -->
+          <template if:true={showMobileHelpMenu}>
+            <div class="help-submenu-container">
+              <div class="help-submenu-header">
+                <a href="javascript:void(0)" class="main-menucls" onclick={closeMobileHelpMenu}>
+                  <lightning-icon icon-name="utility:chevronleft" size="x-small"></lightning-icon>
+                  Main menu
+                </a>
+                <h2 class="helpCls" onclick={toggleHelpDropdown}>Help</h2>
+                <nav class="help-submenu">
+                  <ul>
+                    <template for:each={helpSubMenuItems} for:item="helpItem">
+                      <li key={helpItem.label}>
+                        <a data-url={helpItem.url} data-label={helpItem.label} onclick={submenuclick}>{helpItem.label}</a>
+                      </li>
+                    </template>
+
+                  </ul>
+                </nav>
+              </div>
+              <!-- <nav class="help-submenu">
+              <ul>
+                  <template for:each={helpSubMenuItems} for:item="helpItem">
+                    <li key={helpItem.label}>
+                      <a href={helpItem.url}>{helpItem.label}</a>
+                    </li>
+                  </template>
+                </template>
+                <template if:false={isShow}>
+                  Customer Help Dropdown
+                  <template for:each={helpSubMenuItems} for:item="helpItem">
+                    <li key={helpItem.label}>
+                      <a href={helpItem.url}>{helpItem.label}</a>
+                    </li>
+                  </template>
+                </template>
+              </ul>
+            </nav> -->
+            </div>
+          </template>
+        </section>
+      </template>
+      <!-- Mobile menu overlay end -->
+      <div title="Cart" if:true={isShow} data-id="cart-btn" class="cart" role="button" tabindex="0" aria-label="Cart" onkeydown={handleKeystroke} onclick={handleCartClick}>
+        <span class="cartcountcls">{cartCount}</span>
+        <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg" role="presentation">
+          <path
+            d="M21.6316 16.9508H7.67461L8.37539 15.5234L20.0191 15.5023C20.4129 15.5023 20.7504 15.2211 20.8207 14.832L22.4332 5.80625C22.4754 5.56953 22.4121 5.32578 22.2574 5.14062C22.181 5.0495 22.0856 4.9761 21.978 4.92551C21.8703 4.87492 21.7529 4.84835 21.634 4.84766L6.82148 4.79844L6.69492 4.20312C6.61523 3.82344 6.27305 3.54688 5.88398 3.54688H2.26289C2.04347 3.54688 1.83303 3.63404 1.67787 3.7892C1.52271 3.94436 1.43555 4.15479 1.43555 4.37422C1.43555 4.59364 1.52271 4.80408 1.67787 4.95924C1.83303 5.1144 2.04347 5.20156 2.26289 5.20156H5.21367L5.7668 7.83125L7.12852 14.4242L5.37539 17.2859C5.28435 17.4088 5.22951 17.5547 5.21709 17.7071C5.20466 17.8596 5.23514 18.0124 5.30508 18.1484C5.4457 18.4273 5.7293 18.6031 6.04336 18.6031H7.51523C7.20145 19.0199 7.03196 19.5275 7.03242 20.0492C7.03242 21.3758 8.11055 22.4539 9.43711 22.4539C10.7637 22.4539 11.8418 21.3758 11.8418 20.0492C11.8418 19.5266 11.6684 19.018 11.359 18.6031H15.1348C14.821 19.0199 14.6515 19.5275 14.652 20.0492C14.652 21.3758 15.7301 22.4539 17.0566 22.4539C18.3832 22.4539 19.4613 21.3758 19.4613 20.0492C19.4613 19.5266 19.2879 19.018 18.9785 18.6031H21.634C22.0887 18.6031 22.4613 18.2328 22.4613 17.7758C22.46 17.5566 22.372 17.3468 22.2165 17.1923C22.0611 17.0377 21.8508 16.9509 21.6316 16.9508V16.9508ZM7.16602 6.42969L20.6613 6.47422L19.3395 13.8758L8.73867 13.8945L7.16602 6.42969ZM9.43711 20.7898C9.0293 20.7898 8.69648 20.457 8.69648 20.0492C8.69648 19.6414 9.0293 19.3086 9.43711 19.3086C9.84492 19.3086 10.1777 19.6414 10.1777 20.0492C10.1777 20.2456 10.0997 20.434 9.96081 20.5729C9.82192 20.7118 9.63353 20.7898 9.43711 20.7898V20.7898ZM17.0566 20.7898C16.6488 20.7898 16.316 20.457 16.316 20.0492C16.316 19.6414 16.6488 19.3086 17.0566 19.3086C17.4645 19.3086 17.7973 19.6414 17.7973 20.0492C17.7973 20.2456 17.7192 20.434 17.5803 20.5729C17.4414 20.7118 17.2531 20.7898 17.0566 20.7898V20.7898Z"
+            fill="black" />
+        </svg>
+      </div>
+    </div>
+    <div>
+      <div class="search-box-mb search-box">
+        <label for="searchInput" class="slds-assistive-text">{labels.search}</label>
+        <div class="search-container">
+          <input type="search" id="searchInputMb" value={keyword} onkeyup={handleChange}
+            placeholder={labels.searchPlaceholder} aria-label={labels.searchPlaceholder} class="custom-search-input" />
+          <div class="search-icon-container" onclick={searchKeyword}>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none" role="presentation">
+              <path
+                d="M21.3187 20.5273L15.232 14.4406C16.1766 13.2195 16.6875 11.7266 16.6875 10.1562C16.6875 8.27656 15.9539 6.51406 14.6273 5.18516C13.3008 3.85625 11.5336 3.125 9.65625 3.125C7.77891 3.125 6.01172 3.85859 4.68516 5.18516C3.35625 6.51172 2.625 8.27656 2.625 10.1562C2.625 12.0336 3.35859 13.8008 4.68516 15.1273C6.01172 16.4562 7.77656 17.1875 9.65625 17.1875C11.2266 17.1875 12.7172 16.6766 13.9383 15.7344L20.025 21.8187C20.0428 21.8366 20.064 21.8508 20.0874 21.8604C20.1107 21.8701 20.1357 21.8751 20.1609 21.8751C20.1862 21.8751 20.2112 21.8701 20.2345 21.8604C20.2578 21.8508 20.279 21.8366 20.2969 21.8187L21.3187 20.7992C21.3366 20.7814 21.3508 20.7602 21.3604 20.7369C21.3701 20.7135 21.3751 20.6885 21.3751 20.6633C21.3751 20.638 21.3701 20.613 21.3604 20.5897C21.3508 20.5664 21.3366 20.5452 21.3187 20.5273ZM13.3688 13.8688C12.375 14.8602 11.0578 15.4062 9.65625 15.4062C8.25469 15.4062 6.9375 14.8602 5.94375 13.8688C4.95234 12.875 4.40625 11.5578 4.40625 10.1562C4.40625 8.75469 4.95234 7.43516 5.94375 6.44375C6.9375 5.45234 8.25469 4.90625 9.65625 4.90625C11.0578 4.90625 12.3773 5.45 13.3688 6.44375C14.3602 7.4375 14.9062 8.75469 14.9062 10.1562C14.9062 11.5578 14.3602 12.8773 13.3688 13.8688Z"
+                fill="#555555" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <template if:false={showContent}>
+    <div class="overlay">
+        <div class="overlay-content">
+        </div>
+    </div>
+  </template>
+
+  <template if:true={showSpinner}>
+    <c-m-s-d_-c-o-r-e_-h-e-q_-spinner></c-m-s-d_-c-o-r-e_-h-e-q_-spinner>
+  </template>
+</template>

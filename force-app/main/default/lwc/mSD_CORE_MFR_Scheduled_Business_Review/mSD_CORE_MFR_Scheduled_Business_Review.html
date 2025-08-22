@@ -1,0 +1,53 @@
+<template>
+  <div class={containercls} if:true={isExpanded} class:collapsed={isCollapsed}>
+    <div class={leftpanelcls}>
+      <div class={welclscon}>{header}</div>
+      <template if:false={isLearnMorePage}>
+        <div if:false={mheescreen} class={welclsmatrcon}>
+          {description}
+        </div>
+        <div class="appointments">
+          <c-m-s-d_-c-o-r-e_-m-f-r_-c-f-s_-appointments>
+          </c-m-s-d_-c-o-r-e_-m-f-r_-c-f-s_-appointments>
+        </div>
+      </template>
+      <template if:true={isLearnMorePage}>
+        <div if:false={mheescreen} class={welclsmatrcon}>
+          {learnmoredescription}
+        </div>
+      </template>
+      <div class="btnsContainer">
+        <button  if:false={isLearnMorePage} class="learnmorebtn" data-name="Learn More" onclick={learnmoreClick}>{learnmore}</button>
+        <button class={requestreviewbtncls} data-name="requestreviewbtn" onclick={requestReviewClick}>
+          {requestreview}
+        </button>
+      </div>
+    </div>
+
+    <div class={rightpanel}>
+      <div if:true={isExpanded} class="img-container logo">
+        <img if:false={isLearnMorePage} class="imgcls img-height-cls" src={imageSrc} alt="Image" />
+        <img if:true={isLearnMorePage} class="imgclslm" src={MSD_CORE_lmweblogo} alt="Image" />
+        <div if:false={isLearnMorePage} class="collapse-expand-icons">
+          <img src={minize} class="img-hover" onclick={collapseAll} alt="Collapse" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-collapsed" if:false={isExpanded} onclick={expandAll}>
+    <span class="collapsed-text">{header}</span>
+    <img src={max} class="expand-icon" alt="Expand" />
+  </div>
+
+  <div if:true={showResponse}>
+    <c-m-s-d_-c-o-r-e_-m-f-r_-c-f-s_-create_-edit_-popup createcontractscreen={createContractScreen}
+      onclosepopup={handlePopupClose} onclosesuccess={handleSuccess}>
+    </c-m-s-d_-c-o-r-e_-m-f-r_-c-f-s_-create_-edit_-popup>
+  </div>
+
+  <template if:true={isSuccess}>
+    <c-m-s-d_-c-o-r-e_-m-f-r_-c-f-s_-success-popup meetingid={meetingRequestId} onclosepopup={handleCreatePopupClose}>
+    </c-m-s-d_-c-o-r-e_-m-f-r_-c-f-s_-success-popup>
+  </template>
+</template>

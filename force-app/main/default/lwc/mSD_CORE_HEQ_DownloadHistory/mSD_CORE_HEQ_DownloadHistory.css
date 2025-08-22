@@ -1,0 +1,596 @@
+* {
+	font-family: 'Invention';
+}
+
+.iconCls{
+	margin-top: -12px;
+    width: 6.188px;
+    height: 9.175px;
+    flex-shrink: 0;
+
+}
+
+.grid-container-mobile {
+	display: none;
+}
+
+.breadcrumbs {
+	display: flex;
+	gap: 6px;
+	padding: 18px 24px 0px 24px;
+}
+
+.breadcrumb1 {
+	color: #ADADAD;
+	font-family: 'Invention';
+	white-space: no-wrap;
+	font-size: 12px;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 24px;
+	cursor: pointer;
+}
+
+.breadcrumb2 {
+	color: #070101;
+	font-family: 'Invention';
+	font-size: 12px;
+	font-style: normal;
+	font-weight: 500;
+	line-height: 24px;
+}
+
+.grid-container {
+	display: grid;
+	grid-template-columns: 0.7fr 2.5fr 2.5fr 2.5fr 2fr;
+	box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.08);
+	border-collapse: collapse;
+	font-family: 'Invention';
+	background: #FFFFFF;
+	margin-bottom: 20px;
+}
+
+.grid-header,
+.grid-row {
+	display: contents;
+	background: #FFFFFF;
+}
+
+.grid-header div,
+.grid-row div {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+}
+
+.grid-row div {
+	min-height: 74px;
+}
+
+.grid-row .image {
+	display: flex;
+	justify-content: flex-end;
+	padding-right: 18px;
+}
+
+.grid-header div {
+	border-bottom: 1px solid #DCDCDC;
+	background-color: #FFFFFF;
+	min-height: 64px;
+	font-weight: bold;
+	display: flex;
+	gap: 2px;
+}
+
+.grid-row:nth-child(even) div {
+	background-color: #f9f9f9 !important;
+}
+
+.image-preview {
+	width: 42px;
+	height: 45px;
+	object-fit: contain;
+	box-shadow: 0px 0px 0px 2px rgba(0, 133, 124, 0.00);
+}
+
+.no-collection {
+	max-width: 100%;
+	text-align: center;
+}
+
+.icon-border {
+	border: 1px solid #d8dde6;
+	border-radius: 50%;
+	padding: 10px;
+	background-color: white;
+	cursor: pointer;
+}
+
+.icon-container {
+	display: flex;
+	gap: 10px;
+}
+
+.sortable-header {
+	cursor: pointer;
+}
+
+.slds-table {
+	border-radius: 5px;
+	border: var(--Size-Line-Width-lineWidth, 1px) solid #E4E4E4;
+	background: #FFF;
+}
+
+.tableCls {
+	width: 1034px;
+	height: 50px;
+	background: #F9F9F9;
+}
+
+.download-main {
+	display: flex;
+	gap: 18px;
+	flex-direction: column;
+	background: #F4F4F4;
+}
+
+.download-container {
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+	padding: 0px 24px 24px 24px;
+}
+
+.download-header {
+	color: #0B0000;
+	font-family: 'Invention';
+	font-size: 18px;
+	font-style: normal;
+	font-weight: 500;
+	line-height: 24px;
+	background: #FFFFFF;
+	padding: 21px;
+}
+
+.download-content {
+	margin-top: 11px;
+	background: #FFF;
+	box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.08);
+}
+
+.placeholder {
+	color: #ccc;
+	border-bottom: none !important;
+}
+
+.thumbnail-placeholder {
+	width: 100px;
+	height: 100px;
+	background-color: #f0f0f0;
+}
+
+.download-btn {
+	color: #00857C;
+	font-family: 'Invention';
+	font-size: 14px;
+	font-style: normal;
+	font-weight: 700;
+	line-height: normal;
+	text-decoration-line: underline;
+}
+
+.confirmModel {
+	min-width: 552px;
+	min-height: 161px;
+	margin: auto;
+	padding: 32px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	border-radius: 0px !important;
+}
+
+.cnfcollectionheadertxt {
+	font-family: 'Invention';
+	font-size: 24px;
+	font-weight: 500;
+	line-height: 36px;
+	color: #005C56;
+}
+
+.cnfcollectionbodytxt {
+	font-family: 'Invention';
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 24px;
+	color: #333333;
+	padding-bottom: 21px;
+}
+
+.cnfcollectionheadercls {
+	display: flex;
+	justify-content: space-between;
+}
+
+.no-records {
+	font-family: 'Invention';
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 24px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+/* Smartphones (portrait) */
+@media only screen and (max-width: 480px) {
+
+	.download-IconCls {
+			overflow: hidden;
+			margin-top: -10px;
+		}
+
+	.confirmModel {
+		display: flex;
+		min-width: 327px;
+		padding: 32px;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 10px;
+		background: var(--Neutral-White, #FFF);
+
+		/* Header and cards */
+		box-shadow: 0px 2px 18px 0px rgba(51, 51, 51, 0.24);
+	}
+
+	.download-content-mobile {
+		margin-bottom: -7px;
+	}
+
+	.dp-show {
+		display: none;
+	}
+
+	.grid-header,
+	.grid-row {
+		display: flex !important;
+		flex-direction: column;
+		/* gap: 8px; */
+	}
+
+	.marginClass {
+		padding: 7px;
+		width: 430px;
+		margin-left: -25px;
+		background: #f4f4f4;
+	}
+
+	.grid-container-mobile {
+		display: block;
+	}
+
+	.download-content {
+		display: none;
+	}
+
+	.grid-header div {
+		border-bottom: 1px solid #DCDCDC;
+		background-color: #FFFFFF;
+		min-height: 64px;
+		font-weight: bold;
+		/* display: flex; */
+		gap: 2px;
+		display: none;
+	}
+
+	.download-container {
+		display: flex;
+		flex-direction: column;
+		gap: 9px;
+		padding: 0px;
+	}
+
+
+	.grid-row .image {
+		display: flex;
+		justify-content: flex-start;
+		padding-right: 0px;
+		padding-left: 20px;
+	}
+
+	.image-mobile {
+		display: flex;
+		justify-content: space-between;
+		/* padding: 10px; */
+		/* padding-top: 12px; */
+		padding-left: 24px;
+		padding-right: 20px;
+		gap: 16px;
+		padding-top: 14px;
+        font-weight: 500;
+        font-size: 14px;
+	}
+
+	.grid-row div {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		background: #fff;
+		min-height: 60px !important;
+		gap: 16px;
+	}
+
+	.mobile-Collection-Name {
+		padding-left: 24px;
+		padding-right: 20px;
+		padding-top: 10px;
+		/* border-bottom: 1px solid #DCDCDC; */
+	}
+
+	.grid-row:nth-child(even) div {
+		background-color: #fff !important;
+	}
+}
+
+/* Smartphones (landscape) */
+@media only screen and (min-width: 481px) and (max-width: 767px) {
+
+	.download-IconCls {
+			overflow: hidden;
+			margin-top: -10px;
+		}
+
+	.confirmModel {
+		display: flex;
+		min-width: 327px;
+		padding: 32px;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 10px;
+		background: var(--Neutral-White, #FFF);
+
+		/* Header and cards */
+		box-shadow: 0px 2px 18px 0px rgba(51, 51, 51, 0.24);
+	}
+
+	.marginClass {
+		padding: 7px;
+		width: 430px;
+		margin-left: -25px;
+		background: #f4f4f4;
+	}
+
+	.download-content-mobile {
+		margin-bottom: -7px;
+	}
+
+	.grid-header .grid-row {
+		display: flex !important;
+		flex-direction: column;
+		/* gap: 8px */
+	}
+
+	.dp-show {
+		display: none;
+	}
+
+	.grid-container-mobile {
+		display: block;
+	}
+
+	.download-content {
+		display: none;
+	}
+
+	.grid-header div {
+		border-bottom: 1px solid #DCDCDC;
+		background-color: #FFFFFF;
+		min-height: 64px;
+		font-weight: bold;
+		/* display: flex; */
+		gap: 2px;
+		display: none;
+	}
+
+	.download-container {
+		display: flex;
+		flex-direction: column;
+		gap: 9px;
+		padding: 0px;
+	}
+
+	.grid-row .image {
+		display: flex;
+		justify-content: flex-start;
+		padding-right: 0px;
+		padding-left: 20px;
+	}
+
+	.image-mobile {
+		display: flex;
+		justify-content: space-between;
+		/* padding: 10px; */
+		/* padding-top: 12px; */
+		padding-left: 24px;
+		padding-right: 20px;
+		gap: 16px;
+		padding-top: 14px;
+        font-weight: 500;
+        font-size: 14px;
+	}
+
+	.grid-row div {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		background: #fff;
+		min-height: 40px !important;
+		gap: 16px;
+	}
+
+	.mobile-Collection-Name {
+		padding-left: 24px;
+		padding-right: 20px;
+		border-bottom: 1px solid #DCDCDC;
+		padding-top: 10px;
+	}
+
+
+	.grid-row:nth-child(even) div {
+		background-color: #fff !important;
+	}
+
+
+}
+
+/* Tablets (portrait) */
+@media only screen and (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+	.grid-container {
+		grid-template-columns: 0.5fr 2.5fr 2.5fr 2.5fr 1fr;
+	}
+
+	.iconCls{
+	margin-top: -12px;
+    width: 6.188px;
+    height: 9.175px;
+    flex-shrink: 0;
+
+}
+
+	.download-content {
+		margin-top: 5px;
+	}
+
+	.dp-show {
+		display: none;
+	}
+
+	.dw-btn{
+		display: block !important;
+	}
+
+	.grid-row .dw-btn {
+		display: flex !important;
+		justify-content: center;
+	}
+
+	.download-btn {
+		display: none !important;
+	}
+
+	.grid-row .image {
+		padding-left: 15px;
+	}
+
+	.grid-header .grid-row {
+		justify-content: safe;
+	}
+
+	.grid-container-mobile {
+		display: none;
+	}
+
+		.grid-row .image {
+			display: flex;
+			justify-content: flex-end;
+			padding-right: 18px;
+			width: 55px;
+			min-height: 50px;
+		}
+}
+
+/* Tablets (landscape) */
+@media only screen and (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+	.grid-container-mobile {
+		display: none;
+	}
+
+	.iconCls{
+	margin-top: -12px;
+    width: 6.188px;
+    height: 9.175px;
+    flex-shrink: 0;
+
+}
+
+	.grid-container {
+		grid-template-columns: 0.5fr 2.5fr 2.5fr 2.5fr 1fr;
+	}
+
+	.download-content {
+		margin-top: 5px;
+	}
+
+	.dp-show {
+		display: none;
+	}
+
+	.grid-row .dw-btn {
+		display: flex !important;
+		justify-content: center;
+	}
+
+	/* .download-btn {
+		display: none !important;
+	} */
+
+	.grid-row .image {
+		padding-left: 15px;
+	}
+
+	.grid-header .grid-row {
+		justify-content: safe;
+	}
+
+	.grid-row .image {
+			display: flex;
+			justify-content: flex-end;
+			padding-right: 18px;
+			width: 55px;
+			min-height: 50px;
+		}
+}
+
+/* @media only screen and (min-width: 1025px) and (max-width: 2000px) {
+	.download-btn {
+		display: none !important;
+	}
+}
+
+@media screen and (min-width: 3200px) {
+    .grid-row  div{
+        display: none;
+    }
+
+	.download-btn{display : none !important;}
+}
+
+@media screen and (min-width: 3000px) and (max-width: 5333px) {
+    .download-btn {
+        display: none !important;
+    }
+}
+
+@media screen and (min-width: 2200px) and (max-width: 1978px) {
+    .download-btn {
+        display: none !important;
+    }
+} */
+
+/* @media only screen and (max-width: 1600px) {
+    .download-btn {
+        display: none !important;
+    }
+}
+
+@media only screen and (max-width: 1400px) {
+    .download-btn {
+        display: none !important;
+    }
+}
+
+@media only screen and (max-width: 1200px) {
+    .download-btn {
+        display: none !important;
+    }
+} */

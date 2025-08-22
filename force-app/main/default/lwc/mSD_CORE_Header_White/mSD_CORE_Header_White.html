@@ -1,0 +1,123 @@
+<template>
+    <div class="maincls">
+        <template if:false={isGuestUser}>
+            <a class="" style="position: absolute;left: 0;" href={navigatedashboard}>
+                <img src={merck} width="150" height="180">
+            </a>
+        </template>
+        <template if:true={isGuestUser}>
+            <p class="" style="position: absolute;left: 0;">
+                 <img src={merck} width="150" height="180">
+            </p>
+        </template>
+
+            <!-- MFR navigation button code starts -->
+            <div if:false={isGuestUser}>
+                <div if:true={isAccountLocked}>
+                    <button class="medi_btn">
+                        <!-- Medical &amp; health economic evidence  -->
+                        <!-- {mfrheader} -->
+                        {MFR_Portal_Label}
+                        <span class="butnimgcls">
+                            <img src={vmi}>
+                        </span>
+                    </button>                  
+                </div>
+                <div if:false={isAccountLocked}>
+                    <button class="medi_btn" onclick ={Showpopup}>
+                        <!-- Medical &amp; health economic evidence  -->
+                        <!-- {mfrheader} -->
+                        {MFR_Portal_Label}
+                        <span class="butnimgcls">
+                            <img src={vmi}>
+                        </span>
+                    </button>                  
+                </div>
+            </div>
+            <!-- MFR navigation button code ends -->
+
+        <div class={headercls}>
+            <div if:false={isGuestUser} class="notification slds-p-right_medium slds-p-left_x-large slds-p-bottom_medium">
+                <a href={siteNames.Notification} onclick={notificationclick}>
+                    <div class="notBtn">
+                        <div if:true={isCountVisible} class="number">{notiCount}</div>
+                        <img src={notificationicon} style=" cursor: pointer"/>
+                    </div>
+                </a>
+                <template if:true={notificationpg}>
+                    <div class="solidbar"></div>
+                </template>
+            </div>
+            <div if:true={isGuestUser} class="slds-p-left_small slds-p-right_small mob-login">
+                    <button onclick={onclickhandler} data-id='login' class="viewall_btn">{MSD_CORE_MHEE_LOGIN}</button>
+            </div>
+            <div class="slds-grid slds-grid_vertical">
+                <div class="slds-float slds-grid menucls" data-name="Menu" onclick={navigation}>
+                    <img class="slds-col menuicon" src={MenuHeaderNew} data-name="Menu"
+                    onclick={navigation}>
+                    <div class="menu1" data-name="Menu" onclick={navigation}>{MenuLabel}</div>
+                </div>
+                <template if:true={menupg}>
+                    <div class={solidbarmenu}></div>
+                </template>
+            </div>
+            <div class="slds-float slds-grid cssclose slds-p-right_large" style="cursor:pointer ;"  onclick={handleClose}>
+                <img src={close} class={menuiconcls} title="Close"/>
+            </div>
+        </div>
+
+        <!-- pop up code starts -->
+        <div if:true={showResponse}>
+			<section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+				class="slds-modal slds-fade-in-open backgroundbg">
+				<div class="slds-modal__container">
+
+					<div class="slds-modal__header">
+						<div class="slds-grid slds-gutters">
+							<div class="slds-col slds-size_11-of-12">
+								<h1 id="modal-heading-01" class="slds-text-align_left slds-modal__title slds-hyphenate requestsubmit">
+									<span style="font-family: 'Invention';font-style: normal;width: 687px;height: 36px;
+                                    font-weight: 700;font-size: 24px;line-height: 36px; color: #000000;"><b> {MFR_Portal_Label} </b></span>
+								</h1>
+							</div>
+							<div class="slds-col slds-size_1-of-12">
+                                 <button class="slds-button slds-button_neutral " style="color: rgb(0, 133, 124);border-width: 2px !important;border-style: solid !important;border-color: rgb(0, 133, 124);border-image: initial !important;background-color: white;padding-left: 10px;padding-right: 10px;height: 38px;padding-top: 10px;padding-bottom: 10px;"
+                                 data-label="back to screen_X" onclick={closeResponse}><span><img src={cross}> </span></button>
+							</div>
+						</div>
+					</div>
+					<div class="slds-modal__content " id="modal-content-id-2">
+						<div class="slds-align_absolute-center">
+						    <div class="box">
+                                <span class="para1">
+                                    <p class="info1">
+                                        Connect with your Merck account team, request information, and save resources in a personalized library.
+                                    </p>
+                                    <br/>
+                                    <p class="info2">
+                                        You are now leaving the Merck Medical & Health Economic Evidence.
+                                    </p>
+                                </span>
+							    <div class="slds-align_absolute-center">
+                                    <button class="slds-button slds-button_neutral" style="margin-top:24px; font-family: 'Invention';color:white;  align-items: center;
+                                        text-align: center;background-color:#00857c;font-style: normal;height: 50px;font-size: 14px;letter-spacing: 0.1px;padding: 13px 16px;
+                                        gap: 16px;font-weight: 700;"
+                                        data-name="Continue to  Merck Formulary &amp; Resources" onclick={handleHealthEconomicEvidence}>
+                                        Continue to  Merck Formulary Resources <img style="width:16px; height:16px;" src={HeaderArrow}>
+                                    </button>
+                                </div>
+						    </div>
+						</div>
+						
+						<div class="slds-modal__footer popupfooter">
+							<button class="slds-button slds-button_neutral " style="font-family: 'Invention';color:#00857c;border-color:#00857c ;
+                            border: 2px solid #00857c !important;background-color:white;height: 32px;font-weight: 700;font-size: 14px;letter-spacing: 0.1px;"
+                            data-label="return to mfr portal" onclick={closeResponse}>Return to Merck Medical & Health Economic Evidence</button>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+        <!-- pop up code ends -->
+    </div>
+</template>

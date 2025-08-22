@@ -1,0 +1,302 @@
+<template>
+    <template if:true={allResourcePage}>
+        <div class="search-for-a-product product-title">{mheeDossiersSearchProductLabel}</div>
+        <div class="searchtitle">
+            {HEADER_DESCRIPTION}
+        </div>
+        <div class="lnbtns">
+            <button class="medi_btn" onclick={showModal}> <span class="forward-looking">{pipelineForwardLooking}</span>
+            </button>
+        </div>
+
+        <div class="pipeline-grayout">
+            
+            <!-- Added class pipeline-grayout-mobdiv for mobile screen -->
+            <div class="slds-grid slds-wrap pipeline-grayout-mobdiv">
+                <!-- Added class pipeline-mob-div for mobile screen -->
+                <div
+                class="slds-col slds-size_8-of-12 slds-large-size_8-of-12 slds-text-align_left pipeline-mob-div">
+                <span><img class="hint-src" src={hint}></span> <span
+                    class="hint-pipeline">{pipelineText}</span>
+                </div>
+                <!-- Added class dashimg for mobile screen -->
+                <div class="slds-col slds-size_4-of-12 slds-large-size_4-of-12 slds-text-align_right dashimg">
+                <!-- Added onclick in span tag -->
+                <span if:true={isMinVisible} onclick={hideList}><img class="img-hover margin-letft" src={minize}
+                    onclick={hideList}></span> <span class="img-hover margin-letft" if:true={isMaxVisible}
+                    onclick={showList}><img class="img-hover margin-letft" src={max}></span>
+                </div>
+            </div>
+
+            <!-- Added class pipedesc-mob for mobile screen -->
+            <div if:true={isVisibaleGrayList} class="slds-grid slds-wrap pipedesc-mob">
+                <ul class="slds-list_dotted">
+                <li>{pipelineLi1}</li>
+                <li>{pipelineLi2}</li>
+                <li>{pipelineLi3}</li>
+                <li>{pipelineLi4}</li>
+                </ul>
+            </div>
+
+            </div>
+            
+        <!--<div class="infocls">
+            <div class="subhdclsbluicn">
+                <img class="icon" src={MHEEDossiersInfoicon} />
+            </div>
+            <div class="subhdclsblu">
+                {MHEEDossiersInfomatr}
+            </div>
+        </div>-->
+        <!--<div class="info-expanded">
+            <span class="span">
+                {MHEEDossiersAdditionalInfo} <span class="number">{MHEEDossiersContactNumber}.</span>
+            </span>
+        </div>-->
+    </template>
+    <template if:false={allResourcePage}>
+        <div class="search-for-a-product">{mheeDossiersSearchProductLabel}</div>
+    </template>
+    
+<!--
+    <template if:true={allResourcePage}>
+        <div class="searchtitle">
+            Search for a product to view what AMCP dossiers are available.
+        </div>
+    </template>
+-->
+    <div class="search-container">
+        <div class="pipelinesearch">
+            <div class="search-container">
+                <div class="search-header">
+                    <div class="search-icon"></div>
+                </div>
+                <div class="slds-form-elemen search-details combobox">
+                    <div class="slds-form-element__contro pipelineVal">
+                        <label class="field-label" if:true={showSearchLabel}>Search</label>
+                        <input 
+                            type="text" 
+                            placeholder={placeholderText} 
+                            class="slds-input searchval input" 
+                            onblur={handleSearch} 
+                            onchange={handleSearch} 
+                            onkeypress={handleSearch} 
+                            onpaste={handleSearch} 
+                            oninput={handleSearch}
+                            onclick={searchclick}
+                        />
+                    </div>
+                </div>
+            </div>
+            <div class="select3">
+                <!-- <div class="select2">
+                    <select onchange={handleSort} value="" placeholder="Sort by" class="cbox input">
+                        <option value="">{sortBy}</option>
+                        <template for:each={sortoptions} for:item="option">
+                            <option key={option.value} value={option.value}>{option.label}</option>
+                        </template>
+                    </select>
+                    <img src={mheeSelectArrow} class="selecticon"/>
+                </div> -->
+
+                <div class="select2">
+                    <select onchange={handlephase} value="" placeholder="phase" class="cbox input phase-select" data-id="phaseSelect">
+                        <!-- <option value="">View All</option> -->
+                        <option value="" disabled selected class="hidden-option">Phase</option> 
+                        <template for:each={phaseoptions} for:item="option">
+                            <option key={option.value} value={option.value}>{option.label}</option>
+                        </template>
+                    </select>
+                    <img src={mheeSelectArrow} onclick={handleImageClick} class="selecticon"/>
+                </div>
+                <div class="select2">
+                    <select onchange={handletheraputicarea} value="" placeholder="Theraputicarea" class="cbox input">
+                        <!-- <option value="">View All</option> -->
+                        <option value="" disabled selected class="hidden-option">Theraputic area</option> 
+                        <template for:each={theraputicoptions} for:item="option">
+                            <option key={option.value} value={option.value}>{option.label}</option>
+                        </template>
+                    </select>
+                    <img src={mheeSelectArrow} onclick={handletheraputicarea} class="selecticon"/>
+                </div>
+                
+            </div>
+                
+        </div>
+    </div>
+    <div class="main-container">
+        <div class="dossiers-parent">
+            <template if:false={allResourcePage}>
+                <template if:false={showNoResult}>
+                    <div class="title">{resultCount} results</div>
+                </template>
+            </template>
+
+            <template if:true={pageItems}>
+                <template for:each={pageItems} for:item="dossier">
+                    <div key={dossier.Id} class="dossier-item">
+                        <!--<div class="dossier-image">
+                            <img class="dossier-image" src={dossier.MSD_CORE_Dosaries_Image_URL__c} />
+                        </div>-->
+                        <div class="dossier-content" if:true={isDesktop}>
+                            <div class="dossier-title">{dossier.MSD_CORE_Resource_Title__c}</div>
+                            <div class="phasecls">
+                                {dossier.phasevalue} 
+                            </div>
+                            <div class="dossier-tags">
+                                <!-- <div class="dossier-tag" style={dossier.style}>{dossier.MSD_CORE_Medical_Therapeutic_Area__r?.Name}</div> -->
+                                <div class="dossier-tag" style={dossier.style}>{dossier.therapeuticName}</div>
+                            </div>
+                        </div>
+                        <div class="dossier-content" if:true={isMobile}>
+                            <div class="dossier-header">
+                                <div class="dossier-title">{dossier.MSD_CORE_Resource_Title__c}</div>
+                                <div class="phasecls">
+                                    {dossier.phasevalue} 
+                                </div>
+                                <div class="dossier-tags">
+                                    <!-- <div class="dossier-tag" style={dossier.style}>{dossier.MSD_CORE_Medical_Therapeutic_Area__r?.Name}</div> -->
+                                    <div class="dossier-tag" style={dossier.style}>{dossier.therapeuticName}</div>
+                                </div>
+                                <!--<div class="bookmark-icon">
+                                    <img class="bookmark-image" src={mheebookmark} />
+                                </div>-->
+                            </div>
+                        </div>
+                        <div class="bookmark-container" if:true={isDesktop}>
+                            <!--<div class="bookmark-image-container">
+                                <img class="bookmark-image" src={mheebookmark} />
+                            </div>-->
+                            <div class="tag-expiration-cta">
+                                <div class="primary-button" data-id={dossier.Id} data-type={dossier.MSD_CORE_Therapeutic__c} 
+                                                            data-value={dossier.Name} data-phase={dossier.MSD_CORE_Phase__c} data-name={dossier.MSD_CORE_Resource_Title__c} onclick={viewRequest}>
+                                    <div class="buttton-master">
+                                        <div class="button-text">{openButton}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="margin-container" if:true={isMobile}>
+                            <div class="tag-expiration-cta">
+                                <div class="primary-button" data-id={dossier.Id} data-type={dossier.MSD_CORE_Therapeutic__c} 
+                                                            data-value={dossier.Name} data-phase={dossier.MSD_CORE_Phase__c} data-name={dossier.MSD_CORE_Resource_Title__c} onclick={viewRequest}>    
+                                    <div class="buttton-master">
+                                        <div class="button-text">{openButton}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div key={dossier.Id} class="line"></div>
+                </template>
+            </template>
+
+            <template if:true={showNoResult}>
+                <div class="frame-153">
+                    <div class="matching-results">No results found.</div>
+                    <div class="card-1">
+                        <div class="frame-4254">
+                            <img class="search" src={mheeDossiersSearchIcon}/>
+                        </div>
+                        <div class="content">
+                            <div class="title-descriptiom">
+                                <div class="title">Search help</div>
+                                <div class="authors">
+                                    <span>
+                                        <ul class="authors-span">
+                                            <li>Try simplifying your search.</li>
+                                        </ul>
+                                        <ul class="authors-span2">
+                                            <li>Check your search for typos or use a different search term.</li>
+                                        </ul>
+                                        <ul class="authors-span3">
+                                            <li>The resource you are looking for may not be available.</li>
+                                        </ul>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <div class={paginationcls} if:true={showPagination}>
+                <div class="pagination-button" onclick={goToPreviousPage} if:false={firstPage}>
+                    <div class="buttton-master2">
+                        <div class="left-icon">
+                            <img class="icon6" src={leftarrowicon}/>
+                        </div>
+                        <div class="button-text2">Previous</div>
+                    </div>
+                </div>
+                <div class="numbers">
+                    <template for:each={pageArray} for:item="page">
+                        <div class={page.css} key={page.number} data-pagenumber={page.number} onclick={goToPage}>
+                            <div class={page.text}>{page.number}</div>
+                        </div>
+                    </template>
+                </div>
+                <div class="pagination-button4" onclick={goToNextPage} if:false={lastpage}>
+                    <div class="button-text2">Next</div>
+                    <div class="right-icon">
+                        <img class="icon7" src={rightarrowicon}/>
+                    </div>
+                </div>
+            </div>
+
+            <template if:true={errorMessage}>
+                <p class="error-message">{errorMessage}</p>
+            </template>
+        </div>
+        <!--<div class="comingsoon">
+            <c-m-s-d_-c-o-r-e_-coming_-soon_-banner></c-m-s-d_-c-o-r-e_-coming_-soon_-banner>
+        </div>-->
+        <div class="cantfind-parent">
+        </div>
+    </div>
+
+    <template if:true={isShowModal}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+        aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open slds-modal_large popupmod" onclick={closeModal}>
+        <div class="slds-modal__container" onclick={closeModal}>
+            <!-- modal header start -->
+            <header class="slds-modal__header background-color-white " onclick={showModal}>
+            <div class="slds-grid slds-wrap ">
+                <div class="slds-col slds-size_8-of-12 slds-large-size_8-of-12 slds-text-align_left headcls">
+                <span class="header-modl-title header webkithyphensnone">{pipelineMerckForward}</span>
+                </div>
+                <!-- Added class closediv for mobile screen -->
+                <div class="slds-col slds-size_4-of-12 slds-large-size_4-of-12 slds-text-align_right closediv">
+                <!-- <span ><img class="img-hover" src={closemodal} onclick={closeModal}></span> -->
+                <span class="img-hoverspan" data-label='back to screen_X' onclick={closeModal}><img class="img-hover"
+                    src={MHEE_blue_cross_icon} ></span> <!--RT GA bug-->
+                </div>
+            </div>
+            </header>
+
+            <!-- modal body start -->
+            <div class="slds-modal__content background-color-white" id="modal-content-id-1" onclick={showModal}>
+
+            <p class="modal-para">{pipelineDescLn1}<br /><br />
+                {pipelineDescLn2}<br /><br />
+                {pipelineDescLn3}</p>
+            
+            <!-- <p class="modal-para-bold">No Duty to Update</p><br />
+            <p class="modal-para">The information contained in this website was current as of the date presented. The
+                company assumes no duty to update the information to reflect subsequent developments. Consequently, the
+                company will not update the information contained in the website and investors should not rely upon the
+                information as current or accurate after the presentation date.</p> -->
+            </div>
+
+            <!-- modal footer start-->
+            <footer class="slds-modal__footer footermodel background-color-white" onclick={showModal}>
+            <button class="medi-btn-modal" data-label='back to screen_button' onclick={closeModal}> <span
+                class="continue-text"> {pipelineContinue}</span>
+            </button>
+            </footer>
+
+        </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" onclick={closeModal}></div>
+     </template>
+</template>

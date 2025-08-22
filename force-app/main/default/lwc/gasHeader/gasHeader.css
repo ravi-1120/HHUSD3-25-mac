@@ -1,0 +1,21 @@
+.gas-search-inputs {
+    margin-right: auto;
+}
+
+.first-row-button {
+    padding-bottom: 2px;
+    display: inline-block;
+}
+
+.first-row-combobox {
+    flex: 1;
+}
+
+.instructions-text {
+    padding-bottom: 3px;
+}
+
+.last-row-button {
+    margin-top: 10px;
+    display: inline-block;
+}

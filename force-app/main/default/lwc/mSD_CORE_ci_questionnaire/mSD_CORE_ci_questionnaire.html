@@ -1,0 +1,53 @@
+<template>
+  <!-- q-container -->
+  <div class="">
+    <!-- <span class="information">* Required Field</span> -->
+    <lightning-layout multiple-rows="true">
+
+      <lightning-layout-item flexibility="auto" class="slds-p-left_medium padding-right" size="12" small-device-size="8"
+        medium-device-size="8" large-device-size="8">
+        <label for="inputField">Representative First Name<span class="slds-required">*</span></label>
+        <lightning-input type="text" variant="label-hidden" max-length="255" name="RepFName" required="true"
+          disabled="true" class="requiredField" value={inputValues.RepFName} onchange={handleInput}></lightning-input>
+      </lightning-layout-item>
+      <lightning-layout-item flexibility="auto" class="slds-p-left_medium padding-right" size="12" small-device-size="8"
+        medium-device-size="8" large-device-size="8">
+        <label for="inputField">Representative Last Name<span class="slds-required">*</span></label>
+        <lightning-input type="text" variant="label-hidden" max-length="255" name="RepLName" required="true"
+          disabled="true" class="requiredField" value={inputValues.RepLName} onchange={handleInput}></lightning-input>
+      </lightning-layout-item>
+    </lightning-layout>
+    <p class="background">{label.thankyou}</p>
+    <!-- <lightning-layout multiple-rows="true">
+      <lightning-layout-item flexibility="auto" class="slds-p-left_medium padding-right" size="12" small-device-size="8"
+        medium-device-size="8" large-device-size="8">
+        <label for="inputField">Representative Manager First Name<span class="slds-required">*</span></label>
+        <lightning-input name="RepManagerFName" variant="label-hidden" required="true" class="requiredField"
+          value={inputValues.RepManagerFName} onchange={handleInput}></lightning-input>
+      </lightning-layout-item>
+      <lightning-layout-item flexibility="auto" class="slds-p-left_medium padding-right" size="12" small-device-size="8"
+        medium-device-size="8" large-device-size="8">
+        <label for="inputField">Representative Manager Last Name<span class="slds-required">*</span></label>
+        <lightning-input name="RepManagerLName" variant="label-hidden" required="true" class="requiredField"
+          value={inputValues.RepManagerLName} onchange={handleInput}></lightning-input>
+      </lightning-layout-item>
+    </lightning-layout> -->
+    <lightning-layout multiple-rows="true" class="slds-grid_align-end">
+      <lightning-layout class="slds-grid slds-grid_align-end slds-p-around_small">
+        <!-- <lightning-layout-item class="slds-grid_align-end">
+                    <button
+                        class="slds-button nextPrevBtn slds-button_outline-brand btnCancelHover slds-m-right_small"
+                        onclick={handlePrevNext} name="Previous">
+                        {label.Previous}
+                    </button>
+                </lightning-layout-item> -->
+        <lightning-layout-item class="slds-grid_align-end">
+          <button class="slds-button nextPrevBtn slds-button_brand btnHover " onclick={handlePrevNext} name="Next">
+            {label.Next}
+          </button>
+        </lightning-layout-item>
+      </lightning-layout>
+    </lightning-layout>
+    <br>
+  </div>
+</template>

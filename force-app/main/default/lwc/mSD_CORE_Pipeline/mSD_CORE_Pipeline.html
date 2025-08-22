@@ -1,0 +1,179 @@
+<template>
+    <div style="padding-bottom:80px;">
+      <div>
+        <div class="bannercls">
+          <img src={bannerimg}>
+        </div>
+      </div>
+
+      <div class="container position_cls">
+        <div class="boxshadow_cls slds-grid slds-wrap slds-p-around_large">
+          <!-- Added mobDiv class for mobile -->
+          <div class="slds-size_12-of-12 mobDiv">
+            <div class="scrolldiv">
+              <div class="breadcrumbs slds-m-bottom_large">
+                <div class="container">
+                      <div class="breadcrumbs-content">
+                          <a href={siteNames.Dashboard} onclick={handleNavigateDashboard} class="dashboard-underline dashboard-underline-prop">
+                              {dashboard}
+                          </a>
+                          <div class="breadcrumb-separator">/</div>
+                          <span class="resource-catalog-prop">
+                              {pipelineInformationRequest}
+                          </span>
+                      </div>
+                  <h1 class="header-title">{pipelineInformationRequest}</h1>
+
+                  <p class="slds-col slds-size_12-of-12 header-desc">
+                    <!-- Added mobbr class for mobile screen -->
+                    {pipelineDescription}
+                    <br
+                      class="mobbr" />
+                       <!-- development programs and is updated quarterly. -->
+                  </p>
+
+                  <div class="lnbtns">
+                    <button class="medi_btn" onclick={showModal}> <span class="forward-looking">{pipelineForwardLooking}</span>
+                    </button>
+
+                  </div>
+                  <div class="pipeline-grayout">
+                    <!-- Added class pipeline-grayout-mobdiv for mobile screen -->
+                    <div class="slds-grid slds-wrap pipeline-grayout-mobdiv">
+                        <!-- Added class pipeline-mob-div for mobile screen -->
+                        <div
+                          class="slds-col slds-size_8-of-12 slds-large-size_8-of-12 slds-text-align_left pipeline-mob-div">
+                          <span><img class="hint-src" src={hint}></span> <span
+                            class="hint-pipeline">{pipelineText}</span>
+                        </div>
+                        
+                        <!-- Added class dashimg for mobile screen -->
+                        <div class="slds-col slds-size_4-of-12 slds-large-size_4-of-12 slds-text-align_right dashimg">
+                          <!-- Added onclick in span tag -->
+                          <span if:true={isMinVisible} onclick={hideList}><img class="img-hover margin-letft" src={minize}
+                              onclick={hideList}></span> <span class="img-hover margin-letft" if:true={isMaxVisible}
+                            onclick={showList}><img class="img-hover margin-letft" src={max}></span>
+                        </div>
+                    </div>
+
+                    <!-- Added class pipedesc-mob for mobile screen -->
+                      <div if:true={isVisibaleGrayList} class="slds-grid slds-wrap pipedesc-mob">
+                          <ul class="slds-list_dotted">
+                              <li>{pipelineLi1}</li>
+                              <li>{pipelineLi2}</li>
+                              <li>{pipelineLi3}</li>
+                              <li>{pipelineLi4}</li>
+                          </ul>
+                      </div>
+                  </div>
+
+                  <!--Added for Mobile Screen Start-->
+                  <div class="tabset-pickList">
+                      <div class="picklist-label">{pipelineJumpTo}</div>
+                      <lightning-combobox name="jumpTO" value={value} placeholder={mobTabvalue} options={tabsetOptions}
+                        onchange={handlePickListChange} variant="label-hidden" class="jump-to-pickList">
+                      </lightning-combobox>
+                  </div>
+
+                  <div class="pick-comp" if:true={mobilescreen}>
+                      <template if:true={isPhase2Bool}>
+                          <c-m-s-d_-c-o-r-e_-phase phase-type="Phase2" phase-type-label="Phase 2"
+                              total-count={phase2Count}></c-m-s-d_-c-o-r-e_-phase>
+                      </template>
+
+                      <template if:true={isPhase3Bool}>
+                          <c-m-s-d_-c-o-r-e_-phase phase-type="Phase3" phase-type-label="Phase 3"
+                              total-count={phase3Count}></c-m-s-d_-c-o-r-e_-phase>
+                      </template>
+                    
+                      <template if:true={isInreviewBool}>
+                          <c-m-s-d_-c-o-r-e_-phase phase-type="In Review" phase-type-label="In Review"
+                              total-count={inReviewCount}></c-m-s-d_-c-o-r-e_-phase>
+                      </template>
+                  </div>
+
+                  <!--Added for Mobile Screen End-->
+                  <div class="newTabset" if:false={mobilescreen}>
+                      <ul class="slds-tabs_default__nav" role="tablist">
+                        <li class={phase2lstcls} onclick={handleTabClick} data-id="phase2" data-count={phase2Count}
+                          style="list-style-type: none;" title="Activity" role="presentation" id="tab-default-1__item">
+                          <span class="slds-tabs_default__link " role="tab" tabindex="0" aria-selected="true"
+                            aria-controls="tab-default-1">{pipelinePhase2} <span class="badge"><span
+                                class="badge-content">{phase2Count}</span> </span></span>
+                        </li>
+                        <li class={phase3lstcls} data-id="phase3" onclick={handleTabClick} data-count={phase3Count}
+                          style="list-style-type: none;" title="Saved" role="presentation" id="tab-default-2__item">
+                          <a class="slds-tabs_default__link" role="tab" tabindex="-1" aria-selected="true"
+                            aria-controls="tab-default-2">{pipelinePhase3} <span class="badge"><span
+                                class="badge-content">{phase3Count}</span> </span></a>
+                        </li>
+                        <li class={inReviewlstcls} data-id="inreview" onclick={handleTabClick}
+                          style="list-style-type: none;" title="Appointments" role="presentation" data-count={inReviewCount}
+                          id="tab-default-3__item">
+                          <span class="slds-tabs_default__link" role="tab" tabindex="-1" aria-selected="true"
+                            aria-controls="tab-default-3">{pipelineInReview} <span class="badge"><span
+                                class="badge-content">{inReviewCount}</span></span></span>
+                        </li>
+                      </ul>
+                      
+                      <template if:true={tab1Bool}>
+                          <c-m-s-d_-c-o-r-e_-phase phase-type="Phase2" phase-type-label="Phase 2"
+                              total-count={phase2Count}></c-m-s-d_-c-o-r-e_-phase>
+                      </template>
+                      
+                      <template if:true={tab2Bool}>
+                        <c-m-s-d_-c-o-r-e_-phase phase-type="Phase3" phase-type-label="Phase 3"
+                              total-count={phase3Count}></c-m-s-d_-c-o-r-e_-phase>
+                      </template>
+                      
+                      <template if:true={tab3Bool}>
+                        <c-m-s-d_-c-o-r-e_-phase phase-type="In Review" phase-type-label="In Review"
+                              total-count={inReviewCount}></c-m-s-d_-c-o-r-e_-phase>
+                      </template>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- modal start -->
+    <template if:true={isShowModal}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+          aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open slds-modal_large popupmod" onclick={closeModal}>
+            <div class="slds-modal__container" onclick={closeModal}>
+                <!-- modal header start -->
+                <header class="slds-modal__header" onclick={showModal}>
+                    <div class="slds-grid slds-wrap ">
+                        <div class="slds-col slds-size_8-of-12 slds-large-size_8-of-12 slds-text-align_left headcls">
+                            <span class="header-modl-title header webkithyphensnone">{pipelineMerckForward}</span>
+                        </div>
+                        <!-- Added class closediv for mobile screen -->
+                        <div class="slds-col slds-size_4-of-12 slds-large-size_4-of-12 slds-text-align_right closediv">
+                            <span class="img-hoverspan" data-label='back to screen_X' onclick={closeModal}><img class="img-hover"
+                              src={MHEE_blue_cross_icon} ></span> <!--RT GA bug-->
+                        </div>
+                    </div>
+                </header>
+
+                <!-- modal body start -->
+                <div class="slds-modal__content" id="modal-content-id-1" onclick={showModal}>
+                    <p class="modal-para">{pipelineDescLn1}<br /><br />
+                      {pipelineDescLn2}<br /><br />
+                      {pipelineDescLn3}</p>
+                </div>
+
+                <!-- modal footer start-->
+                <footer class="slds-modal__footer footermodel" onclick={showModal}>
+                    <button class="medi-btn-modal" data-label='back to screen_button' onclick={closeModal}> <span
+                        class="continue-text"> {pipelineContinue}</span>
+                    </button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" onclick={closeModal}></div>
+    </template>
+    <!-- modal end -->
+</template>

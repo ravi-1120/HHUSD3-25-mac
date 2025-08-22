@@ -1,0 +1,547 @@
+<template>
+    <!-- <div class="learn-more-mfr-collapsed-desktop" if:true={isGuestUser}> -->
+    <div class="learn-more-mfr-collapsed-desktop">
+        <div class="container">
+            <div class="breadcrumbs-component">
+                <div class="breadcrumb">
+                    <div class={breadcrumb2}><a onclick={loginclick}>Log in</a></div>
+                </div>
+                <div class="end-breadcrumb">
+                    <div class={breadcrumb3} onclick={reloadPage}> / Learn more</div>
+                </div>
+            </div>
+
+
+            <div if:false={mheescreen} class="learn-more-about-the-mfr-portal">
+                Learn more about the MFR portal
+            </div>
+            <div if:true={mheescreen} class="learn-more-about-the-mfr-portal">
+                {MSD_Core_MHEE_Learnmorehead}
+            </div>
+
+            <div class="content3">
+                <div>
+                    <img class="hero-employees-working-remotely-hi-300-dpi-1" src={learnMoreWorkingRemote}/>
+                </div>
+                <div>
+                    <div if:false={mheescreen} class="the-merck-formulary-resources-mfr-portal-offers-data-and-resources-to-help-support-formulary-decisions-use-the-portal-to-connect-with-your-merck-account-team-request-information-and-save-resources-in-a-personalized-library">
+                        The Merck Formulary Resources (MFR) portal offers data and resources to
+                        help support formulary decisions.
+                        <br /><br/>
+                        Use the portal to connect with your Merck account team, request
+                        information, and save resources in a personalized library.
+                    </div>
+
+                    <div if:true={mheescreen} class="the-merck-formulary-resources-mfr-portal-offers-data-and-resources-to-help-support-formulary-decisions-use-the-portal-to-connect-with-your-merck-account-team-request-information-and-save-resources-in-a-personalized-library">
+                        The Merck Medical & Health Economic Evidence (MHEE) portal offers 
+                        resources to help support formulary decisions.
+                        <br /><br/>
+                        Use the portal to connect with your Merck medical affairs team, browse information, 
+                        and learn more about research and innovation at Merck.
+                    </div>
+
+                    <div class={primarybutton2} onclick={singnupclick}>
+                        <div class="button-text2"><a href={signupLinkHref} id="signupLink">Sign up</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div if:false={mheescreen} class="rectangle-54">
+            <div class="container">
+                <div class="dashboard-callout3">
+                    <div class="frame-24">
+                        <div class="frame-23">
+                        <div class="_2-controls-buttons-1-primary-3-icon-3-small-1-default">
+                            <img class="background3" src={learnMoreUser}/>
+                        </div>
+                        <div class="complete-your-eligib2">
+                            Your Merck account team at your fingertips
+                        </div>
+                        </div>
+                        <div class="in-order-to-give-you">
+                            <ul class="ul">
+                                <li>View your Merck account team contact information on your dashboard.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-callout2">
+                    <div class="frame-24">
+                        <div class="frame-23">
+                        <div class="_2-controls-buttons-1-primary-3-icon-3-small-1-default">
+                            <img class="background2" src={learnMoreDesktop}/>
+                        </div>
+                        <div class="complete-your-eligib">Personalized portal experience</div>
+                        </div>
+                        <div class="in-order-to-give-you">
+                            <ul class="ul">
+                                <li>Bookmark relevant resources to a library.</li>
+                                <li>Receive email notifications when activity on the portal occurs.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-callout">
+                    <div class="frame-24">
+                        <div class="frame-23">
+                            <div class="_2-controls-buttons-1-primary-3-icon-3-small-1-default">
+                                <img class="background" src={learnMoreInfo} />
+                            </div>
+                            <div class="complete-your-eligib">Request information</div>
+                        </div>
+                        <div class="in-order-to-give-you">
+                            <ul class="ul">
+                                <li>Request additional information and presentations.</li>
+                                <li>View your requests and upcoming appointments.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- MHEE div starts -->
+
+        <div if:true={mheescreen} class="mheerectangle-54">
+            <div class="container">
+                <div class="dashboard-callout3">
+                    <div class="frame-24">
+                        <div class="frame-23">
+                        <div class="mhee_2-controls-buttons-1-primary-3-icon-3-small-1-default">
+                            <img class="background3" src={Mheepipelineimg}/>
+                        </div>
+                        <div class="mheecomplete-your-eligib2">
+                            Pipeline, at your fingertips
+                        </div>
+                        </div>
+                        <div class="in-order-to-give-you">
+                            <ul class="ul">
+                                <li>View detailed and up-to-date information on late-stage clinical development programs at Merck.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-callout2">
+                    <div class="frame-24">
+                        <div class="frame-23">
+                        <div class="mhee_2-controls-buttons-1-primary-3-icon-3-small-1-default">
+                            <img class="background2" src={Mheepersonalisedimg}/>
+                        </div>
+                        <div class="mheecomplete-your-eligib">Personalized portal experience</div>
+                        </div>
+                        <div class="in-order-to-give-you">
+                            <ul class="ul">
+                                <li>Meet with your medical affairs director for a personalized experience.</li>
+                                <li>Receive email notifications when activity on the portal occurs.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-callout">
+                    <div class="frame-24">
+                        <div class="frame-23">
+                            <div class="mhee_2-controls-buttons-1-primary-3-icon-3-small-1-default">
+                                <img class="background" src={Mheerequestinfo} />
+                            </div>
+                            <div class="mheecomplete-your-eligib">Request information</div>
+                        </div>
+                        <div class="in-order-to-give-you">
+                            <ul class="ul">
+                                <li>Request additional information and presentations.</li>
+                                <li>View your requests and upcoming appointments.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MHEE DIV ENDS -->  
+
+        <div class="container">
+            <div class="how-it-works">How it works</div> 
+
+            <div class="once-you-ve-been-verified-as-a-health-care-decision-maker-you-ll-be-able-to-view-our-product-catalog-and-the-resources-we-offer-to-support-formulary-decisions-you-ll-also-be-able-to-schedule-appointments-and-connect-will-your-merck-account-team">
+                Once you’ve been verified as a health care decision maker, 
+                you’ll be able to view the catalog of medical affairs resources we offer to support formulary decisions. 
+                You’ll also be able to schedule appointments and connect will your Merck medical affairs team.
+            </div>
+
+            <div if:false={mheescreen} class="eventscontainer">
+                <div>
+                    <img class="hero-relentless-white-hi-300-dpi-3" src={learnMoreRelentless}/>
+                </div>
+                <div class="event-card">
+                    <div class="content2">
+                        <div class="events">
+                            <div class="level-2">
+                                <div class="timeline">
+                                <div class="line"></div>
+                                <div class="dot"></div>
+                                </div>
+                                <div class="frame-217">
+                                <div class="event-2">Sign up</div>
+                                <div class="wednesday-october-5th-2022-at-7-30-pm">
+                                    After signing up, you’ll be verified as a health care decision
+                                    maker and one of our account executives will serve as your
+                                    point-of-contact.
+                                </div>
+                                </div>
+                            </div>
+                            <div class="level-2">
+                                <div class="timeline">
+                                <div class="line2"></div>
+                                <div class="dot"></div>
+                                </div>
+                                <div class="frame-217">
+                                <div class="event-2">Browse catalog</div>
+                                <div class="wednesday-october-5th-2022-at-7-30-pm">
+                                    From your dashboard, you’ll be able to access our product catalog
+                                    and the resources available for each product.
+                                </div>
+                                </div>
+                            </div>
+                            <div class="level-3">
+                                <div class="timeline">
+                                <div class="line2"></div>
+                                <div class="dot"></div>
+                                </div>
+                                <div class="frame-217">
+                                <div class="event-2">Schedule appointments</div>
+                                <div class="wednesday-october-5th-2022-at-7-30-pm">
+                                    For presentation-based resources, you’ll be able to request
+                                    appointments with your time, date, and meeting format preferences.
+                                </div>
+                                </div>
+                            </div>
+                            <div class="level-4">
+                                <div class="timeline">
+                                <div class="line2"></div>
+                                <div class="dot"></div>
+                                </div>
+                                <div class="frame-217">
+                                <div class="event-2">Request information</div>
+                                <div class="wednesday-october-5th-2022-at-7-30-pm">
+                                    The portal provides contact information for your entire Merck
+                                    account team so you can request information when you need it.
+                                </div>
+                                </div>
+                            </div>
+                            <div class="level-2">
+                                <div class="timeline">
+                                    <div class="line3"></div>
+                                    <div class="dot"></div>
+                                </div>
+                                <div class="frame-217">
+                                    <div class="event-2">Bookmark resources</div>
+                                    <div class="wednesday-october-5th-2022-at-7-30-pm">
+                                        From the catalog, you can bookmark relevant resources to a
+                                        personalized library for quick reference.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- MHEE DIV STARTS -->
+            <div if:true={mheescreen} class="eventscontainer">
+                <div>
+                    <img class="mheehero-relentless-white-hi-300-dpi-3" src={learnMoreRelentless}/>
+                </div>
+                <div class="mheeevent-card">
+                    <div class="content2">
+                        <div class="events">
+                            <div class="level-2">
+                                <div class="timeline">
+                                <div class="line"></div>
+                                <div class="mheedot"></div>
+                                </div>
+                                <div class="frame-217">
+                                <div class="event-2">Sign up</div>
+                                <div class="wednesday-october-5th-2022-at-7-30-pm">
+                                    After signing up, you’ll be verified as a health care decision maker and 
+                                    one of our Merck medical affairs directors will serve as your point-of-contact.
+                                </div>
+                                </div>
+                            </div>
+                            <div class="level-2">
+                                <div class="timeline">
+                                <div class="line2"></div>
+                                <div class="mheedot"></div>
+                                </div>
+                                <div class="frame-217">
+                                <div class="event-2">Browse our catalog of resources</div>
+                                <div class="wednesday-october-5th-2022-at-7-30-pm">
+                                    From your dashboard, you’ll be able to access our catalog and available resources.
+                                </div>
+                                </div>
+                            </div>
+                            <div class="level-3">
+                                <div class="timeline">
+                                <div class="line2"></div>
+                                <div class="mheedot"></div>
+                                </div>
+                                <div class="frame-217">
+                                <div class="event-2">Explore the pipeline</div>
+                                <div class="wednesday-october-5th-2022-at-7-30-pm">
+                                    Explore the latest information about Merck’s research pipeline, across a variety of therapeutic areas. 
+                                </div>
+                                </div>
+                            </div>
+                            <div class="level-4">
+                                <div class="timeline">
+                                <div class="line3"></div>
+                                <div class="mheedot"></div>
+                                </div>
+                                <div class="frame-217">
+                                <div class="event-2">Schedule appointments</div>
+                                <div class="wednesday-october-5th-2022-at-7-30-pm">
+                                    For additional information on our research pipeline, 
+                                    you’ll be able to request appointments with your time, 
+                                    date, and meeting format preferences.
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- MHEE DIV ENDS -->
+        </div>
+
+        <div if:false={mheescreen} class="rectangle-58">
+            <div class="content">
+                <div class="get-started">Get started</div>
+                <div class="primary-button" data-id="signupnow" data-buttonname="signupnow" onclick={singnupclick}>
+                     <div class="button-text"><a href={signupLinkHref}>Sign up now</a></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MHEE DIV STARTS  -->
+        <div if:true={mheescreen} class="mheerectangle-58">
+            <div class="content">
+                <div class="get-started">Get started</div>
+                <div class="mheeprimary-button" data-id="signupnow" data-buttonname="signupnow" onclick={singnupclick}>
+                     <div class="button-text" data-buttonname="signupnow"><a href={signupLinkHref}>Sign up now</a></div>
+                </div>
+            </div>
+        </div>
+        <!-- MHEE DIV ENDS  -->
+
+        <div if:false={mheescreen} class="container footer-padding">
+            <div class="dropdown4">
+                <div class="header">
+                    <div class="label">Explore further</div>
+                    <div class="spacers"></div>
+                </div>
+            </div>
+
+            <div class="dropdown3">
+                <div class="text-box" >
+                    <div class="text" onclick={toggleBenefits}>
+                    <div class="entered-text">
+                        What are the benefits of using the Merck Formulary Resources portal?
+                    </div>
+                    </div>
+                    <img class="plus4" src={learnMorePlus} if:false={showBenefits} onclick={toggleBenefits}/>
+                    <img class="plus4" src={learnMoreMinus} if:true={showBenefits} onclick={toggleBenefits}/>
+                </div>
+
+                <div class="dropdown-item-1" if:true={showBenefits}>
+                    <div class="text">
+                        <div class="entered-text p">
+                            The Merck Formulary Resources (MFR) portal allows health care decision
+                            makers to view, access, and request information that can help support
+                            formulary decisions. Each product has a resource catalog where you can
+                            view available resources and request presentations.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dropdown3">
+                <div class="text-box" >
+                    <div class="text" onclick={toggleAddResources}>
+                    <div class="entered-text">
+                        How can health care professionals access additional resources on the
+                        portal?
+                    </div>
+                    </div>
+                    <img class="plus4" src={learnMorePlus} if:false={showAddResources} onclick={toggleAddResources}/>
+                    <img class="plus4" src={learnMoreMinus} if:true={showAddResources} onclick={toggleAddResources}/>
+                </div>
+
+                <div class="dropdown-item-1" if:true={showAddResources} >
+                    <div class="text">
+                        <div class="entered-text p">
+                            You can see available resources by browsing the portal’s product catalog or by reaching out to your account executive from the <b>My contacts at Merck</b> section of your dashboard.
+                        </div><br/>
+                        <div class="entered-text p">
+                            More resources are being added to the portal, so check back often.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dropdown2">
+                <div class="text-box" >
+                    <div class="text" onclick={togglePortal}>
+                    <div class="entered-text">
+                        How do I search for a specific product on the formulary portal?
+                    </div>
+                    </div>
+                    <img class="plus4" src={learnMorePlus} if:false={showPortal} onclick={togglePortal}/>
+                    <img class="plus4" src={learnMoreMinus} if:true={showPortal} onclick={togglePortal}/>
+                </div>
+
+                <div class="dropdown-item-1" if:true={showPortal} >
+                    <div class="text">
+                        <div class="entered-text p">
+                            You can view our full list of products with available resources from the <a>Product catalog</a>. If you would like to discuss a product not listed on the MFR portal, please reach out to your <a>account executive</a> for more information.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <div class="text-box">
+                    <div class="text" onclick={toggleFormularyResources}>
+                    <div class="entered-text">
+                        Is there a mobile-friendly version of the Merck Formulary Resources
+                        portal?
+                    </div>
+                    </div>
+                    <img class="plus4" src={learnMorePlus} if:false={showFormularyResources} onclick={toggleFormularyResources}/>
+                    <img class="plus4" src={learnMoreMinus} if:true={showFormularyResources} onclick={toggleFormularyResources}/>
+                </div>
+
+                <div class="dropdown-item-1" if:true={showFormularyResources} >
+                    <div class="text">
+                        <div class="entered-text p">
+                            Yes! The Merck Formulary Resources portal can be accessed on both desktop
+                            and mobile devices.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        <!-- MHEE DIV STARTS -->
+        <div if:true={mheescreen} class="container footer-padding">
+            <div class="dropdown4">
+                <div class="header">
+                    <div class="label">Explore further</div>
+                    <div class="spacers"></div>
+                </div>
+            </div>
+
+            <div class="dropdown3">
+                <div class="mheetext-box">
+                    <div class="text">
+                    <div class="mheeentered-text">
+                        <!-- What are the benefits of using the Merck Formulary Resources portal? -->
+                        What are the benefits of using the Merck Medical & Health Economic Evidence portal?
+                    </div>
+                    </div>
+                    <img class="plus4" src={Mheeprupplusimg} if:false={showBenefits} onclick={toggleBenefits}/>
+                    <img class="plus4" src={Mheepurpminusimg} if:true={showBenefits} onclick={toggleBenefits}/>
+                </div>
+
+                <div class="dropdown-item-1" if:true={showBenefits}>
+                    <div class="text">
+                        <div class="mheeentered-text p">
+                            <!-- The Merck Formulary Resources (MFR) portal allows health care decision
+                            makers to view, access, and request information that can help support
+                            formulary decisions. Each product has a resource catalog where you can
+                            view available resources and request presentations. -->
+                            The Merck Medical & Health Economic Evidence portal offers a variety of resources to browse and allows 
+                            customers to schedule appointments with their Medical Affairs director.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dropdown3">
+                <div class="mheetext-box">
+                    <div class="text">
+                    <div class="mheeentered-text">
+                        <!-- How can health care professionals access additional resources on the
+                        portal? -->
+                        Can health care professionals access additional resources on the portal?
+                    </div>
+                    </div>
+                    <img class="plus4" src={Mheeprupplusimg} if:false={showAddResources} onclick={toggleAddResources}/>
+                    <img class="plus4" src={Mheepurpminusimg} if:true={showAddResources} onclick={toggleAddResources}/>
+                </div>
+
+                <div class="dropdown-item-1" if:true={showAddResources}>
+                    <div class="text">
+                        <div class="mheeentered-text p">
+                            <!-- You can see available resources by browsing the portal’s product catalog or by reaching out to your account executive from the <b>My contacts at Merck</b> section of your dashboard. -->
+                            The  Merck Medical & Health Economic Evidence portal is only intended for formulary health care decision makers. However, 
+                            health care professionals can learn more about our research efforts on <a class="merckcls" onclick={onmerckclick}>Merck.com</a>.
+                        <!-- </div><br/>
+                        <div class="mheeentered-text p">
+                            More resources are being added to the portal, so check back often.
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dropdown2">
+                <div class="mheetext-box">
+                    <div class="text">
+                    <div class="mheeentered-text">
+                        <!-- How do I search for a specific drug on the formulary portal? -->
+                        What kind of resources are available on the Merck Medical & Health Economic Evidence portal?
+                    </div>
+                    </div>
+                    <img class="plus4" src={Mheeprupplusimg} if:false={showPortal} onclick={togglePortal}/>
+                    <img class="plus4" src={Mheepurpminusimg} if:true={showPortal} onclick={togglePortal}/>
+                </div>
+
+                <div class="dropdown-item-1" if:true={showPortal}>
+                    <div class="text">
+                        <div class="mheeentered-text p">
+                            <!-- You can view our full list of products with available resources from the <a>Product catalog</a>. If you would like to discuss a product not listed on the MFR portal, please reach out to your <a>account executive</a> for more information. -->
+                            Our catalog of resources is growing. You can expect to find information about our pipeline,  
+                            disease state information, and more.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <div class="mheetext-box">
+                    <div class="text">
+                    <div class="mheeentered-text">
+                        <!-- Is there a mobile-friendly version of the Merck Formulary Resources
+                        portal? -->
+                        Is there a mobile-friendly version of the Medical & Health economic portal?
+                    </div>
+                    </div>
+                    <img class="plus4" src={Mheeprupplusimg} if:false={showFormularyResources} onclick={toggleFormularyResources}/>
+                    <img class="plus4" src={Mheepurpminusimg} if:true={showFormularyResources} onclick={toggleFormularyResources}/>
+                </div>
+
+                <div class="dropdown-item-1" if:true={showFormularyResources}>
+                    <div class="text">
+                        <div class="mheeentered-text p">
+                            <!-- Yes! The Merck Formulary Resources portal can be accessed on both desktop
+                            and mobile devices. -->
+                            Yes! The  Merck Medical & Health Economic Evidence portal can be accessed on both desktop and mobile devices.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- MHEE DIV STARTS -->
+        </div>
+    </div>
+    <div style="height: 80px; background-color: white;"></div>
+</template>

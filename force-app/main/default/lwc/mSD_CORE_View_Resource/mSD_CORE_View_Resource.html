@@ -1,0 +1,34 @@
+<template>
+    <div class="details">
+        <div class="thumbnails">
+            <div class="frame-23">
+                <div class="tag-expiration-cta">
+                    <div class="primary-button" onclick={goBack}>
+                        <div class="buttton-master2">
+                            <div class="left-icon">
+                                <img class="icon2" src={leftarrowicon}/>
+                            </div>
+                            <div class="button-text2">Back</div>
+                        </div>
+                    </div>
+
+                    <div class="title">
+                        {iframeTitle}
+                    </div>
+                </div>
+            </div>
+            <iframe src={iframeUrl} class="screencaptureinteractive"></iframe>
+        </div>
+        <div class="rotate-message" if:true={showRotateMessage}>
+            <div>
+                <button class="slds-button closebuttn" onclick={closeResponse}><span> X </span></button>
+            </div>
+            <div>
+                <img class="rotatimgcls" src={MheeRotatephone}>
+            </div>
+            <div class="rotatmatrcls">
+                <p>Rotate your device for the best experience</p>
+            </div>
+        </div>
+    </div>      
+</template>

@@ -1,0 +1,363 @@
+<template>
+    <div class="maincontainer ">
+        <div class="bannercls">
+            <img src={bannerimg} alt="Banner">
+        </div>
+        <div class="container">
+            <div class="boxshadow_cls">
+                <!-- Breadcrumb Navigation -->
+                <div class="information">
+                    <template if:false={isMobile410pxD}>
+                        <div class="breadcrumbs">
+                            <a href={mheedomain} target="_self" onclick={dashclick}>Dashboard</a><span> / </span><a
+                                href={allResourcesurl} target="_self" onclick={resourceclick}>Resource
+                                catalog</a><span> / </span><a href="javascript:void(0);" class="removeCursor">Medical
+                                information</a>
+                        </div>
+                    </template>
+                    <template if:true={isMobile410pxD}>
+                        <div class="breadcrumbs">
+                            <a href={mheedomain} target="_self"> Dashboard</a><span> / </span><a href={allResourcesurl}
+                                target="_self">...</a><span> / </span><a href="javascript:void(0);"
+                                class="removeCursor">Medical information</a>
+                        </div>
+                    </template>
+
+                    <!-- Title Section -->
+                    <div class="title-section">
+                        <template if:false={isMobile343pxD}>
+                            <h2>Medical information</h2>
+                        </template>
+                        <template if:true={isMobile343pxD}>
+                            <h3>Medical information</h3>
+                        </template>
+                        <p>Search our information database or submit a <a href="javascript:void(0);"
+                                onclick={openModal}>Medical Information Request</a>.</p>
+                    </div>
+
+                    <!-- Warning Notice -->
+                    <div class="notice">
+                        <span class="icon"></span>
+                        <p>The searchable database is intended to provide information in response to unsolicited
+                            inquiries. <br/> It may not contain all of the available information on a particular topic.
+                        </p>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div class="contact-info">
+                        <p>To report suspected adverse reactions, contact the Merck National Service Center at  <a href="tel:1-800-672-6372" onclick={contactclick}>1-800-672-6372</a> or the FDA at <a href="tel:1-800-FDA-1088" onclick={contactclick1}>1-800-FDA-1088</a> or <a href="http://www.fda.gov/medwatch" onclick={linkclick}> http://www.fda.gov/medwatch</a>.
+                        </p>
+                    </div>
+                    <div class="company-info">
+                        <p>
+                            Our company will save the contact information, medical information, and other information
+                            that you share with us. We may use this information, for example,
+                            to answer your questions and to inform health agencies. The information will be handled
+                            confidentially and in accordance with applicable law.
+                            You have the right to request access to your data and correct any errors. Read our full
+                            statement on how we handle your information at <a class="ci-link" href="https://www.msdprivacy.com/" onclick={linkclick1} target="_blank">
+                                www.msdprivacy.com.</a>
+                        </p>
+                    </div>
+                </div>
+                <!-- <hr class="line"> -->
+                <!-- Search Section -->
+                <div class="search-section">
+                    <p>To search the information database, you <strong>must</strong> select a product and include at
+                        least 2 unique keywords in the search bar below.</p>
+                    <div class="search-fields">
+                        <div class="search-product form-field">
+                            <div class="slds-form-element" style="margin-bottom: 0px;">
+                                <div class="slds-form-element__control">
+                                    <div class="slds-combobox_container">
+                                        <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click"
+                                            data-labelname="Product" onclick={handleDropdown}>
+                                            <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right"
+                                                role="none" style=" width: 100%; box-sizing: border-box;">
+                                                <label class="label-cls label-cls-purple" if:true={showProductLabel} for="product">Product</label>
+                                                <input type="text" data-inputno="1"
+                                        class={productClass}
+                                        required onchange={handleProductSearch} onclick={onProductClick} oninput={handleProductSearch} value={selectedProduct}
+                                        aria-autocomplete="list" aria-controls="listbox-id-9" aria-expanded="false"
+                                        aria-haspopup="listbox" role="combobox" placeholder="Product" data-product={selectedProduct}
+                                        style="width: 100%;" data-id="Product"/>
+                                                <span class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right ">
+                                        <lightning-icon class="slds-icon slds-icon slds-icon_x-small slds-icon-text-default"
+                                          icon-name="utility:down" size="x-small" alternative-text="Chevron Down"
+                                          title="Chevron Down"></lightning-icon>
+                                      </span>
+                                            </div>
+                                            <div class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid"
+                                                role="listbox" tabindex="0" aria-busy="false"
+                                                onmouseleave={handleDefaults}>
+                                                <ul for:each={filteredProducts} for:item="org" key={org}
+                                                    class="slds-listbox slds-listbox_vertical" role="presentation">
+                                                    <li role="presentation" class="slds-listbox__item"
+                                                        data-product-id={org.Id} data-product-name={org.Generic_Name__c}
+                                                        data-id={org.Product_Code__c} value={org.Product_Name__c}
+                                                        onclick={handleProductSelection}>
+                                                        <div key={org}
+                                                            class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small"
+                                                            role="option">
+                                                            <span class="slds-media__figure slds-listbox__option-icon"></span>
+                                                            <span class="slds-media__body">
+                                              <span class="slds-truncate">{org.Product_Name__c} {org.Generic_Name__c}</span>
+                                                            </span>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <template if:true={productError}>
+                                    <p class="error-message">{productError}</p>
+                                </template>
+                            </div>
+                        </div>
+                        <div class="search-keywords form-field">
+                            <label class="label-cls label-cls-purple" if:true={showKeywordLabel} for="keywords">Keywords</label>
+                            <input type="text" id="keywords"  oninput={handleKeywordChange} onclick={onKeywordClick} placeholder="Keywords" class={keywordClass}>
+                            <template if:true={keywordError}>
+                                <p class="error-message">{keywordError}</p>
+                            </template>
+                        </div>
+                        <div class="search-button">
+                            <button onclick={handleSearch}>Search</button>
+                        </div>
+                    </div>
+
+                    <template if:true={showMIRTestResult}>
+                        <p>{codedCaseResponse}</p>
+                    </template>
+
+                    <!-- Results Section -->
+                    <div class="results-section" if:true={isdocumentsExit}>
+                        <div class="productresult">
+                            <template for:each={allDocuments} for:item="doc">
+                                <h2 key={doc.productFormId}>{doc.productName}
+                                    <span class="genericName">{doc.productGenericName}</span></h2>
+                                <div class="links" key={doc.productName}>
+                                    <template for:each={doc.proForm} for:item="pff">
+                                        <a key={pff.displayName} data-productname={doc.productName}
+                                            data-href={pff.productFormURL} class="link-med-guide"
+                                            data-record={pff.displayName} title={pff.displayName}
+                                            style="width:fit-content;" target="_blank" href={pff.productFormURL}
+                                            onclick={pdflinkclick}>
+                                            <img src={docimg} alt="Document" class="doc-icon">
+                                            <span class="displaydocName">{pff.displayName}</span>
+                                        </a>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                        <div class="spacer-line">&nbsp;</div>
+                        <div class="results" if:true={issearchResultEsixt}>
+                            <div class="results-block">
+                                <h3>Results</h3>
+                                <h4 class="resultdescription">{resultCount} results for {productFullName}</h4>
+                                <p class="text-info">
+                                    If your search does not return the information you are seeking, please try different
+                                    search terms or submit a <a onclick={openModal} href="#"> Medical Information
+                                        Request</a>.
+                                </p>
+                            </div>
+
+                            <div class="results-list">
+                                <template for:each={results} for:item="result">
+                                    <div key={result._source.id} class="result-item">
+                                        <p>{result._source.title}</p>
+
+                                        <template if:true={showMIRTestResult}>
+                                            <p>{result._source.external_payor_portal__c}</p>
+                                        </template>
+
+                                        <div class="openbtn">
+                                            <button class="open-button" data-title={result._source.title} data-uri={result._source.uri} data-docnum={result._source.document_number} data-majorver={result._source.major_version_number__v} data-minorver={result._source.minor_version_number__v} data-docid={result._source.id} onclick={handleOpen}>Open</button>
+                                        </div>
+                                    </div>
+                                </template>
+                                <!-- <div><span>[</span>{currentPageResultCount}<span>]</span> of <span>[</span>{resultCount}<span>]</span></div> -->
+                                <div>{pageRangeText}</div>
+                            </div>
+
+                            <template if:true={showPagination}>
+                                <div class="pagination">
+                                    <div class="pagination-button" onclick={goToPreviousPage} if:false={firstPage}>
+                                        <div class="buttton-master2">
+                                            <div class="left-icon">
+                                                <img class="icon6" src={leftarrowicon}/>
+                                            </div>
+                                            <div class="button-text2">Previous</div>
+                                        </div>
+                                    </div>
+                                    <div class="numbers">
+                                        <template for:each={pageArray} for:item="page">
+                                            <div class={page.css} key={page.number} data-pagenumber={page.number}
+                                                onclick={goToPage}>
+                                                <div class={page.text}>{page.number}</div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                    <div class="pagination-button4" onclick={goToNextPage} if:false={lastPage}>
+                                        <div class="button-text2">Next</div>
+                                        <div class="right-icon">
+                                            <img class="icon7" src={rightarrowicon}/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+
+                        <!-- No results Foubd  -->
+                        <div class="results-sec" if:true={noResultsfound}>
+                            <div class="results-block">
+                                <h3 class="heading">Results</h3>
+                                <h4 class="sub-heading">No Results Found</h4>
+                                <p class="para">Please try different search terms or submit a <a class="mirModalLink"
+                                        onclick={openModal} href="#"> Medical Information Request</a>.</p>
+                                <ul class="noresultsList">
+                                    <li>Use more specific search terms.</li>
+                                    <li>Check for specific errors and typos.</li>
+                                    <li>Try singular or plural variations of your search terms.</li>
+                                    <li>Try another word, phrase, or synonym for your search terms.</li>
+                                    <li>Include the word "and" in-between related terms.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div if:true={showModal}>
+                    <div class="modal-content">
+                        <div class="slds-scope">
+                            <div class="slds-modal slds-fade-in-open custom-slds-modal">
+                                <div class="mirModal">
+                                    <div class="slds-grid slds-grid_align-spread slds-modal-header">
+                                        <h2>Submit a Medical Information Request</h2>
+                                        <span class="close" onclick={closeModal}><img class="close_icon" src={closeicon} alt="Close"></span>
+                                    </div>
+                                    <div class="slds-mirModal-content">
+                                        <p>For healthcare professionals in the United States and its territories only.
+                                        </p>
+                                        <p class="privacy-text">
+                                            Our company will save the contact information, medical information, and
+                                            other information that you share with us. We may use this information, for
+                                            example, to answer your questions and to inform health agencies. The
+                                            information will be handled confidentially and in accordance with applicable
+                                            law. You have the right to request access to your data and correct any
+                                            errors. Read our full statement on how we handle your information at <a
+                                                href="https://www.msdprivacy.com/" onclick={poplinkclick}
+                                                target="_blank">www.msdprivacy.com</a>.
+                                        </p>
+                                        <div class="modal-form">
+                                            <div class="search-product form-field">
+                                                <div class="slds-form-element" style="margin-bottom: 0px;">
+                                                    <div class="slds-form-element__control">
+                                                        <div class="slds-combobox_container">
+                                                            <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click"
+                                                                data-labelname="Product"
+                                                                onclick={handleDropdowninModal}>
+                                                                <div class="slds-combobox__form-element modal_product_DropDown slds-input-has-icon slds-input-has-icon_right"
+                                                                    role="none"
+                                                                    style=" width: 50%; box-sizing: border-box;">
+                                                                    <label class="label-cls label-cls-purple" if:true={showProductLabelinModel} for="product">Product</label>
+                                                                    <input type="text" data-inputno="1"
+                                                            class={productClassinModal}
+                                                            required onchange={handleProductSearchinModal} onclick={onProductClickinModal} oninput={handleProductSearchinModal} value={selectedProductinModal}
+                                                            aria-autocomplete="list" aria-controls="listbox-id-9" aria-expanded="false"
+                                                            aria-haspopup="listbox" role="combobox" placeholder="Product" data-product={selectedProductinModal}
+                                                            style="width: 100%;" data-id="ProductinModal"/>
+                                                                    <span if:false={productErrorinModal} class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right ">
+                                                            <lightning-icon class="slds-icon slds-icon slds-icon_x-small slds-icon-text-default"
+                                                            icon-name="utility:down" size="x-small" alternative-text="Chevron Down"
+                                                            title="Chevron Down"></lightning-icon>
+                                                        </span>
+                                                                </div>
+                                                                <div class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid modaldropdown"
+                                                                    role="listbox" tabindex="0" aria-busy="false"
+                                                                    onmouseleave={handleDefaultsinModal}>
+                                                                    <ul for:each={filteredProductsinModal}
+                                                                        for:item="org" key={org}
+                                                                        class="slds-listbox slds-listbox_vertical"
+                                                                        role="presentation">
+                                                                        <li role="presentation"
+                                                                            class="slds-listbox__item"
+                                                                            data-product-id={org.Id}
+                                                                            data-id={org.Product_Code__c}
+                                                                            value={org.Product_Name__c}
+                                                                            onclick={handleProductSelectioninModal}>
+                                                                            <div key={org}
+                                                                                class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small"
+                                                                                role="option">
+                                                                                <span class="slds-media__figure slds-listbox__option-icon"></span>
+                                                                                <span class="slds-media__body">
+                                                                    <span class="slds-truncate">{org.Product_Name__c}
+                                                                    {org.Generic_Name__c}</span>
+                                                                                </span>
+                                                                            </div>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <template if:true={productErrorinModal}>
+                                                        <p class="error-message">{productErrorinModal}</p>
+                                                    </template>
+                                                </div>
+                                            </div>
+                                            <!-- Textarea for Request -->
+                                            <div class="question-request">
+                                                <textarea placeholder="Enter your question or request." class={requestClassinModal} onfocusout={setplaceholder} oninput={handleRequestInput}></textarea>
+                                                <label class="placeholder-label" if:true={showTextareaLabelinModel} for="textarea">Enter your question or request</label>
+
+                                                <template if:true={requestError}>
+                                                    <p class="error-message">{requestError}</p>
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modal-footer">
+                                    <!-- Submit Button -->
+                                    <div class="buttonClass">
+                                        <button class="submit-button" onclick={handleSubmit}>Submit</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slds-backdrop slds-backdrop_open"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div if:true={showMirCaseSuccessModal}>
+                    <div class="slds-modal slds-fade-in-open success-modal">
+                        <div class="slds-scope">
+                            <div class="slds-modal slds-fade-in-open removeBg">
+                                <div class="slds-modal__container custom-modal removeBg">
+                                    <div class="custom-modal-header">
+                                        <img src={successModal} class="SuccessImg" alt="Illustration"/>
+                                        <button class="slds-button slds-button_icon slds-modal__close custom-close" onclick={closeMirCaseModal}>
+                                            <img src={closeButton} alt="closeButton" />
+                                        </button>
+                                    </div>
+                                    <div class="slds-modal__content custom_modal_content">
+                                        <h1 class="title slds-m-bottom_small">Success!</h1>
+                                        <p class="caption">Your Medical Information Request was submitted.</p>
+                                        <div class="action_btns">
+                                            <button class="slds-button slds-button_brand custom-button dashboard_btn" onclick={goToDashboard}>Dashboard</button>
+                                            <button class="slds-button slds-button_outline-brand custom-button close_btn" onclick={closeMirCaseModal}>Close</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slds-backdrop slds-backdrop_open"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

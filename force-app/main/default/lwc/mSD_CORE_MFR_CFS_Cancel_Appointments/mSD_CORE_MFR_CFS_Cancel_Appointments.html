@@ -1,0 +1,111 @@
+<template>
+    <!-- <template if:true={closeallpopup}> -->
+    <div if:false={isRequestAnotherReview}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+            class="slds-modal popupheight slds-fade-in-open">
+            <div class="slds-modal__container">
+                <div class="containerPopup" class:collapsed={isCollapsed}>
+                    <div class="left-panel-popup" if:false={isCancelAppointmentPopup}>
+                        <div class="margin_bottom cancel_header_div">
+                            <img class="icncls" src={cancel_Icon}>
+                            <div class="cancel_header">
+                                Cancel appointment
+                            </div>
+                        </div>
+
+                        <div class="Contract_Header">{header}</div>
+                        <div class="contract_description margin_bottom">
+                            {description}
+                        </div>
+
+                        <div class="pndappcls">
+                            Scheduled appointment(s)
+                        </div>
+                        <div class="pndmaincls margin_bottom">
+                            <div>
+                                <img src={calender_icon} alt="Image" />
+                            </div>
+                            <!-- <div class="pndtopicls">
+                                {selectedMeetingList.topicDisplayText}
+                            </div>
+                            <div class="pndtopiclsdate">
+                                {selectedMeetingList.meetingDate}
+                            </div>
+                            <div class="pndtopiclstime">
+                                {selectedMeetingList.timeSlot}
+                            </div> -->
+
+                            <div class="mobdiv">
+                                <div class="pndtopicls">
+                                    {selectedMeetingList.topicDisplayText}
+                                </div>
+                                <div class="mobdatetime">
+                                    <div class="pndtopiclsdate">
+                                        {selectedMeetingList.meetingDate}
+                                    </div>
+                                    <div class="pndtopiclstime">
+                                        {selectedMeetingList.timeSlot}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pndtopicls webdiv">
+                                {selectedMeetingList.topicDisplayText}
+                            </div>
+                            <div class="pndtopiclsdate webdiv">
+                                {selectedMeetingList.meetingDate}
+                            </div>
+                            <div class="pndtopiclstime webdiv">
+                                {selectedMeetingList.timeSlot}
+                            </div>
+                        </div>
+                        <div class="btnsContainer">
+                            <button class="cancel_appointment_btn" data-name="cancelappointbutton" onclick={cancelAppointmentPopupClick}>
+                                    Cancel appointment
+                                </button>
+                        </div>
+                    </div>
+
+                    <div class="left-panel-popup_another_review" if:true={isCancelAppointmentPopup}>
+                        <div class="cal_frame_div">
+                            <img class="imgcls" src={calender_frame} alt="Image" />
+                        </div>
+
+                        <div class="Contract_Header">Your request has been canceled.</div>
+
+                        <div class="btnsContainer">
+                            <button class="request_another_review" data-name="cancelappointbutton" onclick={requestAnotherReviewClick}>
+                                    Request another review
+                                </button>
+                        </div>
+                    </div>
+
+                    <div class="right-panel-popup">
+                        <div class="img-container logo">
+                            <img class="imgcls" src={right_panel_image} alt="Image" />
+                            <div class="collapse-expand-icons">
+                                <img src={close_icon} class="img-hover" onclick={cancelClick} alt="Collapse" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </div>
+    <template if:true={isRequestAnotherReview}>
+        <div>
+            <!-- <c-m-s-d_-c-o-r-e_-m-f-r_-c-f-s_-create_-edit_-popup
+                    requestanotherreviewscreen={requestAnotherReviewscreen} onclosepopup={handlePopupClose}
+                    oncloseallpopup={handlecloseallpopup}>
+                </c-m-s-d_-c-o-r-e_-m-f-r_-c-f-s_-create_-edit_-popup> -->
+            <c-m-s-d_-c-o-r-e_-m-f-r_-c-f-s_-create_-edit_-popup requestanotherreviewscreen={requestAnotherReviewscreen}
+                onclosepopup={handlePopupClose} onclosesuccess={handleSuccess}>
+            </c-m-s-d_-c-o-r-e_-m-f-r_-c-f-s_-create_-edit_-popup>
+        </div>
+    </template>
+    <template if:true={isSuccess}>
+        <c-m-s-d_-c-o-r-e_-m-f-r_-c-f-s_-success-popup onclosepopup={handleCreatePopupClose}>
+        </c-m-s-d_-c-o-r-e_-m-f-r_-c-f-s_-success-popup>
+    </template>
+    <!-- </template> -->
+</template>

@@ -1,0 +1,138 @@
+<template>
+    <div>
+        <div>
+            <div>
+                <div class="bannercls">
+                    <img src={bannerimg}>
+                </div>
+            </div>
+            <div class="containermain position_cls">
+                <div class="boxshadow_cls">
+                    <div class="slds-size_12-of-12 mobDiv">
+                        <div class="scrolldiv">
+                            <div class="breadcrumbs">
+                                <div class="container">
+                                    <div class="breadcrumb-container">
+                                        <div class="breadcrumbs-content">
+                                            <a href={siteNames.Dashboard} onclick={handleNavigateDashboard} class="dashboard-underline dashboard-underline-prop">
+                                                {dashboard}
+                                            </a>
+                                            <div class="breadcrumb-separator">/</div>
+                                            <span class="dashboard-allresources dashboard-allresources-prop">
+                                                {resourceCatalog}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <h1 class="header-title">{resourceCatalogHeader}</h1>
+                                    <p class="slds-col slds-size_12-of-12 header-desc">{resourcesDescription}</p>
+                                </div>
+                                <div>
+                                    <c-m-s-d_-c-o-r-e_-resource_-type></c-m-s-d_-c-o-r-e_-resource_-type>
+                                </div>
+                                <!-- choose a category starts here -->
+                                <div class="container1">
+                                    <div class="headingcls">
+                                        Choose a category
+                                    </div>
+                                    <div class= "subheadingcls">
+                                        Select a category to start browsing or searching the resource catalog.
+                                    </div>
+                                    <template if:true={headings}>
+                                        <div class="subdivcls">
+                                            <template for:each={headings} for:item="heading">
+                                                <div key={heading.Id} class={heading.Hovercls} data-tabname={heading.Name} data-id={heading.Id} onclick={ontabclick}>
+                                                    <div class="imgdiv">
+                                                        <img src={heading.imagelink} alt="Heading Image">
+                                                    </div>
+                                                    <div class="headdiv">
+                                                        <div class="headdiv1">
+                                                            {heading.Name}
+                                                        </div>
+                                                        <!-- <div class="countdiv">
+                                                            {heading.recordcount} 
+                                                        </div> -->
+                                                    </div>
+                                                    <div class="hovericon">
+                                                        <img src={heading.hoverimagelink} alt="Heading Image">
+                                                    </div>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </template>
+
+                                    <template if:true={error}>
+                                        <p class="error">Error loading records: {error}</p>
+                                    </template>
+                                </div>
+                                <!-- choose a category ends here -->
+                                <div class="data-container">
+                                    <template lwc:if={showPresentationRequest}>
+                                        <c-m-s-d_-c-o-r-e_-p-i-e_-act_-presentation_-request all-resource-page="true"></c-m-s-d_-c-o-r-e_-p-i-e_-act_-presentation_-request>
+                                    </template>
+                                    <template lwc:if={showAMCP}>
+                                        <div class="amcp-container">
+                                            <c-m-s-d_-c-o-r-e_-a-m-c-p_-all_-dossiers all-resource-page="true"></c-m-s-d_-c-o-r-e_-a-m-c-p_-all_-dossiers>
+                                        </div>
+                                    </template>
+                                    <template lwc:if={showDisease}>
+                                        <c-m-s-d_-c-o-r-e_-a-m-c-p_-all_-disease all-resource-page="true"></c-m-s-d_-c-o-r-e_-a-m-c-p_-all_-disease>
+                                    </template>
+                                    <template lwc:if={showPublications}>
+                                        <c-m-s-d_-c-o-r-e_-publications all-resource-page="true"></c-m-s-d_-c-o-r-e_-publications>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+       
+        </div>
+    </div>
+
+     <!-- modal code starts -->
+        <div if:true={showResponse}>
+			<section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+				class="slds-modal slds-fade-in-open backgroundbg">
+				<div class="slds-modal__container containercls">
+
+					<div class="slds-modal__header popupfooter" >
+						<div class="slds-grid slds-gutters">
+							<div class="slds-col slds-size_8-of-12">
+								<h1 id="modal-heading-01" class="slds-text-align_left slds-modal__title slds-hyphenate requestsubmit">
+									<span class="headstyle"><b> Merck forward-looking statement </b></span>
+								</h1>
+							</div>
+							<div class="slds-col slds-size_4-of-12 slds-text-align_right">
+                                 <button class="slds-button slds-button_neutral closeX boarder-radius" style="color: rgb(0, 133, 124);border-width: 2px !important;border-style: solid !important;border-color: #5450E4;border-image: initial !important;background-color: white;padding-left: 10px;padding-right: 10px;height: 38px; width: 38px; padding-top: 10px;padding-bottom: 10px;"
+                                 data-label="back to screen_X" onclick={closeResponse}><span><img style="width: 16px; height: 16px;" src={MHEE_blue_cross_icon}> </span></button>
+							</div>
+						</div>
+					</div>
+					<div class="slds-modal__content popupfooter"  id="modal-content-id-2">
+						<div class="slds-align_absolute-center">
+						    <div class="box">
+                                <span class="para1">
+                                    <p class="info1">
+                                        {pipelineDescLn1}
+                                        </br>
+                                        </br>
+                                        {pipelineDescLn2}
+                                        </br>
+                                        </br>
+                                        {pipelineDescLn3}
+                                    </p>
+                                </span>
+						    </div>
+						</div>
+					</div>
+						<div class="slds-modal__footer popupfooter "> 
+							<button class="slds-button slds-button_neutral return_btn" 
+                            data-label="return to mfr portal" onclick={closeResponse}>Continue</button>
+						</div>
+				</div>
+			</section>
+		</div>
+        <!-- modal code ends -->
+        
+</template>

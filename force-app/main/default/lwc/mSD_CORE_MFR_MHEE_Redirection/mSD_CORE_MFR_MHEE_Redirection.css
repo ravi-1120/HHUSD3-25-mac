@@ -1,0 +1,579 @@
+* {
+    font-family: Invention !important;
+}
+
+/* Collapsed & Expand links */
+.collapsed,
+.collapse-link {
+    text-align: center;
+    cursor: pointer;
+}
+
+/* Expanded content layout */
+.expanded .content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-left: 156px;
+    margin-right: 156px;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+.image {
+    flex: 1;
+    text-align: right;
+}
+
+.image img {
+    border-radius: 8px;
+    width: 100%;
+    height: auto;
+}
+
+.checkbox {
+    margin-top: 12px;
+}
+
+.container {
+    min-width: 1440px;
+    height: auto;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+    background: #EDEDFC;
+    display: flex;
+    transition: all 0.3s ease-in-out;
+}
+
+.left-panel {
+    width: 563.5px;
+    height: auto;
+    display: flex;
+    padding: 40px 0px 40px 40px;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1 0 0;
+    transition: all 0.3s ease-in-out;
+}
+
+.right-panel {
+    height: auto;
+    align-self: stretch;
+    position: relative;
+    transition: all 0.3s ease-in-out;
+}
+
+.full-width-btn {
+    width: 100%;
+}
+
+.header-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.showlessbtn,
+.showmorebtn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 36px;
+    /* padding: 11px 16px; */
+    border-radius: 5px;
+    font-family: Invention;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 0.862px;
+    gap: 10px;
+}
+
+
+.showlessbtn,
+.showmorebtn {
+    background: transparent;
+    color: #333;
+}
+
+.imgcls {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.img-container {
+    width: 100%;
+    height: 100%;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.headercls {
+    min-width: 487px;
+    color: #000;
+    font-family: Invention;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 36px;
+}
+
+.mheebtn {
+    display: inline-flex;
+    height: 40px;
+    padding: 16px 11px;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+
+    border-radius: 5px;
+    background: var(--Primary-Atlernative-Primary, #5450E4);
+
+    color: var(--Neutral-White, #FFF);
+    text-align: center;
+    font-family: Invention;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 0.862px;
+    border: none;
+    margin-top: 28px;
+    margin-bottom: 12px;
+}
+
+.mheebtn:hover {
+	background: #4945C7;
+    cursor: default;
+}
+.collapsed-banner {
+    padding: 20px;
+    background: #EDEDFC;
+    text-align: center;
+}
+
+.iconimgcls {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.description {
+    color: var(--Gray-Scale-text-dark, #333);
+    font-family: Invention;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 21px;
+    width: 530px;
+}
+
+.rightarrowimgcls {
+    width: 16px;
+    height: 10px;
+    fill: var(--Neutral-White, #FFF);
+    display: flex;
+    /* padding: 3px 0; */
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.cheboxlabelcls {
+    color: var(--Neutral-Black, #000);
+    font-feature-settings: 'liga'off, 'clig'off;
+
+    /* Body/Small - Regular */
+    font-family: Invention;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 21px;
+    /* 150% */
+}
+
+.uparrowclass .downarrowclass {
+    width: 10.667px;
+    height: 10.667px;
+    display: flex;
+    padding: 0 16px;
+    align-items: center;
+    gap: 10px;
+}
+
+.box {
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.notBtn:hover>.box {
+    height: 60vh
+}
+
+.para1 {
+    font-family: 'Invention';
+    font-style: normal;
+    width: 629px;
+    height: 75px;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    padding-bottom: 20px;
+    text-align: center;
+}
+
+.info1 {
+    color: #000;
+    text-align: center;
+    font-feature-settings: 'clig'off, 'liga'off;
+    font-family: 'Invention';
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+}
+
+.info2 {
+    color: #000;
+    text-align: center;
+    font-feature-settings: 'clig'off, 'liga'off;
+    font-family: 'Invention';
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24px;
+}
+
+.slds-modal__container {
+    max-width: 55rem;
+    width: 100%;
+}
+
+.custom-checkbox {
+    display: flex;
+    align-items: center;
+}
+
+.custom-checkbox input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+}
+
+.custom-checkbox label {
+    margin-left: 12px; /* gap between checkbox and label */
+
+    color: var(--Neutral-Black, #000);
+    font-feature-settings: 'liga' off, 'clig' off;
+
+    font-family: Invention, sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 21px; /* 150% */
+}
+
+/*Popup CSS*/
+/* General layout padding */
+.modal-header,
+.modal-body,
+.modal-footer {
+  padding: 16px;
+}
+
+/* Header text */
+.header-title-text {
+  font-family: 'Invention';
+  font-style: normal;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.4;
+  color: #000000;
+}
+
+/* Align title vertically */
+.header-title-col {
+  display: flex;
+  align-items: center;
+}
+
+/* Close button */
+.close-btn {
+  color: rgb(0, 133, 124);
+  border: 2px solid rgb(0, 133, 124);
+  background-color: white;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-icon {
+  display: block;
+  max-height: 20px;
+}
+
+/* Continue button shared styles */
+.continue-btn {
+    margin-top: 24px;
+    font-family: 'Invention';
+    color: white;
+    align-items: center;
+    text-align: center;
+    background-color: #00857c;
+    font-style: normal;
+    height: 50px;
+    font-size: 14px;
+    letter-spacing: 0.1px;
+    padding: 16px 11px;
+    gap: 16px;
+    font-weight: 700;
+    border: none;
+}
+
+.continue-icon {
+  margin-left: 8px;
+}
+
+/* Footer button */
+.footer-btn {
+  font-family: 'Invention';
+  color: #00857c;
+  border: 2px solid #00857c !important;
+  background-color: white;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.1px;
+  /* padding: 16px; */
+}
+
+/* Close button column alignment */
+.header-close-col {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; 
+}
+
+/* ---------- Responsive Rules ---------- */
+
+/* Mobile */
+@media (max-width: 768px) {
+  .continue-btn {
+    width: 100%;
+    max-width: 400px;
+    white-space: normal; /* allow wrapping if needed */
+    height: auto;
+  }
+  .footer-btn {
+    width: 100%;
+    max-width: 400px;
+  }
+  .header-close-col {
+    justify-content: flex-end; /* or center if you prefer */
+  }
+}
+
+/* Desktop */
+@media (min-width: 769px) {
+  .continue-btn {
+    width: auto;
+    white-space: nowrap;
+  }
+  .footer-btn {
+    width: auto;
+  }
+}
+/*Popup CSS Ends*/
+
+@media only screen and (max-width: 767px) and (max-width: 1440px) {
+
+    .container {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        height: auto;
+        min-width: auto;
+        padding-top: 16px;
+        padding-right: 16px;
+        padding-left: 16px;
+        padding-bottom: 0px;
+    }
+
+    .left-panel {
+        order: 2;
+        /* Move left panel below right panel */
+        width: 100%;
+        height: auto;
+        padding: 24px;
+        /*background-color: #f1f9f9;*/
+        border-radius: 0 0 10px 10px;
+        box-shadow: none;
+        /* Remove shadow on mobile */
+    }
+
+    .right-panel {
+        order: 1;
+        /* Move right panel above left panel */
+        width: 100%;
+        height: auto;
+        border-radius: 10px 10px 0 0;
+        background: url(<path-to-image>) lightgray 50% / cover no-repeat;
+        box-shadow: none;
+        /* Remove shadow on mobile */
+    }
+
+    .img-container {
+        width: 100%;
+        height: 100%;
+        border-radius: 10px 10px 0 0;
+        /* Match right panel radius */
+    }
+
+    .imgcls {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 10px 10px 0px 0px;
+    }
+
+    .btnsContainer {
+        display: inline-flex;
+        height: 40px;
+        padding: 11px 16px;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+        flex-shrink: 0;
+        border-radius: 5px;
+        background: var(--Primary-Atlernative-Primary, #5450E4);
+
+        color: var(--Neutral-White, #FFF);
+        text-align: center;
+        font-feature-settings: 'liga'off, 'clig'off;
+        font-family: Invention;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 18px;
+        /* 128.571% */
+        letter-spacing: 0.862px;
+    }
+
+    .mheebtn {
+        color: var(--Neutral-White, #FFF);
+        text-align: center;
+        /*font-feature-settings: 'liga'off, 'clig'off;*/
+        font-family: Invention;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 18px;
+        letter-spacing: 0.862px;
+        height: 50px;
+        padding: 16px 11px;
+        width: 100%;
+    }
+
+    .expanded .content {
+        flex-direction: column;
+        /* Stack on mobile */
+        text-align: center;
+    }
+
+    .image {
+        text-align: center;
+        margin-bottom: 12px;
+        order: -1;
+    }
+
+    .image img {
+        max-width: 100%;
+        /* Use full width on mobile */
+    }
+
+    .text {
+        flex: unset;
+    }
+
+    .headercls {
+        min-width: auto;
+        color: #000;
+        font-family: Invention;
+        font-size: 24px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 36px;
+        text-align: left;
+    }
+
+    .header-section {
+        display: inline-flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 8px;
+        /* width: 358px; */
+        height: 72px;
+    }
+
+    .description {
+        color: var(--Gray-Scale-text-dark, #333);
+        font-family: Invention;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 21px;
+        width: auto;
+        text-align: left;
+    }
+
+    .expanded .content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+        margin-left: 0px;
+        margin-right: 0px;
+        margin-top: 0px;
+        margin-bottom: 0px;
+        /* width: 90%; */
+    }
+
+    .custom-checkbox {
+        padding-bottom: 16px;
+    }
+
+    .slds-modal__container {
+        width: 86%;
+    }
+    .slds-gutters .slds-col {
+        padding-right: 0rem;
+        padding-left: 0rem;
+    }
+
+    .box {
+        margin-top: 0px;
+        margin-bottom: 0px;
+    }
+}
+
+/* @media all and (min-width: 768px) and (max-width: 1169px) {
+    .img-container {
+        width: 100%;
+        height: 100%;
+        transition: opacity 0.3s ease-in-out;
+    }
+}
+
+@media all and (min-width: 768px) and (max-width: 1169px) {
+    .img-container {
+        width: 100%;
+        height: 100%;
+        transition: opacity 0.3s ease-in-out;
+    }
+} */

@@ -1,0 +1,330 @@
+<template>
+	<!-- Added class layoutmain for mobile screen -->
+	<lightning-layout multiple-rows class={layouts}>
+		<lightning-layout-item size="12" small-device-size="6" medium-device-size="6" large-device-size="6"
+			class="layoutitemdiv">
+			<lightning-layout multiple-rows class="layout">
+				<lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="12">
+					<div class="heading cursorcls b ">{Mheemenuhead}</div>
+				</lightning-layout-item>
+				<lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="12">
+					<div class="portal cursorcls b">{Mheemenuprotal}</div>
+				</lightning-layout-item>
+				<template if:false={isGuestUser}>
+					<lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+						large-device-size="12">
+						<span style="text-decoration: none;"  ><div class="menulist" data-id='dashboard' onclick={handleNavigation}>{menudashboard}</div></span>
+						<hr class="solid">
+					</lightning-layout-item>
+
+					<lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+						large-device-size="12">
+						<!-- Added class pipeinfo for mobile screen -->
+						<div class="slds-grid slds-gutters pipeinfo">
+							<div class="slds-col ">
+								<a style="text-decoration: none;">
+									<div class="menulist" onclick={handleNavigation} data-id='request'>
+										{MheemenuRequestandAppointment}</div>
+								</a>
+							</div>
+						</div>
+						<hr class="solid">
+					</lightning-layout-item>
+
+					<lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+						large-device-size="12">
+						<!-- Added class pipeinfo for mobile screen -->
+						<div class="slds-grid slds-gutters pipeinfo">
+							<div class="slds-col slds-size_10-of-12">
+								<a style="text-decoration: none;">
+									<div class="menulist" onclick={handleNavigation} data-id='logout'>Log out</div>
+								</a>
+							</div>
+							<div class="slds-col slds-size_2-of-12 slds-align_absolute-center">
+								<img  src={Mheelogouticon}  onclick={handleNavigation} data-id='logout' style="cursor: pointer;"/>
+							</div>
+						</div>
+						<hr class="solidlogout">
+					</lightning-layout-item>
+
+					<lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+						large-device-size="12">
+						<span style="text-decoration: none;"  ><div class="menulist" data-id='amcpDossiers' onclick={handleNavigation}>{MSD_CORE_MHEE_AMCP_Dossiers}</div></span>
+						<hr class="solid">
+					</lightning-layout-item>
+
+					<lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+						large-device-size="12">
+						<!-- Added class pipeinfo for mobile screen -->
+						<div class="slds-grid slds-gutters pipeinfo">
+							<div class="slds-col slds-size_2-of-3">
+								<template if:true={diseaseEnable}>
+									<a style="text-decoration: none;">
+										<div class="menulist" onclick={handleNavigation} data-id='disease'>
+											{MheemenuDiseaseinfo}</div>
+									</a>
+								</template>
+								<template if:false={diseaseEnable}>
+									<a style="text-decoration: none;">
+										<div class="menulistHidden" data-id='product'>{MheemenuDiseaseinfo}</div>
+									</a>
+								</template>
+							</div>
+						</div>
+						<hr class="solid">
+					</lightning-layout-item>
+
+					<lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+						large-device-size="12">
+						<!-- Added class medinfo for mobile screen -->
+						<div class="slds-grid slds-gutters medinfo">
+							<div class="slds-col slds-size_2-of-3">
+								<a style="text-decoration: none;">
+									<div class="menulist" onclick={handleNavigation} data-id='medicalinfo'>
+										{Medical_Information_Label}</div>
+								</a>
+							</div>
+						</div>
+						<hr class="solid">
+					</lightning-layout-item>
+
+					<lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+						large-device-size="12">
+						<!-- Added class pipeinfo for mobile screen -->
+						<div class="slds-grid slds-gutters pipeinfo">
+							<div class="slds-col ">
+								<a style="text-decoration: none;">
+									<div class="menulist" onclick={handleNavigation} data-id='pipeline'>
+										{MSD_CORE_MHEE_Pipeline_Information}</div>
+								</a>
+							</div>
+						</div>
+						<hr class="solid">  
+					</lightning-layout-item>
+
+					<lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+						large-device-size="12">
+						<!-- Added class medinfo for mobile screen -->
+						<div class="slds-grid slds-gutters medinfo">
+							<div class="slds-col slds-size_2-of-3">
+								<a style="text-decoration: none;">
+									<div class="menulist" onclick={handleNavigation} data-id='publications'>
+										{MSD_Core_MHEE_Publications}</div>
+								</a>
+							</div>
+						</div>
+						<hr class="solidlogout">
+					</lightning-layout-item>
+
+					<lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+						large-device-size="12">
+						<!-- Added class accsetting for mobile screen -->
+						<div class="slds-grid slds-gutters accsetting">
+							<div class="slds-col slds-size_10-of-12">
+								<a style="text-decoration: none;">
+									<div class="menulist" onclick={handleNavigation} data-id='settings'>
+										{MheemenuAccountsettings}</div>
+								</a>
+							</div>
+							<div class="slds-col slds-size_2-of-12 slds-align_absolute-center">
+								<img  src={imgpopup}  onclick={handleNavigation} data-id='settings' style="cursor: pointer;"/>
+							</div>
+						</div>
+						<hr class="solid">
+					</lightning-layout-item>
+				</template>
+
+				<template if:true={isGuestUser}>
+					<lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+						large-device-size="12">
+						<span style="text-decoration: none;"  ><div class="menulist" data-id='Home' onclick={handleNavigation}>{MheemenuHome}</div></span>
+						<hr class="solid">
+					</lightning-layout-item>
+
+					<lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+						large-device-size="12">
+						<span style="text-decoration: none;"  ><div class="menulist" data-id='Learn More' onclick={handleNavigation}>{MSD_CORE_MHEE_LEARN_MORE}</div></span>
+						<hr class="solid">
+					</lightning-layout-item>
+				</template>
+			</lightning-layout>
+		</lightning-layout-item>
+
+		<div if:true={showResponse}>
+			<section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open">
+				<div class="slds-modal__container">
+					<div class="slds-modal__header medpopup">
+						<div class="slds-grid meddiv">
+							<div class="slds-col slds-size_11-of-12 medtext">
+								<h1
+									class="slds-text-align_left slds-modal__title slds-hyphenate requestsubmit medpoph1">
+									<span class="popuphead"><b> {Mheemfrlabel} </b></span>
+								</h1>
+							</div>
+							<div class="slds-col slds-size_1-of-12 closebtndiv">
+								<button class="slds-button slds-button_neutral closebuttn"
+                                    	onclick={closeResponse}><span><img style="width:16px; height:16px;" src={cross}> </span></button>
+							</div>
+						</div>
+					</div>
+
+					<div class="slds-modal__content ">
+						<div class="slds-align_absolute-center">
+							<div class="box innermed">
+								<br />
+								<span class="para1">
+                                    <p class="innerp1">{MFRpopupinfo1}</p>
+                                    <p class="innerp2"><b>{MFRpopupinfo2}</b></p>
+                                </span>
+								</br>
+								<div class="slds-align_absolute-center">
+									<button class="slds-button slds-button_neutral continuebtn"
+                                        data-name="Continue to Merck Medical &amp; Health Economic Evidence" onclick={handleHealthEconomicEvidence}>{ContinueMfrLabel} <img src={HeaderArrow}></button>
+								</div>
+							</div>
+						</div>
+
+						<div class="slds-modal__footer popupfooter">
+							<button class="slds-button slds-button_neutral returnbtn"
+                                onclick={closeResponse}>{ReturnMheeLabel}</button>
+						</div>
+					</div>
+				</div>
+			</section>
+			<div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+		</div>
+
+
+		<lightning-layout-item size="12" small-device-size="3" medium-device-size="6" large-device-size="6">
+			<template if:false={isGuestUser}>
+				<div class="box-right">
+					<div class="slds-grid slds-gutters concls">
+						<div class="slds-col slds-size_3-of-3 conclsdiv">
+							<img src={avtar} class="avtar"> &nbsp;&nbsp;<span class="header-merck">{MheeMenuContacts}</span>
+						</div>
+					</div>
+
+					<template for:each={primaryExecutive} for:item="executive" for:index="index">
+						<!-- Added contactdivmob class for mobile screen -->
+						<div class="slds-grid slds-gutters_direct contactdivmob" key={executive.id}>
+							<!-- Added class imgdiv for mobile screen -->
+							<div class="slds-col imgdiv">
+								<template if:true={executive.isPicturePresent}>
+									<img src={executive.MediumPhotoUrl}  class="photoone" />
+								</template>
+								<template if:false={executive.isPicturePresent}>
+									<img src={noprofile}  class="phototwo" />
+								</template>
+							</div>
+
+							<div class="slds-grid">
+								<div class="slds-col">
+									<span class="namel">{executive.FirstName}&nbsp;{executive.LastName}</span>
+									<span class="name-desc">{executive.Title}</span>
+
+									<!-- Addd mobbtns,nbspcls class for mobile screen -->
+									<p class="mobilediv">
+										<span class="mobbtns">
+											<!-- <button class="mycontactbtn" data-name="phone" onclick={handlegaevent}>
+												<img style=" border-radius: 4px; margin-right:8px;" src={phone}/>
+												<template if:true={executive.isPhoneAvailable}>
+													<a class="hyplink" href={executive.formatNumber} >{executive.Phone}</a>
+												</template>
+												<template if:false={executive.isPhoneAvailable}>
+													{executive.Phone}
+												</template>
+											</button> -->
+											<button class="mycontactbtn" data-name="phone" onclick={handlegaevent}>
+												<div class="mycontactbtnsub">
+													<!-- <img style=" border-radius: 4px; margin-right:8px;" src={phone}/> -->
+													<img class="imgcls" src={phone}/>
+													<template if:true={executive.isPhoneAvailable}>
+														<a class="hyplink" href={executive.formatNumber} >{executive.Phone}</a>
+													</template>
+													<template if:false={executive.isPhoneAvailable}>
+														{executive.Phone}
+													</template>
+												</div>
+												
+											</button>
+										</span>
+										<span class="emailspan">
+											<button class="mycontactbtn" data-name="email" onclick={handlegaevent}>
+												<img src={email} class="imgsrc" style="margin-right:8px;"/>
+												<template if:true={executive.isEmailAvailable}>
+													<a class="hyplink" href={executive.formatEmail}>{executive.emailfirstpart}@{executive.emailsecondpart}</a>
+												</template>
+												<template if:false={executive.isEmailAvailable}>
+													{executive.emailfirstpart}@{executive.emailsecondpart}
+												</template>
+											</button>
+										</span>
+									</p>
+								</div>
+							</div>
+						</div>
+
+						<div class="slds-col slds-size_3-of-3 " key={executive.id}>
+							<hr class="solid-profile">
+						</div>
+					</template>
+				</div>
+			</template>
+			<template if:true={isGuestUser}>
+				<div class="loginCard logincarddesktop" if:true={isGuestUser}>
+					<img alt="lock" src={lockiconblack} title="lock" />
+					<div class="menulist cursorcls b lginfocls" data-id={navigatedashboard}>{MheeMenuLoginInfo}</div>
+					<button class="loginbutton" label="Log in" title="Log in"  onclick={onclickhandler}  data-id={navigatelogin}
+							data-design-module="navigation" data-design-category="top_nav_primary" data-design-label="Login">{MSD_CORE_MHEE_LOGIN}</button>
+				</div>
+			</template>
+		</lightning-layout-item>
+	</lightning-layout>
+
+	<div if:true={showExternalSiteWarning}>
+		<!-- Added class popupmenudiv for mobile screen -->
+		<section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+			class="slds-modal slds-fade-in-open backgroundbg slds-modal_medium popupmenudiv">
+			<div class="slds-modal__container">
+				<div class="slds-modal__header">
+					<div class="slds-grid slds-gutters">
+						<!-- Added leavingtxt class for mobile screen -->
+						<div class="slds-col slds-size_11-of-12 leavingtxt">
+							<h1 id="modal-heading-01"
+								class="slds-text-align_left slds-modal__title slds-hyphenate requestsubmit">
+								<span class = "heaader-span"> {MheeMenuLeavingMerck} </span>
+							</h1>
+						</div>
+
+						<!-- Added crossbtn class for mobile screen -->
+						<div class="slds-col slds-size_1-of-12 crossbtn">
+							<button onclick={closeResponseMobile} class="crossbutton"><img class="img-hover" src={cross}></button>
+						</div>
+					</div>
+				</div>
+
+				<div class="slds-modal__content " id="modal-content-id-2">
+					<div class="slds-align_absolute-center">
+						<span class="subtitle">
+							<p> {MheeMenuRedirect} </p>
+						</span>
+					</div>
+					<div class="slds-align_absolute-center externalbutton">
+						<button  onclick={handleNavigation} data-id={datasetidval}  class="slds-button viewrequest">{MheeMenuContinue}
+							<img class="view" src={righttoparrow} >
+						</button>
+					</div>
+					<!--<div class="slds-modal__footer popupfooter">
+						<button class="slds-button slds-button_neutral pop1"  onclick={handleNavigation} data-id='mhee'>{MheeMenuReturn}<span>
+							<img> </span>
+						</button>
+					</div>-->
+				</div>
+			</div>
+		</section>
+		<div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+	</div>
+
+	<p class="job" if:true={isGuestUser}>{MSD_Core_MHEE_welcome_jobe_code}</p>
+	<p class="job" if:false={isGuestUser}>{MSD_Core_MHEE_Footer_Job_Code}</p>
+</template>

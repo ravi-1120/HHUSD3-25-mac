@@ -1,0 +1,163 @@
+<template>
+    <lightning-card title="File Searcher">
+        <div class="slds-p-around_medium">
+
+            <!-- Filters Grid -->
+            <div class="slds-grid slds-wrap slds-grid_vertical-align-end slds-m-bottom_medium">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-p-right_small slds-m-bottom_small">
+                    <lightning-input label="Title/Resource Code" value={filters.title} onchange={handleFilterChange}
+                        onkeypress={handleKeyPress} name="title">
+                    </lightning-input>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-p-right_small slds-m-bottom_small">
+                    <lightning-combobox label="Content Type" value={filters.contentType} options={contentTypesList}
+                        onchange={handleFilterChange} name="contentType">
+                    </lightning-combobox>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-p-right_small slds-m-bottom_small">
+                    <lightning-combobox label="Status" value={filters.status} options={fileStatusList}
+                        onchange={handleFilterChange} disabled={useDefaultSearch} name="status">
+                    </lightning-combobox>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-p-right_small slds-m-bottom_small">
+                    <lightning-combobox label="Fulfillment Method" value={filters.fulfillmentMethod}
+                        options={fulfilmentMethodList} onchange={handleFilterChange}
+                        name="fulfillmentMethod">
+                    </lightning-combobox>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-p-right_small slds-m-bottom_small">
+                    <lightning-combobox label="Is Active" value={filters.isActive} options={isActiveList}
+                        onchange={handleFilterChange} disabled={useDefaultSearch} name="isActive">
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-p-right_small slds-m-bottom_small">
+                    <lightning-combobox label="Channel" value={filters.channel} options={channelOptions}
+                        onchange={handleFilterChange} disabled={useDefaultSearch} name="channel">
+                    </lightning-combobox>
+                </div>
+
+                <!-- <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-m-bottom_small">
+                    <lightning-input type="checkbox" label="Is Print File" name="isPrintFileReady"
+                        onchange={handleFilterChange} disabled={useDefaultSearch} checked={filters.isPrintFileReady}>
+                    </lightning-input>
+                </div> -->
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-m-bottom_small">
+                    <lightning-input type="checkbox" label="Show Portal Resources" name="useDefaultSearch"
+                        checked={useDefaultSearch} onchange={handleFilterChange}>
+                    </lightning-input>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-m-bottom_small">
+                    <lightning-input type="checkbox" label="Is Manual Uploaded" name="isManualUploaded"
+                        checked={isManualUploaded} onchange={handleManualUploadChange}>
+                    </lightning-input>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-clearfix">
+                    <div class="slds-float_right">
+                        <lightning-button variant="brand" label="Search" onclick={handleSearchClick}
+                            class="slds-m-right_x-small">
+                        </lightning-button>
+                        <lightning-button label="Export" disabled={isExportDisabled} variant="brand" onclick={handleExport}>
+                        </lightning-button>
+                    </div>
+                </div>
+
+                <!-- <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-6 slds-m-bottom_small">
+                    <lightning-button label="Export" disabled={isExportDisabled} variant="brand" onclick={handleExport}>
+                    </lightning-button>
+                </div> -->
+            </div>
+            <hr/>
+            <!-- Pagination Controls -->
+            <template if:true={hasSearched}>
+                <div class="pagination-controls">
+                    <label for="pageSize">Items per page:</label>
+                    <select id="pageSize" class="page-size-select" value={pageSize} onchange={handlePageSizeChange}>
+                        <template for:each={pageSizeOptions} for:item="option">
+                            <option key={option} value={option}>{option}</option>
+                        </template>
+                    </select>
+
+                    <lightning-button label="Previous" disabled={disablePrevious} variant="brand" onclick={handlePreviousPage}>
+                    </lightning-button>
+                    <span>Page {pageNumber}</span>
+                    <lightning-button label="Next" disabled={disableNext} variant="brand" onclick={handleNextPage}>
+                    </lightning-button>
+                </div>
+            </template>
+
+            <!-- Results Table -->
+            <template if:true={contentVersions}>
+                <div class="slds-m-top_medium">
+                    <lightning-datatable key-field="Id" data={contentVersions} sorted-by={sortedBy}
+                        sorted-direction={sortDirection} columns={columns} onsort={handleSort}
+                        onrowaction={handleFirstId} hide-checkbox-column>
+                    </lightning-datatable>
+                    <template if:true={isLoading}>
+                        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                    </template>
+                </div>
+                <template if:true={showResultMessage}>
+                    <div
+                        class="slds-text-body_regular slds-text-color_weak slds-m-top_medium slds-align_absolute-center">
+                        {resultMessage}
+                    </div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+
+    <template if:true={showModal}>
+        <template if:true={isLoading}>
+            <div class="spinner-container">
+                <div class="slds-backdrop slds-backdrop_open"></div>
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </div>
+        </template>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container slds-modal_large slds-modal_full">
+                <!-- Modal header -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="Close" variant="inverse" size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">{label.printFileOverlayHeader}
+                    </h2>
+                </header>
+
+                <!-- Modal body -->
+                <div class="slds-modal__content slds-p-around_large" id="modal-content-id-1">
+                    <template if:true={hasMatchingRecords}>
+                        <lightning-datatable key-field="Id" data={matchingRecords} sorted-by={sortedBy}
+                            sorted-direction={sortDirection} columns={modalColumns} onsort={handleSort}
+                            max-row-selection="1" onrowselection={handleSecondId}>
+                        </lightning-datatable>
+                    </template>
+                    <template if:false={hasMatchingRecords}>
+                        <div
+                            class="slds-text-body_regular slds-text-color_weak slds-m-top_medium slds-align_absolute-center">
+                            {label.noPrintFilesMessage}
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Modal footer -->
+                <footer class="slds-modal__footer ">
+                    <lightning-button variant="neutral" label="Cancel" onclick={closeModal}></lightning-button>
+                    <lightning-button variant="brand" label={label.linkButtonLabel} onclick={handleSubmit}
+                        disabled={isLinkDisabled} class="slds-m-left_small"></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+</template>

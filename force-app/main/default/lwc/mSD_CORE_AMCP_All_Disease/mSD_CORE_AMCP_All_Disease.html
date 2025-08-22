@@ -1,0 +1,181 @@
+<template>
+    <template if:true={allResourcePage}>
+        <div class="search-for-a-product product-title">{mheeDiseaseSearchProductLabel}</div>
+    </template>
+    <template if:false={allResourcePage}>
+        <div class="search-for-a-product">{mheeDiseaseSearchProductLabel}</div>
+    </template>
+
+    <template if:true={allResourcePage}>
+        <div class="searchtitle">
+            You can search and filter through the resources.
+        </div>
+        
+    </template>
+
+    <div class="search-container">
+        <div class="pipelinesearch">
+            <div class="search-container">
+
+                <div class="search-header">
+                    <div class="search-icon"></div>
+                </div>
+                <div class="slds-form-elemen search-details combobox">
+                    <div class="slds-form-element__contro pipelineVal">
+                        <label class="field-label" if:true={showSearchLabel}>Search</label>
+                        <input 
+                            type="text" 
+                            placeholder={placeholderText} 
+                            class="slds-input searchval input" 
+                            onblur={handleSearch} 
+                            onchange={handleSearch} 
+                            onkeypress={handleSearch} 
+                            onpaste={handleSearch} 
+                            oninput={handleSearch}
+                            onclick={searchclick}
+                        />
+                    </div>
+                </div>
+            </div>
+            <div class="select3">
+                <div class="select2">
+                    <label class="field-label" if:true={showSortLabel}>Sort by</label>
+                    <select onchange={handleSort} value="" placeholder="Sort by" class="cbox input">
+                        <option value="" class="hidden-option">{sortBy}</option>
+                        <template for:each={sortoptions} for:item="option">
+                            <option key={option.value} value={option.value}>{option.label}</option>
+                        </template>
+                    </select>
+                    <img src={mheeSelectArrow} class="selecticon"/>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="main-container">
+        <div class="diseases-parent">
+            <template if:false={allResourcePage}>
+                <template if:false={showNoResult}>
+                    <div class="title">{resultCount} results</div>
+                </template>
+            </template>
+
+            <template if:true={pageItems}>
+                <template for:each={pageItems} for:item="disease">
+                    <div key={disease.Id} class="disease-item">
+                        <!--<div class="disease-image">
+                            <img class="disease-image" src={disease.MSD_CORE_Dosaries_Image_URL__c} />
+                        </div>-->
+                        <div class="disease-content" if:true={isDesktop}>
+                            <div class="disease-title">{disease.MSD_CORE_Disease_Information_Title__c}</div>
+                            <!--<div class="disease-tags">
+                                <div class="disease-tag" style={disease.style}>{disease.MSD_CORE_Medical_Therapeutic_Area__r.Name}</div>
+                            </div>-->
+                        </div>
+                        <div class="disease-content" if:true={isMobile}>
+                            <div class="disease-header">
+                                <div class="disease-title">{disease.MSD_CORE_Disease_Information_Title__c}</div>
+                                <div class="bookmark-icon">
+                                    <div class="bookmarkcls" if:false={disease.Disease_Info_Librarys__r} data-conname={disease.MSD_CORE_Disease_Information_Title__c} onclick={handlebookmark} data-id={disease.Id}>
+                                        <img src={mheebookmark}>
+                                    </div>
+                                    <div class="bookmarkcls" if:true={disease.Disease_Info_Librarys__r} data-conname={disease.MSD_CORE_Disease_Information_Title__c} data-id={disease.Id} onclick={handlebookmarkremove}>
+                                        <img src={bookmarkremove}>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bookmark-container" if:true={isDesktop}>
+                            <div class="bookmark-image-container">
+                                <div class="bookmarkcls" if:false={disease.Disease_Info_Librarys__r} data-conname={disease.MSD_CORE_Disease_Information_Title__c} onclick={handlebookmark} data-id={disease.Id}>
+                                    <img src={mheebookmark}>
+                                </div>
+                                <div class="bookmarkcls" if:true={disease.Disease_Info_Librarys__r} data-conname={disease.MSD_CORE_Disease_Information_Title__c} data-id={disease.Id} onclick={handlebookmarkremove}>
+                                    <img src={bookmarkremove}>
+                                </div>
+                            </div>
+                            <div class="tag-expiration-cta">
+                                <div class="primary-button" data-url={disease.MSD_CORE_Resource_URL__c} data-conname={disease.MSD_CORE_Disease_Information_Title__c} onclick={viewResource}>
+                                    <div class="buttton-master">
+                                        <div class="button-text">Open</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="margin-container" if:true={isMobile}>
+                            <div class="tag-expiration-cta">
+                                <div class="primary-button" data-url={disease.MSD_CORE_Resource_URL__c} data-conname={disease.MSD_CORE_Disease_Information_Title__c} onclick={viewResource}>
+                                    <div class="buttton-master">
+                                        <div class="button-text">Open</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div key={disease.Id} class="line"></div>
+                </template>
+            </template>
+
+            <template if:true={showNoResult}>
+                <div class="frame-153">
+                    <div class="matching-results">No results found</div>
+                    <div class="card-1">
+                        <div class="frame-4254">
+                            <img class="search" src={mheeDiseaseSearchIcon}/>
+                        </div>
+                        <div class="content">
+                            <div class="title-descriptiom">
+                                <div class="title">Search help</div>
+                                <div class="authors">
+                                    <span>
+                                        <ul class="authors-span">
+                                            <li>Try simplifying your search.</li>
+                                        </ul>
+                                        <ul class="authors-span2">
+                                            <li>Check your search for typos or use a different search term.</li>
+                                        </ul>
+                                        <ul class="authors-span3">
+                                            <li>The resource you are looking for may not be available.</li>
+                                        </ul>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <div class={paginationcls} if:true={showPagination}>
+                <div class="pagination-button" onclick={goToPreviousPage} if:false={firstPage}>
+                    <div class="buttton-master2">
+                        <div class="left-icon">
+                            <img class="icon6" src={leftarrowicon}/>
+                        </div>
+                        <div class="button-text2">Previous</div>
+                    </div>
+                </div>
+                <div class="numbers">
+                    <template for:each={pageArray} for:item="page">
+                        <div class={page.css} key={page.number} data-pagenumber={page.number} onclick={goToPage}>
+                            <div class={page.text}>{page.number}</div>
+                        </div>
+                    </template>
+                </div>
+                <div class="pagination-button4" onclick={goToNextPage} if:false={lastpage}>
+                    <div class="button-text2">Next</div>
+                    <div class="right-icon">
+                        <img class="icon7" src={rightarrowicon}/>
+                    </div>
+                </div>
+            </div>
+
+            <template if:true={errorMessage}>
+                <p class="error-message">{errorMessage}</p>
+            </template>
+        </div>
+        <!--<div class="comingsoon">
+            <c-m-s-d_-c-o-r-e_-coming_-soon_-banner></c-m-s-d_-c-o-r-e_-coming_-soon_-banner>
+        </div>-->
+        <div class="cantfind-parent">
+        </div>
+    </div>
+</template>

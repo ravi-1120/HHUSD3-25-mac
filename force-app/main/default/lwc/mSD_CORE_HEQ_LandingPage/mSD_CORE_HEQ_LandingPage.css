@@ -1,0 +1,148 @@
+*{
+    font-family: 'Invention';
+}
+
+.landing-container{
+	width: 100%;
+    display: inline-flex;
+    padding: 5px 25.991px 5px 26px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 244px;
+    background: #F7F7F7;
+    min-height: calc(100vh - 236px);
+}
+
+.main-container {
+    width: 528px;
+    height: 383px;
+    flex-shrink: 0;
+    border: 1px solid #E0E4E8;
+    background: #FFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-text-container {
+    width: 410px;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.center-image {
+    display: flex;
+    width: 169px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.section-info {
+    color: #000;
+    text-align: center;
+    font-family: 'Invention';
+    margin-bottom: 24px;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    width: 248px;
+}
+
+.icons-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    width: 320px;
+    flex-shrink: 0;
+}
+
+.icon-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border-radius: 4px;
+    width: 150px;
+    height: 106px;
+    flex-shrink: 0;
+    border: 1px solid #E0E4E8;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+}
+
+.icon-text {
+    color: #000;
+    text-align: center;
+    font-family: 'Invention';
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+/* Smartphones (portrait) */
+@media only screen and (max-width: 480px) {
+    .main-container {
+        width: 338px;
+        height: auto;
+        padding: 32px 45px 40px 45px;
+    }
+
+    .landing-container{
+        padding: 5px 19px 10px 18px;
+        min-height: calc(85vh - 236px);
+    }
+
+    .icons-container {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 33px;
+        align-items: center;
+    }
+
+    .center-image {
+        display: flex;
+        width: 169px;
+        height: 37px;
+        padding-right: 0px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .image-text-container {
+        width: 100%;
+        height: auto;
+    }
+
+        
+    /* Tablets (landscape) */
+    @media only screen and (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+        .landing-container{
+            justify-content: center;
+        }
+    }
+        
+    /* Tablets (landscape) */
+    @media only screen and (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+        .landing-container{
+            justify-content: center;
+        }
+    }
+
+}

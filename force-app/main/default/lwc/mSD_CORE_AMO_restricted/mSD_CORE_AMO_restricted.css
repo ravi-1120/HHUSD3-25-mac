@@ -1,0 +1,117 @@
+.container {
+    font-family: Arial, sans-serif;
+    width: 100%;
+}
+
+.header {
+    background-color: #00857c;
+    color: white;
+    padding: 15px 20px;
+    font-size: 20px;
+    /* font-weight: bold; */
+    text-align: center;
+    font-family: Salesforce Sans;
+    margin-left:1rem;
+    margin-right:1rem;
+    margin-top:1rem;
+}
+
+.content {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.message {
+    font-size: 18px;
+    text-align: left;
+    /* font-family: Salesforce Sans; */
+    font-weight: bold;
+}
+/*
+.header h1 {
+    margin: 0;
+    font-size: 1.8em;
+    font-weight: bold;
+}
+.card-section {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.card {
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 10px;
+}
+
+.center-card {
+    background-color: #ffffff;
+}
+
+.card lightning-icon {
+    width: 50px;
+    height: 50px;
+} */
+/* .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f8f8f8;
+    text-align: center;
+    padding: 20px;
+} */
+
+/* .error-message {
+    max-width: 985px;
+}
+
+.error-code {
+    font-size: 5rem;
+    font-weight: bold;
+    color: #00857c;
+    margin: 0;
+} */
+
+/* .message {
+    font-size: 24px;
+    color: #00857c;
+    font-weight:bold;
+    margin: 20px 0;
+}
+.restriction{
+    font-size:16px;
+    color: #000000;
+} */
+
+/* @media screen and (max-width: 768px) {
+    .error-code {
+        font-size: 4rem;
+    }
+    .message {
+        font-size: 1.2rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .error-code {
+        font-size: 3rem;
+    }
+    .message {
+        font-size: 1rem;
+    }
+} */
+/* .center-image { */
+    /* width: 60px;
+    height: 60px; */
+/* } */
+
+/* .message p {
+    font-size: 1.2em;
+    color: #000000;
+    margin: 30px;
+} */

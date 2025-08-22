@@ -1,0 +1,19 @@
+<template>
+    <div class="carousel-container">
+        <div class="slds-size_4-of-4">
+            <div class="image">
+                <lightning-carousel scroll-duration = "10">
+                    <template for:each={banners} for:item="banner">
+                        <lightning-carousel-image
+                            key={banner.label}
+                            src={banner.imageName}
+                            alternative-text={banner.label}
+                            data-url={banner.url} 
+                            onclick={handleBannerClick} onkeydown={handleBanner} href = "javascript:void(0);" tabindex="0"
+                        ></lightning-carousel-image>
+                    </template>
+                </lightning-carousel>
+            </div>
+        </div>
+    </div>
+</template>

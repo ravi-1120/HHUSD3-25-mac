@@ -1,0 +1,274 @@
+<template>
+    <!-- Order confirmation Content -->
+    <main class="cart-main">
+        <div class="breadcrumbs">
+            <span tabindex="0" class="breadcrumb1" aria-label="Home" role="link" data-id="home-btn" onkeydown={handleKeystroke} onclick={redirectHomePage}> Home ></span>
+            <span class="breadcrumb2">Confirmation</span>
+        </div>
+        <div class="cart-container">
+            <div class="cart-header">
+                <div>{labels.orderConfirmMsg}</div> <div class="refNumber"><b>Reference ID:</b> {opId}</div>
+            </div>
+            <template for:each={customerOrders} for:item="row">
+                <div key={row.CreatedDate} class="cart-content">
+                    <div class="info">
+                        <div class="info-demo-container">
+                            <div class="order-wrapper">
+                                <div class="info-demo">
+                                    <div if:true={row.customerName} class="infoName">{row.customerName}</div>
+                                    <div if:true={row.email} class="infoEmail">{row.email}</div>
+                                </div>
+                                <div if:true={row.orderId} class="order"><span>Order ID: &nbsp;</span>
+                                    <div class="orderId"> {row.orderId} </div>
+                                </div>
+                            </div>
+                            <div class="infoAddress">
+                                <div if:true={row.CreatedDate}>
+                                    <span class="address-custom">Order placed: &nbsp;</span> {row.CreatedDate}
+                                </div>
+                                <div if:true={row.address}>
+                                    <span class="address-custom">Delivery address:&nbsp;</span>
+                                    {row.address}&nbsp;
+                                    <div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid-container">
+                            <div class="grid-header">
+                                <div></div>
+                                <div>
+                                    {labels.resourceName}
+                                </div>
+                                <div>
+                                    {labels.resourceID}
+                                </div>
+                                <div>
+                                    Delivery method
+                                </div>
+                                <div>
+                                    Quantity
+                                </div>
+                            </div>
+                            <template for:each={row.orderItems} for:item="resource">
+                                <div key={row.resourceId} class="grid-row">
+                                    <div class="image">
+                                        <template if:true={resource.thumbnailUrl}>
+                                            <img src={resource.thumbnailUrl} alt={resource.printFileName} class="image-preview" />
+                                        </template>
+                                    </div>
+
+                                    <div>
+                                        <template if:true={resource.printFileName}>
+                                            <div class="grid-name">{resource.printFileName}</div>
+                                        </template>
+                                    </div>
+
+                                    <div>
+                                        <template if:true={resource.itemCode}>
+                                            {resource.itemCode}
+                                        </template>
+                                    </div>
+
+                                    <div>
+                                        Print
+                                    </div>
+                                    <div>
+                                        <template if:true={resource.itemQuantity}>
+                                            {resource.itemQuantity}
+                                        </template>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- Tab Layout starts here -->
+        <div class="cart-container-tab">
+            <div class="cart-header">
+               <div>{labels.orderConfirmMsg}</div> <div class="refNumber"><b>Ref.No:</b> {opId}</div>
+            </div>
+            <template for:each={customerOrders} for:item="row">
+                <div key={row.CreatedDate} class="cart-content">
+                    <div class="info-tab">
+                        <div class="info-demo-container-tab">
+                            <div class="">
+                                <div class="info-demo">
+                                    <div if:true={row.customerName} class="infoName">{row.customerName}</div>
+
+                                    <div if:true={row.CreatedDate}
+                                        style="display:flex; justify-content: space-between;">
+                                        <div class="order">Order placed &nbsp;</div>
+                                        <div class="value-class">{row.CreatedDate} </div>
+                                    </div>
+                                </div>
+                                <div
+                                    style="justify-content: space-between; display: flex; width: 50%; padding-bottom: 6px;">
+                                    <div if:true={row.email} class="value-class">{row.email}</div>
+                                    <div style="display:flex; justify-content: space-between;">
+                                        <div if:true={row.orderId} class="order">Order id </div>
+                                        <div class="value-class">{row.orderId} </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div if:true={row.address}>
+                                <span class="address-custom">Delivery address:&nbsp;</span>
+                                {row.address}&nbsp;
+                                <div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid-container">
+                            <div class="grid-header">
+                                <div></div>
+                                <div>
+                                    {labels.resourceName}
+                                </div>
+                                <div>
+                                    {labels.resourceID}
+                                </div>
+                                <div>
+                                    Delivery method
+                                </div>
+                                <div class="Quantity-tab">
+                                    Quantity
+                                </div>
+                            </div>
+                            <template for:each={row.orderItems} for:item="resource">
+                                <div key={row.resourceId} class="grid-row">
+                                    <div class="image">
+                                        <template if:true={resource.thumbnailUrl}>
+                                            <img src={resource.thumbnailUrl} alt="image" class="image-preview" />
+                                        </template>
+                                    </div>
+
+                                    <div>
+                                        <template if:true={resource.printFileName}>
+                                            <div class="grid-name">{resource.printFileName}</div>
+                                        </template>
+                                    </div>
+
+                                    <div>
+                                        <template if:true={resource.itemCode}>
+                                            {resource.itemCode}
+                                        </template>
+                                    </div>
+
+                                    <div>
+                                        Print
+                                    </div>
+                                    <div>
+                                        <template if:true={resource.itemQuantity}>
+                                            {resource.itemQuantity}
+                                        </template>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+        <!-- Tab layout ends here -->
+
+        <!-- Mobile layout starts here -->
+        <div class="cart-main-mobile">
+            <div class="cart-header">
+                <div>{labels.orderConfirmMsg}</div> <div class="refNumber"><b>Ref.No:</b> {opId}</div>
+            </div>
+            <template for:each={customerOrders} for:item="row">
+                <div key={row.CreatedDate} class="layout-cart-confirm">
+                    <div class="mobile-layyout">
+                        <div class="cart-content">
+                            <div class="info-mobile">
+                                <div class="info-demo-container-mobile">
+                                    <div class="order-wrapper">
+                                        <div class="info-demo">
+                                            <div if:true={row.customerName} class="infoName">{row.customerName}</div>
+                                            <div if:true={row.email} class="infoEmail">{row.email}</div>
+                                        </div>
+                                    </div>
+                                    <div class="order-class">
+                                        <div class="orderinfo">
+                                            <div if:true={row.orderId} class="address-custom">Order id</div>
+                                            <div class="order-id-value"> {row.orderId}</div>
+                                        </div>
+                                        <div if:true={row.CreatedDate}>
+                                            <div class="orderinfo">
+                                                <div class="address-custom">Order placed &nbsp;</div>
+                                                <div class="order-id-value"> {row.CreatedDate}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="infoAddress">
+                                        <div if:true={row.address}>
+                                            <div>
+                                                <div class="infoAddress">
+                                                    <div class="address-custom">Delivery address:</div>
+                                                    <div class="order-id-value"> {row.address}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cart-content">
+                        <div class="info-mobile">
+                            <div class="">
+                                <template for:each={row.orderItems} for:item="resource">
+                                    <div key={row.resourceId} class="">
+                                        <!-- Resource Card -->
+                                        <div class="resource-details-mobile">
+                                            <div class="image">
+                                                <template if:true={resource.thumbnailUrl}>
+                                                    <img src={resource.thumbnailUrl} alt="image" class="image-preview" />
+                                                </template>
+                                            </div>
+                                            <div>
+                                                <template if:true={resource.printFileName}>
+                                                    <div class="grid-name">{resource.printFileName}</div>
+                                                </template>
+                                            </div>
+                                        </div>
+                                        <div class="resource-id">
+                                            <div class="keyclass">{labels.resourceID}</div>
+                                            <div class="valueclass">
+                                                <template if:true={resource.itemCode}>
+                                                    {resource.itemCode}
+                                                </template>
+                                            </div>
+                                        </div>
+                                        <div class="resource-id">
+                                            <div class="keyclass">Delivery method</div>
+                                            <div class="valueclass">Print</div>
+                                        </div>
+                                        <div class="quantity">
+                                            <div class="keyclass">Quantity</div>
+                                            <div class="valueclass">
+                                                <template if:true={resource.itemQuantity}>
+                                                    {resource.itemQuantity}
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Separator Card -->
+                                    <div key={row.resourceId} class="card-separator"></div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </template>
+        </div>
+        <!-- Mobile layout ends here -->
+    </main>
+    <!-- Order confirmation Content-->
+</template>

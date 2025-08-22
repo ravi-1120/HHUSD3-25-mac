@@ -1,0 +1,23 @@
+.dummy{
+	color : black;
+}
+.appointment-content {
+
+    color: #333333;
+    font-family: 'Invention';
+    /* font-size: 12px; */
+    padding-left: 0px;
+    word-break: break-all;
+    font-size: 14px;
+    line-height: 21px;
+    font-weight: 400;
+}
+
+.appointment-content-title {
+    color: #757575;
+    font-family: 'Invention';
+    font-size: 14px;
+    text-align: left;
+    line-height: 21px;
+    font-weight: 700;
+}

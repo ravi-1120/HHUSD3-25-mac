@@ -1,0 +1,53 @@
+<template>
+    <div>
+        <div class="pbanner">
+            <img class="pbanner_img" src={bannerLogo}>
+        </div>
+        <div class="container">
+            <div class="left-panel">  
+                <div class="img-container">
+                    <img class="webimagecls" src={Welcomelogo} />
+                    <img class="mobimagecls" src={MheWelcomemobileimg} />
+                </div>
+                <div class="learnmore learnmob">
+                    <p class="learnhead">
+                        {learnMore}
+                    </p>
+                    <p class="learnmatr">
+                        {learnMoreDesc} 
+                        <br/> 
+                        <br/>
+                        <a href="javascript:void(0);" onclick={learnmoreClick} ><u>{learnMore}</u></a>&nbsp;{learnMoreDescription}
+                    </p>
+                </div>
+            </div>
+            <div class="right-panel">
+                <div>
+                    <p class="welcls">
+                        {welcome}
+                    </p>
+                    <p class="welclsmatr">
+                        {welcome1}
+                    </p>
+                    <button class="signnbtn" data-name="loginbtn" onclick={sinupclick} >
+                        {signup}
+                    </button>
+                    <button class="loginbtn" data-name="loginbtn" onclick={loginclick}>
+                        {login}
+                    </button>
+                </div>
+            </div>
+            <div class="learnmore learnmob1">
+                <p class="learnhead">
+                    {learnMore}
+                </p>
+                <p class="learnmatr">
+                    {learnMoreDesc} 
+                    <br/> 
+                    <br/>
+                    <a href="javascript:void(0);" onclick={learnmoreClick} ><u>{learnMore}</u></a>&nbsp;{learnMoreDescription}
+                </p>
+            </div>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,104 @@
+<template>
+    <div class="container">
+        <template if:false={isGuestUser}>
+            <!-- Footer logo -->
+            <div title="HealthEQ logo">
+                <div title="HealthEQ logo" onclick={redirectHomePage}>
+                    <img class="heqlogo" src={HEQ_Logo} alt={label.logoAlt} />
+                </div>
+            </div>
+
+
+            <!-- Footer logo end-->
+            <!-- Additional sites section -->
+            <p class="additional-merck-title">{label.AdditionalSites}</p>
+            <div class="additional-merck-wrapper">
+                <div class="additional-merck-sites">
+                    <template if:true={additionalMerckSites}>
+                        <template for:each={additionalMerckSites} for:item="site">
+                            <div class="linktext" key={site.DeveloperName}>
+                                <a href="javascript:void(0)" data-url={site.url}
+                                    data-interstitial={site.interstitialPopup} onclick={handleLinkClick}>
+                                    {site.label}
+                                </a>
+                            </div>
+                        </template>
+                    </template>
+                </div>
+                <!-- <div class="contact">
+                    <div class="contactus">{label.ContactUs}</div>
+                    <div class="address">{label.Address1}</div>
+                    <div class="address">{label.Address2}</div>
+                    <a href="javascript:void(0)" class="linktextcls">{label.ViewOptions} </a>
+                </div> -->
+            </div>
+            <!-- Additional sites section end-->
+            <hr class="section-separator" />
+        </template>
+        <!-- Footer links section -->
+        <div class="footerlinkcls">
+            <template if:true={footerLinks}>
+                <template for:each={footerLinks} for:item="footer">
+                    <div class="linktext1" key={footer.DeveloperName}>
+                        <a href="javascript:void(0)" data-url={footer.url} data-interstitial={footer.interstitialPopup}
+                            data-developer-name={footer.developerName} onclick={handleLinkClick}>
+                            {footer.label}
+                        </a>
+                        <!-- icon for privacy choice -->
+                        <template if:true={footer.iconUrl}>
+                            <img src={footer.iconUrl} alt="Icon for {footer.label}" class="privacy-icon" />
+                        </template>
+                    </div>
+                    <!-- <span class="linecls" key={footer.DeveloperName}>|</span> -->
+                </template>
+            </template>
+        </div>
+
+        <!-- Footer links section end-->
+        <!-- Copyright section -->
+        <div class="logocls">
+            <div class="mercklogo" title="Merck logo" target={label.HEQ_MercklogoTarget}>
+                <img aria-label={label.HEQ_MercklogoTarget} alt={label.HEQ_MercklogoTarget} src={HEQ_MerckLogo}>
+            </div>
+            <a title="Accessibility logo" href={label.HEQ_AccessibilityLogoTarget} target="_blank">
+                <img aria-label={label.HEQ_AccessibilityLogoTarget} src={HEQ_Accessibilitylogo}>
+            </a>
+        </div>
+
+        <div>
+            <div class="copyrighttext1">
+                {label.HEQ_Copyright_Text1}
+            </div>
+            <div class="copyrightwrapper">
+                <div class="copyrighttext2">
+                    {label.HEQ_Copyright_Text2}
+                </div>
+                <div class="copyrighttext3">
+                    {copyrightText}
+                </div>
+            </div>
+        </div>
+        <!-- Popup Logic -->
+        <template class="slds-backdrop slds-backdrop_open backgroundCls" if:true={showPopup}>
+            <div class="slds-backdrop slds-backdrop_open backgroundCls">
+                <section role="dialog" tabindex="-1" class="popup">
+                    <div class="header">
+                        <div class="popup-header">You are about to leave HealthEQ</div>
+                        <lightning-icon class="closeicon" icon-name="utility:close" alternative-text="close"
+                            title={label.Close} onclick={handleCancel} size="small"></lightning-icon>
+                        <span class="slds-assistive-text">{label.Close}</span>
+                    </div>
+                    <div class="labelgap">
+                        <!-- <p class="labelcls">{label.popupmsg} </p> -->
+                    </div>
+                    <div class="popup-actions">
+                        <button class="slds-button slds-button_brand button" onclick={handleProceed}>{label.Proceed}</button>
+                        <button class="slds-button slds-button_neutral button"
+                        onclick={handleCancel}>{label.cancel}</button>
+                    </div>
+                </section>
+            </div>
+        </template>
+        <!-- Copyright section end -->
+    </div>
+</template>

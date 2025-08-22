@@ -1,0 +1,50 @@
+.custom-container{
+	color : black;
+}
+.spinner-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.page-size-select {
+    padding: 0.3rem;
+    font-size: 0.9rem;
+}
+
+.nav-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    border-radius: 5px;
+    background-color: #0070d2;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.nav-btn:disabled {
+    background-color: #d3d3d3;
+    cursor: not-allowed;
+}
+
+.end-msg {
+    margin-top: 0.5rem;
+    font-style: italic;
+    color: gray;
+}
+
+.hide-button-cell {
+    display: none !important;
+}

@@ -1,0 +1,32 @@
+<template>
+    <div class="dropdown-container">
+        <div class="select_topic margin_bottom">
+            Select a topic
+        </div>
+        <div class="dropdown-input margin_bottom_select" onclick={toggleDropdown}>
+            <span>{selectedLabels}</span>
+            <lightning-icon icon-name="utility:down" size="x-small" class="dropdown-arrow"></lightning-icon>
+        </div>
+
+        <div class="dropdown-options" if:true={isOpen}>
+            <template if:true={groupedTopics}>
+                <template for:each={groupedTopics} for:item="group">
+                    <div key={group.topicType} class="option-group">
+                        <div class="group-label">{group.topicType}</div>
+                        <template for:each={group.topics} for:item="topic">
+                            <div key={topic.id} class="checkbox-option">
+                                <lightning-input 
+                                    type="checkbox"
+                                    label={topic.name}
+                                    data-id={topic.id}
+                                    data-name={topic.name}
+                                    onchange={handleCheckboxChange}>
+                                </lightning-input>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </div>
+</template>

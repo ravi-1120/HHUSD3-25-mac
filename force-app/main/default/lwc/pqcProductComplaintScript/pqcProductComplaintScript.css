@@ -1,0 +1,170 @@
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+    font-family: Arial, sans-serif;
+    background-color: white;
+    margin-bottom: 16px;
+    border-radius: 4px;
+}
+
+.header {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    font-weight:bold;
+}
+
+/* Case Details styling */
+.details-section {
+    background-color: white;
+    margin-bottom: 20px;
+    border-radius: 2px;
+}
+
+.section-header {
+    padding: 10px 4px;
+    font-weight: bold;
+    font-size: 13px;
+    border-bottom: 1px solid #e0e0e0;
+    margin-bottom:0.5rem;
+}
+
+.details-content {
+    padding: 10px 15px;
+    background-color: whitesmoke;
+    border-radius: 4px;
+}
+
+.detail-row {
+    margin-bottom: 1rem; 
+}
+
+.survey-section .detail-label {
+    display: block;
+    margin-bottom: 0.75rem; 
+}
+
+.detail-label {
+    font-weight: bold;
+}
+
+/* Question section styling */
+.section-container {
+    margin-bottom: 20px;
+    border-radius: 2px;
+}
+
+.questions-container {
+    padding: 0;
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    margin: 0 1px 1px 1px;
+    border-radius: 4px;
+}
+
+.question-item {
+    padding: 15px;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.question-item:last-child {
+    border-bottom: none;
+}
+
+.question-text {
+    margin-bottom: 10px;
+}
+
+.help-text {
+    font-style: italic;
+    color: #666;
+    margin-top: 5px;
+    font-size: 0.9em;
+}
+.survey-answer {
+    font-weight: bold;
+}
+
+.survey-answer-yes {
+    color: #06402B;
+}
+
+.survey-answer-no {
+    color: #8B0000;
+}
+
+/* Form input styling */
+input[type="text"], textarea, select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+select {
+    height: 36px;
+    background-color: white;
+}
+.button-container {
+    margin-top: 20px;
+    text-align: right;
+}
+
+.submit-button {
+    background-color: #0070d2;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.submit-button:hover {
+    background-color: #005fb2;
+}
+
+.spinner-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.75);
+    z-index: 9000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.survey-section {
+    margin-bottom: 1rem;
+}
+
+.survey-title {
+    color: var(--slds-g-color-neutral-base-10);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.survey-qa-item {
+    margin-bottom: 0.5rem;
+}
+
+.survey-line {
+    font-size: 13px;
+    color: var(--slds-g-color-neutral-base-10);
+    padding-left: 4rem;
+    text-indent: -1.5rem;
+}

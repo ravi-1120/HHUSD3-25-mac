@@ -1,0 +1,6 @@
+.slds-listbox_vertical .slds-listbox__option {
+    font-family: 'Invention';
+}
+.slds-tabs--default__item.slds-active .slds-tabs--default__link, .slds-tabs--default__item.slds-active .slds-tabs_default__link, .slds-tabs--default__item.slds-is-active .slds-tabs--default__link, .slds-tabs--default__item.slds-is-active .slds-tabs_default__link, .slds-tabs_default__item.slds-active .slds-tabs--default__link, .slds-tabs_default__item.slds-active .slds-tabs_default__link, .slds-tabs_default__item.slds-is-active .slds-tabs--default__link, .slds-tabs_default__item.slds-is-active .slds-tabs_default__link {
+    font-weight: normal;
+}

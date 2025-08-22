@@ -1,0 +1,33 @@
+<template>
+    <div class="logo" title="HealthEQ logo">
+        <img src={mainLogo} alt="mainLogo" />
+    </div>
+    <div class="header">
+        <div class="header-container">
+            <h1 class="title"> Terms and conditions</h1>
+        </div>
+    </div>
+    <div class="content">
+        <div class="contentbody">
+            <div class="contentheader">
+                {headerText}
+            </div>
+            <div class="contentText">
+                <lightning-formatted-rich-text value={contentText}></lightning-formatted-rich-text>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="footer">
+        <div class="footercheck">
+            <input type="checkbox" id="acceptTerms" onchange={handleCheckboxChange} /> &nbsp;
+            <label for="acceptTerms">I authorize print order</label>
+        </div>
+        <button class="custom-button brand" disabled={isButtonDisabled} onclick={handleAcceptTerms}>
+                I accept
+            </button>
+    </div>
+
+
+</template>

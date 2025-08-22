@@ -1,0 +1,978 @@
+* {
+    font-family: 'Invention';
+}
+
+.backgroundCls {
+    background-color: rgb(24 24 24);
+}
+
+.deletepopup {
+    background: var(--Neutral-White, #FFF);
+    box-shadow: 0px 2px 18px 0px rgba(51, 51, 51, 0.24);
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1001;
+    display: flex;
+    width: var(--Desktop-6-col, 552px);
+    min-height: 201px;
+    padding: 32px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    flex-shrink: 0;
+}
+
+.deletepopupmob {
+    background: var(--Neutral-White, #FFF);
+    box-shadow: 0px 2px 18px 0px rgba(51, 51, 51, 0.24);
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1001;
+    display: flex;
+    width: var(--Desktop-6-col, 330px);
+    min-height: 201px;
+    padding: 32px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+.header1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.popup-header {
+    color: var(--Primary-Primary-Dark, var(--Merck-Primary-Dark, #005C56));
+    font-family: 'Invention';
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 36px;
+    position: absolute;
+    left: 32px;
+    top: 32px;
+    width: 85%;
+}
+
+.button {
+    border: 2px solid #00857C;
+    height: var(--Size-Height-controlHeightLG, 40px);
+    font-family: 'Invention';
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 18px;
+    color: #FFFF;
+    background: var(--Primary-Primary, #00857C);
+}
+
+.closeicon-class {
+    position: absolute;
+    right: 32px;
+    top: 32px;
+    cursor: pointer;
+}
+
+.deletelabelcls {
+    padding-top: 30px;
+    color: var(--Neutral-Dark-Text, #333);
+    font-family: 'Invention';
+    font-size: 16px;
+    font-style: normal;
+    line-height: 24px;
+    font-weight: 700;
+
+}
+
+.collectionName {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 13px 13px 20px;
+    height: 66px;
+    font-family: 'Invention';
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 24px;
+    text-align: left;
+    background: #FFFFFF;
+    margin-bottom: 9px;
+}
+
+.maincontainer {
+    min-height: calc(-376px + 100vh);
+    background: #F4F4F4;
+    padding: 24px;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #FFFFFF;
+    height: 66px;
+    padding: 21px;
+    margin-bottom: 18px;
+}
+
+.title {
+    margin: auto 0;
+    font-size: 18px;
+    font-family: 'Invention';
+    line-height: 24px;
+}
+
+.icon-container {
+    display: flex;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.icon-border {
+    cursor: pointer;
+}
+
+.filter-modal {
+    padding: 3rem 0 3rem 0;
+}
+
+.image-container {
+    width: 100%;
+    height: 114px;
+    margin-bottom: 24px;
+}
+
+.header-image {
+    width: 100%;
+    max-height: 120px;
+    
+}
+
+hr {
+    border: 0;
+    border-top: 2px solid #d8dde6;
+    margin: 20px 0;
+}
+
+.tabs-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid #d8dde6;
+}
+
+.tab-button {
+    border: 1px solid transparent;
+    padding: 17.5px 16px;
+    cursor: pointer;
+    font-family: 'Invention';
+    border-bottom: none;
+    font-size: 14px;
+    color: #0B0000;
+}
+
+.tab-button.active {
+    background: #00857c;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Invention';
+    border-radius: 3px;
+}
+
+.add-item-container {
+    display: flex;
+    justify-content: flex-end;
+    color: var(--Neutral-White, #FFF);
+    text-align: center;
+    font-feature-settings: 'liga'off, 'clig'off;
+    font-family: 'Invention';
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 18px;
+    /* 128.571% */
+}
+
+.add-item-container button {
+    height: 40px;
+}
+
+.tab-content {
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    min-height: 395px;
+}
+
+.HEQ-Note {
+    min-height: 37px;
+    border-radius: 5px 5px 0px 0px;
+    background: #F4F4D3;
+    padding-top: 7px;
+    padding-bottom: 6px;
+    color: #222;
+    text-align: center;
+    font-family: 'Invention';
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+}
+
+.deletemodel {
+    width: 552px;
+    margin: auto;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.del-modelheader {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 16px;
+}
+
+.del-conftxt {
+    color: var(--Primary-Primary-Dark, var(--Merck-Primary-Dark, #005C56));
+    font-feature-settings: 'liga'off, 'clig'off;
+    font-family: 'Invention';
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 36px;
+}
+
+.del-modelbody p {
+    color: var(--Neutral-Dark-Text, #333);
+    font-feature-settings: 'liga'off, 'clig'off;
+    font-family: 'Invention';
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    padding-bottom: 16px;
+    margin-bottom: 0;
+}
+
+.del-modelbody div {
+    color: var(--Neutral-Dark-Text, #333);
+    font-feature-settings: 'liga'off, 'clig'off;
+    font-family: 'Invention';
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24px;
+}
+
+.del-button {
+    padding-top: 21px;
+    display: flex;
+    justify-content: end;
+    gap: 16px;
+}
+
+.bodycls {
+    width: 100%;
+    min-height: 395px;
+}
+
+.bodycls table tr th {
+    background: #FFFFFF;
+    font-size: 14px;
+    font-family: 'Invention';
+    font-weight: 700;
+    color: #202020;
+    height: 74px;
+}
+
+.bodycls table tr:nth-child(odd) {
+    background: #FFFFFF;
+}
+
+.bodycls table tr:nth-child(even) {
+    background: #F9F9F9;
+}
+
+.bodycls table tr td {
+    font-size: 14px;
+    font-family: 'Invention';
+    color: #202020;
+    height: 74px;
+}
+
+.bodycls table tr td span {
+    font-family: 'Invention';
+    font-size: 14px;
+    font-weight: 400;
+    color: #00857C;
+    text-decoration: underline;
+    cursor: pointer;
+    min-height: 75px;
+}
+
+.noCustomertxt {
+    font-size: 18px;
+    font-weight: 400;
+    font-family: 'Invention';
+    color: #0B0000;
+    line-height: 24px;
+    text-align: center;
+    margin: auto;
+}
+
+.noCustomertxt span {
+    color: #00857c;
+    font-weight: 700;
+    font-size: 18px;
+    font-family: 'Invention';
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.section {
+    padding: 20px;
+    border: 1px solid #d8dde6;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+.tile-container {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 25px 0px 24px 26px;
+    gap: 16px;
+}
+
+.tile {
+    display: flex;
+    flex-direction: column;
+    width: 200px;
+    margin: 10px;
+    border: 1px solid #ddd;
+    overflow: hidden;
+    position: relative;
+}
+
+.tile-header {
+    text-align: right;
+    padding: 5px;
+    background-color: #f8f8f8;
+    border-bottom: 1px solid #ddd;
+}
+
+.close-button {
+    background: none;
+    border: none;
+    font-size: 1.2em;
+    cursor: pointer;
+    color: #999;
+    padding: 5px;
+}
+
+.tile-content {
+    display: flex;
+    padding: 10px 10px 10px 0px;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tile-preview {
+    text-align: center;
+    width: 200px;
+    height: 80px;
+}
+
+.preview-image {
+    height: 60px;
+    width: 60%;
+    object-fit: contain;
+    text-align: center;
+}
+
+.tile-metadata {
+    flex: 1;
+    padding-left: 20px;
+}
+
+.metadata {
+    margin: 5px 0;
+    font-size: 12px;
+    word-wrap: break-word;
+}
+
+.preview_icon {
+    cursor: pointer;
+    padding-left: 20px;
+    --slds-c-icon-color-foreground-default: #00857c !important;
+}
+
+.customermodel {
+    max-width: 100%;
+    min-width: 90%;
+    margin: auto 5%;
+}
+
+.customerheader {
+    padding: 0;
+}
+
+.closeicon {
+    cursor: pointer;
+}
+
+.breadcrumbs {
+    padding-bottom: 18px;
+}
+
+.breadcrumb1 {
+    color: #ADADAD;
+    font-family: 'Invention';
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    cursor: pointer;
+}
+
+.breadcrumb2 {
+    color: #070101;
+    font-family: 'Invention';
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px;
+    margin-left: 6px;
+}
+
+.collection-container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin: 35px 24px 0px 0px;
+    padding-bottom: 8px;
+}
+
+.collection-data {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-family: 'Invention';
+    color: #333;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+}
+
+.resource-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-radius: 5px;
+    border: 1px solid #E4E4E4;
+    background: #FFF;
+    min-height: 832px;
+    padding: 24px 24px 97px 24px;
+    gap: 13px;
+    row-gap: 19px;
+}
+
+.col-val {
+    color: #ADADAD;
+    font-family: 'Invention';
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 6px;
+}
+
+
+.filter-header {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 29px;
+}
+
+
+.filter-header-txt {
+    font-family: 'Invention';
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 24px;
+    color: #005C56;
+}
+
+.closeiconclick {
+    cursor: pointer;
+}
+
+.mainmodel-print {
+    max-width: 1098px;
+    min-height: 621px;
+    height: 621px;
+    padding: 32px;
+    display: flex;
+    overflow: hidden;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+
+.print-bd {
+    font-family: 'Invention';
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    padding-bottom: 14px;
+    color: #333333;
+}
+
+.removeusermodelbody {
+    padding: 32px;
+    max-width: 552px;
+    margin: auto;
+    min-height: 295px;
+}
+
+.removeusermodelheader {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 16px;
+}
+
+.removeusermodelheader span {
+    font-family: 'Invention';
+    font-size: 24px;
+    color: #005C56;
+    line-height: 36px;
+    font-weight: 500;
+}
+
+.removeuserbodytxt {
+    font-size: 16px;
+    font-family: 'Invention';
+    line-height: 24px;
+    padding-bottom: 16px;
+    color: #333333;
+    font-style: normal;
+    font-weight: 400;
+
+}
+
+.removeusername {
+    font-size: 16px;
+    font-family: 'Invention';
+    font-weight: 700;
+    line-height: 24px;
+    color: #333333;
+}
+
+.removeuseremail {
+    color: var(--Neutral-Dark-Text, #333);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    font-family: 'Invention';
+    padding-bottom: 21px;
+}
+
+.removuserbtncls {
+    display: flex;
+    gap: 16px;
+    height: var(--Size-Height-controlHeightLG, 40px);
+}
+
+.removuserbtncls button {
+    border: 2px solid #00857c;
+    border-radius: 4px;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 18px;
+}
+
+.notemobile {
+    display: none;
+}
+
+/* Smartphones (portrait) */
+@media only screen and (max-width: 480px) {
+    .mainmodel-print {
+        min-height: 100vh;
+        padding: 0px;
+    }
+
+    .deletepopupmob {
+        width: 390px;
+        gap: 44px;
+    }
+
+    .popup-header {
+        max-width: 80%;
+        color: var(--Primary-Primary-Dark, var(--Merck-Primary-Dark, #005C56));
+        font-family: 'Invention';
+        font-size: 24px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 36px;
+        position: absolute;
+        left: 29px;
+        /* top: 54px; */
+    }
+
+    .deletepopup {
+		background: var(--Neutral-White, #FFF);
+		box-shadow: 0px 2px 18px 0px rgba(51, 51, 51, 0.24);
+		position: fixed;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		z-index: 1001;
+		display: flex;
+		width: var(--Desktop-6-col, 400px);
+		min-height: 244px;
+		padding: 32px;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 44px;
+	}
+
+    .breadcrumb1 {
+
+        width: max-content;
+    }
+
+    .breadcrumbschild {
+        display: flex;
+        gap: 4px;
+        width: 438px;
+    }
+
+    .collection-container {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        margin: 35px 24px 0px 0px;
+        padding-bottom: 60px;
+    }
+
+    .resource-container {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        border-radius: 5px;
+        border: 1px solid #E4E4E4;
+        background: #FFF;
+        min-height: 832px;
+        padding: 24px 24px 97px 70px;
+        gap: 13px;
+        row-gap: 19px;
+        width: 720px;
+    }
+
+    .collection-data {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        font-family: 'Invention';
+        color: #333;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        padding: 8px 12px;
+        margin-top: -11%;
+    }
+
+    .col-val {
+        color: #333333;
+        font-family: 'Invention';
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 6px;
+    }
+
+    .deletemodel {
+        width: auto !important;
+    }
+
+    .del-button {
+        justify-content: end !important;
+        flex-direction: row !important;
+    }
+
+    .print-bd {
+        font-size: 14px;
+        padding-top: 20px;
+    }
+
+    c-m-s-d_-c-o-r-e_-h-e-q_-customer {
+        --footer-padding: 0px;
+    }
+
+    .custom-footer .footer-container {
+        padding: 0px !important;
+    }
+
+
+    .filter-header {
+        padding: 24px;
+    }
+
+    .filter-header-txt {
+        color: #000;
+        font-family: 'Invention';
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 24px;
+    }
+
+    .close-icon {
+        position: absolute;
+        top: 24px;
+        right: 24px;
+    }
+
+    .maincontainer {
+        padding: 0px;
+    }
+
+    .breadcrumbs {
+        /* padding: 8px 12px; */
+        padding-top: 16px;
+        padding-left: 24px;
+        padding-bottom: 15px;
+    }
+
+    .header-container {
+        display: block;
+        height: auto;
+        padding: 24px;
+    }
+
+    .icon-container {
+        padding-top: 24px;
+        gap: 48px;
+    }
+
+    .backbtncls {
+        padding-left: 12px;
+    }
+
+    .image-container {
+        height: 32px;
+    }
+
+    .header-image {
+        /* height: 32px; */
+        height: auto;
+        /* display: none; */
+    }
+
+    .collectionName {
+        display: none;
+    }
+
+    .tabs-container {
+        display: block;
+        border: 0;
+    }
+
+    .tab-button {
+        padding-left: 24px;
+    }
+
+    .tab-maincls {
+        padding-left: 24px;
+    }
+
+    .add-item-container {
+        display: block;
+        width: 100%;
+        background: #FFFFFF;
+        padding: 24px !important;
+        padding-left: 30px !important;
+        padding-bottom: 0 !important;
+    }
+
+    .add-item-container button {
+        width: 100%;
+    }
+
+    .filter-modal {
+        margin: 0;
+    }
+
+    .breadcrumb2 {
+        display: block;
+        margin-left: 0;
+        width: 143px;
+    }
+
+    .tile-container {
+        margin: auto;
+        display: flex;
+        justify-content: center;
+        gap: 24px !important;
+        padding: 0 !important;
+        padding-top: 39px !important;
+    }
+
+    .notemobile {
+        display: block;
+    }
+
+    .hide-mob {
+        display: none;
+    }
+
+    .main-conainter-mob {
+        padding-top: 24px;
+    }
+
+    .shared-mob-container {
+        padding: 24px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .shared-mob-container:nth-child(odd) {
+        background: #F9F9F9;
+    }
+
+    .shared-mob-container:nth-child(even) {
+        background: #FFFFFF;
+    }
+
+    .sharedtxt-mob {
+        color: #202020;
+        font-family: 'Invention';
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .sharedtxt-mob span {
+        color: #202020;
+        font-family: 'Invention';
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: normal;
+    }
+
+    .re-invite {
+        font-family: 'Invention';
+        font-size: 14px;
+        font-weight: 400;
+        color: #00857C !important;
+        text-decoration: underline;
+        cursor: pointer;
+        min-height: 75px;
+        padding-top: 25px;
+    }
+
+    .accessed-date {
+        color: #202020;
+        font-family: 'Invention';
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: normal;
+    }
+}
+
+@media only screen and (max-width: 1024px) {
+    .bodycls table tr td {
+        max-width: 202px;
+        padding: 0;
+        padding-left: 22px;
+        text-wrap: nowrap;
+    }
+
+    .bodycls table tr th {
+        max-width: 202px;
+        padding: 0;
+        padding-left: 22px;
+        text-wrap: nowrap;
+    }
+
+    .closeicon {
+        margin-right: 12px;
+    }
+
+    .tile-container {
+        padding-left: 89px;
+        padding-top: 33px;
+        gap: 32px;
+    }
+
+    .del-button {
+        justify-content: start;
+        flex-direction: row-reverse;
+    }
+
+    .backbtncls {
+        display: none;
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    .bodycls table tr td {
+        max-width: 202px;
+        padding: 0;
+        padding-left: 22px;
+        text-wrap: nowrap;
+    }
+
+    .bodycls table tr th {
+        max-width: 202px;
+        padding: 0;
+        padding-left: 22px;
+        text-wrap: nowrap;
+    }
+
+    .closeicon {
+        margin-right: 12px;
+    }
+
+    .tile-container {
+        padding-left: 89px;
+        padding-top: 33px;
+        gap: 32px;
+    }
+
+    .del-button {
+        justify-content: start;
+        flex-direction: row-reverse;
+    }
+
+    .resource-container {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        border-radius: 5px;
+        border: 1px solid #E4E4E4;
+        background: #FFF;
+        min-height: 832px;
+        padding: 24px 24px 97px 70px;
+        gap: 13px;
+        row-gap: 19px;
+        width: 720px;
+    }
+}

@@ -1,0 +1,42 @@
+<template>
+    <div class="headcls">
+        <div class="headmatr">
+            Recently added
+        </div>
+        <div class="tabcls">
+            <template for:each={mydiseasedata} for:item="item">
+                <div key={item.title} class="tabsubcls ">
+                    <div class="titlecls">
+                        {item.title}
+                    </div>
+                    <!-- <div class="desccls">
+                        {item.title}
+                    </div> -->
+                    <template if:true={item.theraputicarea}>
+                        <div class="contentcls" style={item.style}>
+                            <p class="topmarg">{item.theraputicarea}</p>
+                        </div>
+                    </template>
+                    <div class="btnwdth">
+                        <button class="buttoncls" data-link={item.navigationlink} onclick={onbtnclick}> <p class="buttontext">{item.buttonlabel} </p> </button>
+                    </div>
+                </div>
+            </template>
+        </div>
+        <div>
+            <div class="emptystate">
+                <button class="slds-grid slds-wrap" onclick={onallresources}>
+                    <span class="btncls">
+                        {MheeBrowseAllButtonLabel}
+                    </span>
+                    
+                    <svg class="btncls" xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
+                        <g>
+                            <path id="Icon" d="M6.48059 13.8678L11.8706 8.3187C12.0431 8.14247 12.0431 7.85753 11.8706 7.6813L6.48059 2.13217C6.30802 1.95594 6.02899 1.95594 5.85641 2.13217L5.12943 2.87455C4.95686 3.05078 4.95686 3.33572 5.12943 3.51195L9.48034 8L5.12943 12.4881C4.95686 12.6643 4.95686 12.9492 5.12943 13.1255L5.85641 13.8678C6.02899 14.0441 6.30802 14.0441 6.48059 13.8678Z" fill="#5450E4"/>
+                        </g>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</template>

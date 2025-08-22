@@ -1,0 +1,51 @@
+<template>
+    <!-- q-container -->
+      <div class="">
+        <!-- <span class="information">* Required Field</span> -->
+          <lightning-layout multiple-rows="true">
+              <lightning-layout-item flexibility="auto" class="slds-p-left_medium padding-right" size="12"
+                small-device-size="8" medium-device-size="8" large-device-size="8">
+                <label for="inputField">{label.adverse}<span class="slds-required">*</span></label>
+                <lightning-combobox
+                name="adverse"
+                variant="label-hidden"
+                value={inputValues.adverse}
+                placeholder="Select an option"
+                dropdown-alignment="auto" 
+                role="option"
+                options={options}
+                required = "true"
+                class="requiredField"
+                onchange={handleInput}
+            ></lightning-combobox>
+              </lightning-layout-item>
+            </lightning-layout>
+            <template if:true={fieldVisibility.isadverse}>
+                <p class="background">
+                    Please report this Adverse Event through our&nbsp;
+                    <a href={portalUrl} target="_blank">Adverse Event Reporting Self-Service Portal</a>&nbsp;
+                    or call the Merck National Service Center at&nbsp;
+                    <a href="tel:1-800-672-6372">1-800-672-6372</a>&nbsp; 
+                     (hours of operation: Monday to Friday, 8am to 7pm EST).
+                </p>
+            </template>
+            <lightning-layout multiple-rows="true" class="slds-grid_align-end">
+              <lightning-layout class="slds-grid slds-grid_align-end slds-p-around_small">
+                  <lightning-layout-item class="slds-grid_align-end">
+                      <button
+                          class="slds-button nextPrevBtn slds-button_outline-brand btnCancelHover slds-m-right_small"
+                          onclick={handlePrevNext} name="Previous">
+                          {label.Previous}
+                      </button>
+                  </lightning-layout-item>
+                      <lightning-layout-item class="slds-grid_align-end">
+                          <button class="slds-button nextPrevBtn slds-button_brand btnHover " onclick={handlePrevNext}
+                              name="Next">
+                              {label.Next}
+                          </button>
+                      </lightning-layout-item>
+              </lightning-layout>
+          </lightning-layout>
+        <br>
+      </div>
+  </template>

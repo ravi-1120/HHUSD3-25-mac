@@ -1,0 +1,72 @@
+<template>
+    <div class="breadcrumbs">
+        <span role="button" tabindex="0" class="breadcrumb1" onclick={redirectToHome}> Home ></span>
+        <h1 class="breadcrumb2">Reports</h1>
+    </div>
+    <template if:false={mobileView}>
+        <div class="slds-p-horizontal_medium bgcolor_class temp-bg-color" >
+            <br/>
+            <lightning-layout class="report-cls">
+            <lightning-layout>
+                <lightning-layout-item size="12" small-device-size="12" medium-device-size="8"
+                                large-device-size="6" padding="around-small">
+                    <lightning-combobox
+                    name="Report Type"
+                    label="Select the report type"
+                    value={reportType}
+                    placeholder="Report types"
+                    options={options}
+                    onchange={handleChange} class="report-comboboxcls"></lightning-combobox>
+                </lightning-layout-item>        
+                <lightning-layout-item size="12" medium-device-size="2" padding="around-small" class="slds-grid">
+                    <!-- <div class="slds-m-top_medium">
+                        <lightning-button
+                            label="Export"
+                            variant="brand"
+                            disabled={isExportDisabled}
+                            onclick={handleExport}>
+                        </lightning-button>
+                    </div> -->
+                    <lightning-button role="button" disabled={isExportDisabled} class="lt-button exportCls" variant="base" label="Export"
+                        title="Export" onclick={handleExport}>
+                    </lightning-button>
+                </lightning-layout-item>
+            </lightning-layout> 
+            
+            <lightning-layout>
+                <lightning-layout-item size="12" small-device-size="12" medium-device-size="8"
+                                large-device-size="12" padding="around-small">
+                    <b class="reportType-cls"> {reportType}</b>
+                </lightning-layout-item>                
+            </lightning-layout>
+            
+            <template if:true={showReports}>
+                <template if:true={recToBeDiplayed}>
+                    <lightning-datatable data={recToBeDiplayed} columns={columns} key-field="Id" hide-checkbox-column="true">
+                        
+                    </lightning-datatable>
+                </template>
+                <template if:true={error}>
+                    Some error occured, please contact admin.
+                </template>
+            </template>
+            <div if:true={showSpinner}>
+                <c-m-s-d_-c-o-r-e_-h-e-q_-spinner></c-m-s-d_-c-o-r-e_-h-e-q_-spinner>
+            </div>
+            </lightning-layout> 
+        </div>
+    </template>    
+
+    <template if:true={mobileView}>
+        <div class="mobile-class slds-m-vertical_small">
+            <div class="middle-class">
+                <div class="description-class">
+                    <div class="information-class">View not available in mobile </div>
+                </div>
+                <div class="button-class">
+                    <button class="slds-button slds-button_brand button mob-btn" onclick={redirectToHome}>Back to home</button>
+                </div>
+            </div>
+        </div>   
+    </template>    
+</template>

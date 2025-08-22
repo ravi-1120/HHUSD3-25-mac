@@ -1,0 +1,16 @@
+<template>
+    <c-veeva-modal if:true={loaded} size="smaller" hide-close-icon>
+        <div slot="header">
+            <div class="slds-text-heading_small">
+                {title} 
+            </div>
+        </div>
+        <div data-veeva-id="modal_content" slot="content" class='slds-var-p-top_large slds-var-p-bottom_large veeva_modal-content'>
+            {content}
+        </div>
+        <div slot="footer">
+            <lightning-button variant="neutral" data-id="confirm-modal-cancel-button" class="slds-button" label={laterBtnLabel} onclick={handleSignInDeferral}></lightning-button>
+            <lightning-button variant="brand" data-id="confirm-modal-ok-button" class="slds-button" label={signInBtnLabel} onclick={handleSignIn}></lightning-button>
+        </div>
+    </c-veeva-modal>
+</template>

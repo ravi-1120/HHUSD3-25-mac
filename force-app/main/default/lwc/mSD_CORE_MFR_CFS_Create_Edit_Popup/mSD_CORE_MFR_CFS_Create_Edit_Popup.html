@@ -1,0 +1,124 @@
+<template>
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+        class="slds-modal popupheight slds-fade-in-open">
+        <div class="slds-modal__container">
+            <div class={containerPopupcls} class:collapsed={isCollapsed}>
+                <div class={leftpanelpopupcls}>
+                    <div class="margin-bottom" if:false={isCreateContract}>
+                        <img class="edit_imgcls" src={editIcon} />
+                        <span class="editRequest">{MSD_CORE_Edit_Request}</span>
+                    </div>
+                    <div class={welcome_popup}>{header}</div>
+                    <div class={welcome_popup_description}>
+                        {description}
+                    </div>
+
+                    <div if:false={isCreateContract}>
+                        <div class="pending_app">{MSD_CORE_Pending_Appointment}</div>
+                        <div class="line">
+                        </div>
+                    </div>
+
+                    <div if:true={requestAnotherReviewscreen}>
+                        <c-m-s-d_-c-o-r-e_-m-f-r_-c-f-s_-appointments
+                            requestanotherreviewscreenapp={requestAnotherReviewscreen}>
+                        </c-m-s-d_-c-o-r-e_-m-f-r_-c-f-s_-appointments>
+                    </div>
+
+                    <div class='col-sm-4-time botmarg'>
+                        <div class="slds-p-horizontal_small slds-p-around_large optcls">
+
+                            <c-m-s-d_-c-o-r-e_-multi-select-search onvaluechange={handleValueChange}
+                                optiondata={inputOptions} onclick={handleOptions} label="Select a topic"
+                                selected-values={topics}>
+                            </c-m-s-d_-c-o-r-e_-multi-select-search>
+
+                            <template if:true={isTopicsRequired}>
+                                <div class="error-block">
+                                    <div class="error-text error-text-marging-top">{selectTopic}</div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="slds-form datetimecls botmarg">
+                        <template if:true={templist}>
+                            <template for:each={templist} for:item="counter" for:index="index">
+                                <div class="cls_date" key={counter}>
+                                    <div class='col-sm-4 slds-p-right_small datetime botmarg'>
+                                        <div
+                                            class="slds-form-element slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open fullwidthcal">
+                                            <div data-id={counter.id} style="cursor: pointer;">
+                                                <lightning-input type="text" data-id={counter.id} class="Date input-cls"
+                                                    placeholder="Select" name="Date" label="Date" value={counter.calval}
+                                                    onclick={showCalendar} readonly>
+                                                </lightning-input>
+                                            </div>
+                                            <div class="slds-input__icon-group slds-input__icon-group_right margin-right"
+                                                data-id={counter.id} onclick={showCalendar}>
+                                                <img src={calicon} class="cal" style="cursor: pointer;" />
+                                            </div>
+                                            <div data-id={counter.id} onclick={ignoreCalendarClose}>
+                                                <c-lightning-calendar class="calendarcls"
+                                                    onselecteddate={handleselecteddate}>
+                                                </c-lightning-calendar>
+                                            </div>
+                                            <div class="error-block" if:true={isDateRequired}>
+                                                <div class="error-text error-text-marging-top">{selectDate}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-sm-4-time botmarg">
+                                        <div class="form-group combobox-wrapper" style="position: relative;" onclick={timegaclick}>
+                                            <lightning-combobox name="progress" label="Time (optional)"
+                                                value={counter.caltime} data-id={counter.drpid} placeholder="Select"
+                                                options={timeoption} onchange={handleTimeOption}
+                                                onfocus={handleTimeOptionClick} data-value={counter.caltime}
+                                                class="Time no-default-icon">
+                                            </lightning-combobox>
+                                            <div class="slds-input__icon-group slds-input__icon-group_right">
+                                                <img src={dropdownicon} onclick={handleTimeOptionClick} class="iconstyl"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </template>
+                    </div>
+                    <div class="meeting-preference-wrapper botmarg">
+                        <lightning-radio-group name="radioGroup" class="radiobtncls" label="Meeting preference"
+                            options={options} value={value} type="radio" onchange={handleMeetingPreferenceChange}>
+                        </lightning-radio-group>
+
+                        <template if:true={isMeetingPreferenceRequired}>
+                            <div class="error-block">
+                                <div class="error-text error-text-margin-pref ">{selectPreference}</div>
+                            </div>
+                        </template>
+                    </div>
+                    <div class="btnsContainer" if:true={isCreateContract}>
+                        <button class="learnmorebtn" data-name="learnmorebtn" onclick={handleUpsertContractRequest} disabled={showLoader}>{requestreview}</button>
+                        <button class="requestreviewbtn" data-name="requestreviewbtn" onclick={cancelClick}>{cancel_button}</button>
+                    </div>
+                    <div class="btnsContainer" if:false={isCreateContract}>
+                        <button class="submitBtn" data-name="submit" onclick={handleUpsertContractRequest} disabled={showLoader}>{MSD_CORE_MFR_Submit}</button>
+                        <button class="cancelRequestBtn" data-name="cancelrequest" onclick={handleCancelRequest}>{MSD_CORE_MFR_Cancel_Request}</button>
+                    </div>
+                </div>
+                <div class="right-panel-popup">
+                    <div class="img-container logo">
+                        <img class="imgcls" src={contractPopupImage} alt="Image" />
+                        <div class="collapse-expand-icons">
+                            <img src={close_icon} class="img-hover" onclick={cancelClick} alt="Collapse" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    <section if:true={showLoader} role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+        class="slds-modal slds-fade-in-open loaderstyle">
+        <div if:true={showLoader} class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </section>
+</template>

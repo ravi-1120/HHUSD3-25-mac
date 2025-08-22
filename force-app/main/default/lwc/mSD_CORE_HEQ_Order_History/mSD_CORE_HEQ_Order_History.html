@@ -1,0 +1,618 @@
+<template>
+
+    <main class="maincontainer">
+        <div>
+            <div class="breadcrumbs">
+                <span role="link" class="breadcrumb1" tabindex="0" onkeydown={keydownredirectToHome} onclick={redirectToHome}> {labels.home} ></span>
+                <span class="breadcrumb2">{labels.orderhistory}</span>
+            </div>
+
+            <div class="header-container">
+                <h1 class="title" tabindex="0" role="presentation" if:false={showdetailpage}>{labels.orderhistory}</h1>
+                <h1 class="title" if:true={showdetailpage}>Order history detail</h1>
+            </div>
+
+            <div class="history-back" if:true={showdetailpage}>
+                <div class="history-back-body" onclick={handlehistoryback}>
+                    <span >
+                        <svg xmlns="http://www.w3.org/2000/svg" role="presentation" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path
+                                d="M8.12943 11.6813L13.5194 6.13217C13.692 5.95594 13.971 5.95594 14.1436 6.13217L14.8706 6.87455C15.0431 7.05078 15.0431 7.33572 14.8706 7.51195L10.5197 12L14.8706 16.4881C15.0431 16.6643 15.0431 16.9492 14.8706 17.1255L14.1436 17.8678C13.971 18.0441 13.692 18.0441 13.5194 17.8678L8.12943 12.3187C7.95686 12.1425 7.95686 11.8575 8.12943 11.6813Z"
+                                fill="#333333" />
+                        </svg>
+                    </span> Order history
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+    <div class="tabs-container" if:false={showdetailpage}>
+        <div class="tab-button">
+            <button class={printTabClass} onclick={handleTabClick} data-tab="print">{labels.print}</button>
+            <button class={eDeliveryTabClass} onclick={handleTabClick} data-tab="eDelivery">{labels.edelivery}</button>
+        </div>
+
+        <div class="search-box">
+            <div class="search-container">
+                <input type="search" id="searchInput" value={searchKey} oninput={handleSearchKeyChange}
+                    placeholder="Search" aria-label="Search" class="custom-search-input" />
+                <div class="search-icon-container">
+                    <svg xmlns="http://www.w3.org/2000/svg" role="presentation" width="24" height="25"
+                        viewBox="0 0 24 25" fill="none">
+                        <path
+                            d="M21.3187 20.5273L15.232 14.4406C16.1766 13.2195 16.6875 11.7266 16.6875 10.1562C16.6875 8.27656 15.9539 6.51406 14.6273 5.18516C13.3008 3.85625 11.5336 3.125 9.65625 3.125C7.77891 3.125 6.01172 3.85859 4.68516 5.18516C3.35625 6.51172 2.625 8.27656 2.625 10.1562C2.625 12.0336 3.35859 13.8008 4.68516 15.1273C6.01172 16.4562 7.77656 17.1875 9.65625 17.1875C11.2266 17.1875 12.7172 16.6766 13.9383 15.7344L20.025 21.8187C20.0428 21.8366 20.064 21.8508 20.0874 21.8604C20.1107 21.8701 20.1357 21.8751 20.1609 21.8751C20.1862 21.8751 20.2112 21.8701 20.2345 21.8604C20.2578 21.8508 20.279 21.8366 20.2969 21.8187L21.3187 20.7992C21.3366 20.7814 21.3508 20.7602 21.3604 20.7369C21.3701 20.7135 21.3751 20.6885 21.3751 20.6633C21.3751 20.638 21.3701 20.613 21.3604 20.5897C21.3508 20.5664 21.3366 20.5452 21.3187 20.5273ZM13.3688 13.8688C12.375 14.8602 11.0578 15.4062 9.65625 15.4062C8.25469 15.4062 6.9375 14.8602 5.94375 13.8688C4.95234 12.875 4.40625 11.5578 4.40625 10.1562C4.40625 8.75469 4.95234 7.43516 5.94375 6.44375C6.9375 5.45234 8.25469 4.90625 9.65625 4.90625C11.0578 4.90625 12.3773 5.45 13.3688 6.44375C14.3602 7.4375 14.9062 8.75469 14.9062 10.1562C14.9062 11.5578 14.3602 12.8773 13.3688 13.8688Z"
+                            fill="#555555" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="searchmbl">
+            <div class="search-icon-container">
+                <svg xmlns="http://www.w3.org/2000/svg" role="presentation" width="24" height="25" viewBox="0 0 24 25"
+                    fill="none">
+                    <path
+                        d="M21.3187 20.5273L15.232 14.4406C16.1766 13.2195 16.6875 11.7266 16.6875 10.1562C16.6875 8.27656 15.9539 6.51406 14.6273 5.18516C13.3008 3.85625 11.5336 3.125 9.65625 3.125C7.77891 3.125 6.01172 3.85859 4.68516 5.18516C3.35625 6.51172 2.625 8.27656 2.625 10.1562C2.625 12.0336 3.35859 13.8008 4.68516 15.1273C6.01172 16.4562 7.77656 17.1875 9.65625 17.1875C11.2266 17.1875 12.7172 16.6766 13.9383 15.7344L20.025 21.8187C20.0428 21.8366 20.064 21.8508 20.0874 21.8604C20.1107 21.8701 20.1357 21.8751 20.1609 21.8751C20.1862 21.8751 20.2112 21.8701 20.2345 21.8604C20.2578 21.8508 20.279 21.8366 20.2969 21.8187L21.3187 20.7992C21.3366 20.7814 21.3508 20.7602 21.3604 20.7369C21.3701 20.7135 21.3751 20.6885 21.3751 20.6633C21.3751 20.638 21.3701 20.613 21.3604 20.5897C21.3508 20.5664 21.3366 20.5452 21.3187 20.5273ZM13.3688 13.8688C12.375 14.8602 11.0578 15.4062 9.65625 15.4062C8.25469 15.4062 6.9375 14.8602 5.94375 13.8688C4.95234 12.875 4.40625 11.5578 4.40625 10.1562C4.40625 8.75469 4.95234 7.43516 5.94375 6.44375C6.9375 5.45234 8.25469 4.90625 9.65625 4.90625C11.0578 4.90625 12.3773 5.45 13.3688 6.44375C14.3602 7.4375 14.9062 8.75469 14.9062 10.1562C14.9062 11.5578 14.3602 12.8773 13.3688 13.8688Z"
+                        fill="#555555" />
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <template if:true={isPrintTabActive}>
+        <div if:true={noOrders}>
+            <div class="no-resources">
+                <div>{labels.noOrders}</div>
+            </div>
+        </div>
+        <div class="printcard-container" if:false={showdetailpage}>
+            <template for:each={filteredCustomerOrders} for:item="order">
+                <div class="printcard" key={order.orderId}>
+                    <div class="left-column">
+                        <div class="viewmblcls">
+                            <div class="customer-name-mbl">{order.customerName}</div>
+                            <div class="customer-name-mbl">{order.accountName}</div>
+                            <div>
+                                <a class="resend" onclick={handlePrintIconClick}
+                                    data-customer-name={order.customerName}>
+                                    view
+                                </a>
+                            </div>
+                        </div>
+                        <div class="account-name">
+                            <div class="customer-name">{order.customerName}</div>
+                            <div class="customer-name">Account
+                                name: <span class="valueclass"> &nbsp;{order.accountName} </span> </div>
+                        </div>
+
+                        <div class="printorderID">
+                            <div class="printrightcolumn" key={order.orderId}>
+                                <div class="keyclass">{labels.orderID}</div>
+                                <div class="valueclass">{order.orderId}</div>
+                            </div>
+
+                            <div class="printrightcolumn" key={order.statusKey}>
+                                <div class="keyclass">{labels.orderStatus}</div>
+                                <div class="valueclass">{order.orderStatus}</div>
+                            </div>
+                        </div>
+
+                        <hr class="hrmbl">
+                    </div>
+
+                    <!-- Tab version for print collapsed state starts here -->
+                    <div class="printrightcolumn" key={order.detailsKey}>
+                        <div class="printdatecolumn">
+                            <div class="printdate">
+
+                                <div class="keyclass">{labels.orderPlaced}</div>
+                                <div class="valueclass">{order.CreatedDate}</div>
+                            </div>
+                            <div class="printaddress">
+                                <div class="keyclass1">{labels.deliveryAddress}</div>
+                                <div class="valueclass">{order.address}</div>
+                            </div>
+                        </div>
+
+                        <svg xmlns="http://www.w3.org/2000/svg" role="presentation" width="16" height="10"
+                            viewBox="0 0 16 10" fill="none" class="svgiconcls" tabindex="0"
+                            onclick={handlePrintIconClick} onkeydown={keydownhandlePrintIconClick}
+                            data-customer-name={order.customerName} data-order-id={order.orderId}>
+                            <path
+                                d="M15.8838 1.16002L8.42044 9.81421C8.20681 10.0619 7.79546 10.0619 7.57956 9.81421L0.11623 1.16002C-0.161031 0.837306 0.0889585 0.364598 0.536668 0.364598H15.4633C15.911 0.364598 16.161 0.837306 15.8838 1.16002Z"
+                                fill="black" fill-opacity="0.45" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="printtabcard" key={order.orderId}>
+                    <div class="left-column">
+                        <div class="viewmblcls">
+                            <div class="customer-name-mbl">{order.customerName}</div>
+
+                            <div>
+                                <a class="resend" onclick={handlePrintIconClick}
+                                    data-customer-name={order.customerName}>
+                                    view
+                                </a>
+                            </div>
+                        </div>
+                        <div class="customer-name">{order.customerName}</div>
+                        <div class="printaddress">
+                            <div class="accountTabName">Account name:</div>
+                            <span class="accountMobileName">&nbsp;{order.accountName}</span>
+                        </div>
+
+
+                        <div class="taborderID">
+                            <div class="tabdeliverycls">
+                                <div class="keyclass" key={order.orderId}> {labels.orderID}</div>
+                                <div class="valueclass">{order.orderId}</div>
+                            </div>
+                            <div class="tabdeliverycls">
+                                <div class="keyclass" key={order.statusKey}>{labels.orderStatus}</div>
+                                <div class="valueclass">{order.orderStatus}</div>
+                            </div>
+                        </div>
+
+                        <div class="tabdeliverycls">
+                            <div class="keyclass">{labels.deliveryAddress}</div>
+                            <div class="valueclass">{order.address}</div>
+                        </div>
+
+                        <hr class="hrmbl">
+                    </div>
+
+                    <div class="printrightcolumn">
+                        <div class="printdatecolumn">
+                            <div class="printdate">
+                                <div class="date">{labels.orderPlaced}</div>
+                                <div class="delivery-date">{order.CreatedDate}</div>
+                            </div>
+                            <!-- <div class="printaddress">
+                                <div class="keyclass1">Delivery Address:</div>
+                                <div class="valueclass">{order.address}</div>
+                            </div> -->
+                        </div>
+
+                        <svg xmlns="http://www.w3.org/2000/svg" role="presentation" width="16" height="10"
+                            viewBox="0 0 16 10" fill="none" class="svgicon" onclick={handlePrintIconClick}
+                            data-customer-name={order.customerName} data-order-id={order.orderId}>
+                            <path
+                                d="M15.8838 1.16002L8.42044 9.81421C8.20681 10.0619 7.79546 10.0619 7.57956 9.81421L0.11623 1.16002C-0.161031 0.837306 0.0889585 0.364598 0.536668 0.364598H15.4633C15.911 0.364598 16.161 0.837306 15.8838 1.16002Z"
+                                fill="black" fill-opacity="0.45" />
+                        </svg>
+                    </div>
+                </div>
+                <!-- Tab version for print collapsed state ends here -->
+
+
+                <div if:true={order.isExpanded} key={order.orderId}>
+
+                    <div class="tracking-info">
+                        <div>
+                            <strong> {labels.trackingNumber}&nbsp;</strong>{order.trackingNumber}
+                        </div>
+                        <div>
+                            <strong>{labels.carrier}&nbsp;</strong>{order.carrier}
+                        </div>
+                    </div>
+                    <table class="resourcedetails">
+                        <thead class="tableheader">
+                            <tr>
+                                <th class="headertxt"> </th>
+                                <th class="headertext">{labels.resourceName}</th>
+                                <th class="headertext">{labels.resourceID}</th>
+                                <th class="headertext">{labels.itemQuantity}</th>
+                                <th class="headertext"></th>
+                            </tr>
+                        </thead>
+                        <tbody class="tablebody">
+                            <template for:each={order.orderItems} for:item="resource">
+                                <tr key={resource.resourceId}>
+                                    <td>
+                                        <img src={resource.thumbnailUrl} alt="Thumbnail"
+                                            style="width: 30px; height: 36.122px;" />
+                                    </td>
+                                    <td class="resourceName">{resource.printFileName}</td>
+                                    <td>{resource.itemCode}</td>
+                                    <td class="resourceQuantity">{resource.itemQuantity}</td>
+                                    <td class="resend">
+                                        <template if:true={resource.showReorderLink}>
+                                            <a class="resend" tabindex="0" onclick={handleReshareClick}
+                                                onkeydown={keydownhandleReshareClick}
+                                                data-customer-id={order.customerId}
+                                                data-customer-name={order.customerName}
+                                                data-resource-id={resource.resourceId}
+                                                data-record-id={resource.resourceId}
+                                                data-resource-name={resource.contentTitle}
+                                                data-item-quantity={resource.itemQuantity}>
+                                                Re-order
+                                            </a>
+                                        </template>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+
+                    <template for:each={order.orderItems} for:item="resource">
+                        <div class="resourceRow_mbl" key={resource.resourceId}>
+                            <div class="thumbnail_mbl">
+                                <img src={resource.ThumbnailUrl} alt="Thumbnail" class="thumbnail_img" />
+                            </div>
+                            <div class="resourceContent_mbl">
+                                <span class="resourceName_mbl">resource.resourceName</span>
+                                <div class="resourceId_mbl">
+                                    <span>Resource id</span>
+                                    <span class="value_mbl">resource.resourceCode</span>
+                                </div>
+                                <div class="lastShared_mbl">
+                                    <span>{labels.lastShared}</span>
+                                    <span class="value_mbl">{resource.itemQuantity}</span>
+                                </div>
+                                <div class="resend_mbl">
+                                    <!-- <a class="resend" onclick={handleReshareClick}
+                                        data-customer-name={order.customerName} data-resource-id={resource.resourceId}
+                                        data-resource-name={resource.contentTitle}
+                                        data-external-link={resource.externalLink}>
+                                        {labels.reShare}
+                                    </a> -->
+                                    <template if:true={resource.showReorderLink}>
+                                        <a class="resend" tabindex="0" onclick={handleReshareClick}
+                                            onkeydown={keydownhandleReshareClick} data-customer-id={order.customerId}
+                                            data-customer-name={order.customerName}
+                                            data-resource-id={resource.resourceId} data-record-id={resource.resourceId}
+                                            data-resource-name={resource.contentTitle}
+                                            data-item-quantity={resource.itemQuantity}>
+                                            Re-order
+                                        </a>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <div class="mob-print" key={order.orderId}>
+                    <div class="mob-print-body">
+                        <div class="print-flex-mob-cus">
+                            <div class="print-flex-cname">
+                                <div class="customerMobileName"> {order.customerName}</div>
+                                <div class="accountMobileName">{order.accountName}</div>
+                            </div>
+                            <div class="print-flex-view" data-customer-name={order.customerName}
+                                data-order-id={order.orderId} data-view="true" onclick={handlePrintIconClick}>View
+                            </div>
+                        </div>
+                        <div class="print-flex-mob">
+                            <div class="print-lab">
+                                {labels.orderID}
+                            </div>
+                            <div class="print-val">
+                                {order.orderId}
+                            </div>
+                        </div>
+                        <div class="print-flex-mob">
+                            <div class="print-lab">
+                                {labels.orderStatus}
+                            </div>
+                            <div class="print-val">
+                                {order.orderStatus}
+                            </div>
+                        </div>
+                        <div class="print-flex-mob-place">
+                            <div class="print-lab">
+                                {labels.orderPlaced}
+                            </div>
+                            <div class="print-val">
+                                {order.CreatedDate}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+            <div>
+                <c-m-s-d_-c-o-r-e_-h-e-q_-pagination total-records={totalRecords} current-page={currentPage}
+                    records-per-page-options={recordsPerPageOptions} records-per-page={recordsPerPage}
+                    total-pages={totalPages} onpageoptionchange={handlePageOptionChange}
+                    onpagechange={handlePageChange}>
+                </c-m-s-d_-c-o-r-e_-h-e-q_-pagination>
+            </div>
+        </div>
+
+        <div if:true={showdetailpage} class="bg-cls">
+            <template if:true={mobilehistoryprintdetail}>
+                <template for:each={mobilehistoryprintdetail} for:item="order">
+                    <div key={order.Id} class="print-body-mob">
+                        <div>
+                            <div class="closebutton">
+                            <div class="print-name">{order.customerName}</div>
+                            <div>
+                                <a class="resend" onclick={handlehistoryback}>
+                                    Close
+                                </a>
+                            </div>
+                        </div>
+                            <span class="print-val">{order.customerEmail}</span>
+                        </div>
+                        <div class="print-flex">
+                            <div class="print-label">
+                                {labels.orderID}
+                            </div>
+                            <div class="print-value">
+                                {order.orderId}
+                            </div>
+                        </div>
+                        <div class="print-flex">
+                            <div class="print-label">
+                                {labels.orderStatus}
+                            </div>
+                            <div class="print-value">
+                                {order.orderStatus}
+                            </div>
+                        </div>
+                        <div class="print-flex">
+                            <div class="print-label">
+                                {labels.orderPlaced}
+                            </div>
+                            <div class="print-value">
+                                {order.CreatedDate}
+                            </div>
+                        </div>
+                        <div class="print-add">
+                            <div class="print-label">
+                                {labels.deliveryAddress}
+                            </div>
+                            <div class="print-value">
+                                {order.address}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tracking-mob-cls" key={order.Id}>
+                        <div class="track-body-cls">
+                            <div>
+                                <div class="print-label">{labels.trackingNumber} </div>
+                                <!-- <div class="print-value">{order.MSD_CORE_HEQ_Tracking_Number__c}</div> -->
+                                <div class="print-value">{order.trackingNumber}</div>
+
+                            </div>
+                            <div>
+                                <div class="print-label">{labels.carrier} </div>
+                                <!-- <div class="print-value">{order.MSD_CORE_HEQ_Carrier__c}</div> -->
+                                <div class="print-value">{order.carrier}</div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                    <div key={order.Id}>
+                        <div class="mob-res-main">
+                            <template for:each={order.orderItems} for:item="resource">
+                                <div key={resource.resourceId} class="mob-res-body">
+                                    <div class="resource-main-mob">
+                                        <img src={resource.thumbnailUrl} alt="Thumbnail"/>
+                                        <div>{resource.printFileName}</div>
+                                    </div>
+                                    <div class="mob-cname-res-view">
+                                        <span>
+                                            {labels.resourceID}
+                                        </span>
+                                        <div>
+                                            {resource.itemCode}
+                                        </div>
+                                    </div>
+                                    <div class="mob-share-res-view border-mob-cls">
+                                        <span>
+                                            {labels.itemQuantity}
+                                        </span>
+                                        <div>
+                                            {resource.itemQuantity}
+                                        </div>
+                                    </div>
+                                    <div class="resend_mbl">
+                                        <template if:true={resource.showReorderLink}>
+                                            <a class="resend" tabindex="0" onclick={handleReshareClick}
+                                                onkeydown={keydownhandleReshareClick}
+                                                data-customer-id={order.customerId}
+                                                data-customer-name={order.customerName}
+                                                data-resource-id={resource.resourceId}
+                                                data-record-id={resource.resourceId}
+                                                data-resource-name={resource.contentTitle}
+                                                data-item-quantity={resource.itemQuantity}>
+                                                Re-order
+                                            </a>
+                                        </template>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </template>
+
+    <template if:true={isEDeliveryTabActive}>
+        <div class="card-container" if:false={showdetailpage}>
+            <div if:true={noResources}>
+                <div class="no-resources">
+                    <div>{labels.noOrders}</div>
+                </div>
+            </div>
+            <template for:each={filteredCustomerResourceList} for:item="customer">
+                <div class="card" key={customer.customerName}>
+                    <div class="left-column">
+                        <div class="viewmblcls">
+                            <div class="cust-mobile-class">
+                                <div class="customer-name-mbl">{customer.customerName} </div>
+                                <div class="customer-name-mbl">{customer.accountName} </div>
+                            </div>
+                            <div>
+                                <a class="resend" onclick={handleIconClick} data-customer-name={customer.customerName}
+                                    data-view="true">
+                                    View </a>
+                            </div>
+                        </div>
+                        <div class="account-name">
+                            <div class="customer-name">{customer.customerName} </div>
+                            <div class="customer-name">Account name:
+                                <span class="valueclass"> &nbsp;{customer.accountName}</span>
+                            </div>
+                        </div>
+                        <div class="customer-email">{customer.email}</div>
+                        <hr class="hrmbl">
+                    </div>
+                    <div class="right-column">
+                        <div class="date">Last shared date: </div>&nbsp;
+                        <div class="delivery-date">{customer.lastSharedDateStr}</div>
+                        <svg xmlns="http://www.w3.org/2000/svg" role="presentation" tabindex="0" width="16" height="10"
+                            viewBox="0 0 16 10" fill="none" class="svgiconcls-edelivery" onclick={handleIconClick}
+                            onkeydown={keydownHandleIconClick} data-customer-name={customer.customerName}
+                            data-view="false">
+                            <path
+                                d="M15.8838 1.16002L8.42044 9.81421C8.20681 10.0619 7.79546 10.0619 7.57956 9.81421L0.11623 1.16002C-0.161031 0.837306 0.0889585 0.364598 0.536668 0.364598H15.4633C15.911 0.364598 16.161 0.837306 15.8838 1.16002Z"
+                                fill="black" fill-opacity="0.45" />
+                        </svg>
+                    </div>
+                </div>
+                <div if:true={customer.isExpanded} key={customer.customerName}>
+                    <table class="resourcedetails-edelivery">
+                        <thead class="tableheader">
+                            <tr>
+                                <th class="headertxt"> </th>
+                                <th class="headertext">{labels.resourceName}</th>
+                                <th class="headertext">{labels.resourceID}</th>
+                                <th class="headertext">{labels.lastShared}</th>
+                                <th class="headertext"></th>
+                            </tr>
+                        </thead>
+                        <tbody class="tablebody">
+                            <template for:each={customer.resources} for:item="resource">
+                                <tr key={resource.resourceId}>
+                                    <td>
+                                        <img src={resource.ThumbnailUrl} alt="Thumbnail"
+                                            style="width: 30px; height: 36.122px;" />
+                                    </td>
+                                    <td class="resourceName">{resource.resourceName}</td>
+                                    <td>{resource.resourceCode}</td>
+                                    <td>{resource.lastShared}</td>
+                                    <td class="resend">
+                                        <template if:true={resource.showReshareLink}>
+                                            <a class="resend" tabindex="0" onclick={handleResendClick}
+                                                onkeydown={keydownhandleResendClick}
+                                                data-customer-name={customer.customerName}
+                                                data-customer-email={customer.email}
+                                                data-resource-id={resource.resourceId}
+                                                data-record-id={resource.recordId}
+                                                data-resource-name={resource.resourceName}
+                                                data-external-link={resource.externalLink}
+                                                data-resource-code={resource.resourceCode}
+                                                data-is-self={resource.isSelf}>
+                                                {labels.reSend}
+                                            </a>
+                                        </template>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+            <div>
+                <c-m-s-d_-c-o-r-e_-h-e-q_-pagination total-records={totalRecords} current-page={currentPage}
+                    records-per-page-options={recordsPerPageOptions} records-per-page={recordsPerPage}
+                    total-pages={totalPages} onpageoptionchange={handlePageOptionChange}
+                    onpagechange={handlePageChange}>
+                </c-m-s-d_-c-o-r-e_-h-e-q_-pagination>
+            </div>
+        </div>
+
+        <div if:true={showdetailpage}>
+            <template if:true={mobilehistorydetail}>
+                <template for:each={mobilehistorydetail} for:item="customer">
+                    <div key={customer.customerName} class="mob-detail-container">
+                        <div class="mob-customer">
+                            <div class="mob-cnameview">
+                                <div class="mob-cname">
+                                    {customer.customerName}
+                                </div>
+                                <div class="mob-close" onclick={handlehistoryback}>
+                                    Close
+                                </div>
+                            </div>
+                            <div class="mob-email">
+                                {customer.email}
+                            </div>
+                            <div class="mob-cnameview">
+                                <div class="mob-date">
+                                    Date
+                                </div>
+                                <div class="mob-dateval">
+                                    {customer.lastSharedDateStr}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mob-res-main">
+                            <template for:each={customer.resources} for:item="resource">
+                                <div key={resource} class="mob-res-body">
+                                    <div class="resource-main-mob">
+                                        <img src={resource.ThumbnailUrl} alt="Thumbnail" />
+                                        <div>{resource.resourceName}</div>
+                                    </div>
+                                    <div class="mob-cname-res-view">
+                                        <span>Resource id</span>
+                                        <div>{resource.resourceCode}</div>
+                                    </div>
+                                    <div class="mob-share-res-view border-mob-cls">
+                                        <span>Last shared</span>
+                                        <div>{resource.lastShared}</div>
+                                    </div>
+                                    <div class="resend_mbl">
+                                        <template if:true={resource.showReshareLink}>
+                                            <a class="resend" onclick={handleResendClick}
+                                                data-customer-name={customer.customerName}
+                                                data-customer-email={customer.email}
+                                                data-resource-id={resource.resourceId}
+                                                data-record-id={resource.resourceId}
+                                                data-resource-name={resource.resourceName}
+                                                data-external-link={resource.externalLink}
+                                                data-resource-code={resource.resourceCode}
+                                                data-is-self={resource.isSelf}>
+                                                {labels.reSend}
+                                            </a>
+                                        </template>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+            </template>
+        </div>
+
+    </template>
+    <template if:true={showPopup}>
+        <div class="slds-backdrop slds-backdrop_open backgroundCls">
+            <section role="dialog" tabindex="-1" class="deletepopup">
+                <div class="header1">
+                    <div class="popup-header">{labels.successfullySent}</div>
+                    <lightning-icon class="closeicon" tabindex="0" icon-name="utility:close" alternative-text="close"
+                        title="Close" onclick={closePopup} onkeydown={keydownclosePopup} size="small"></lightning-icon>
+                </div>
+
+                <div class="labelgap">
+                    <p class="deletelabelcls">{popupResourceName}</p>
+                    <p class="labelcls">{popupCustomerName}</p>
+                </div>
+                <div class="deletepopup-actions">
+                    <button class="slds-button slds-button_neutral button" onclick={closePopup}>Ok</button>
+                </div>
+            </section>
+        </div>
+    </template>
+    <template if:true={showSpinner}>
+        <c-m-s-d_-c-o-r-e_-h-e-q_-spinner></c-m-s-d_-c-o-r-e_-h-e-q_-spinner>
+    </template>
+</template>

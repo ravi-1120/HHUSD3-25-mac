@@ -1,0 +1,69 @@
+lightning-button.button {
+	--sds-c-button-brand-color-background: #046c65;
+	--sds-c-button-brand-color-border: #00857C;
+	--sds-c-button-brand-color-background-hover: #00857C;
+	--sds-c-button-brand-color-border-hover: #00857C;
+}
+
+.pagination-dot {
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background-color: #dddbda;
+	margin: 0 5px;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.pagination-dot.active {
+	background-color: #00857C;
+	transform: scale(1.2);
+}
+
+.question-box {
+	/* min-height: 450px;  */
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	padding: 10px;
+}
+
+.button {
+	min-width: 100px;
+}
+
+.question-item {
+	margin-bottom: 4px;
+}
+
+.slds-modal_large .slds-modal__container,
+.slds-modal--large .slds-modal__container {
+	width: 100% !important;
+	max-width: none !important;
+	min-width: 40rem !important;
+	height: auto;
+}
+
+.modal-content-fixed {
+	height: 457px;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	padding-left: 16px;
+	padding-right: 16px;
+}
+
+.page-indicator-container {
+	background-color: white;
+	padding: 4px;
+}
+
+.custom-header {
+	padding-top: 10px;
+	padding-bottom: 10px;
+}
+
+.custom-footer {
+	padding-top: 10px;
+	padding-bottom: 10px;
+}

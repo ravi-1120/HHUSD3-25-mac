@@ -1,0 +1,722 @@
+<template>
+	<div class="dr-form_container">
+		<div class="dr-form_section">
+			<div class="btn-container">
+				<div onclick={backClick} class="back-form">
+					<lightning-icon icon-name="utility:back" size="x-small" alternative-text="Back" title="Back">
+					</lightning-icon>
+					<a href="javascript:void(0);" onclick={backClick} class="dr-form_back">
+						<p>{label.back}</p>
+					</a>
+				</div>
+				<div class="dr-form_btnGroup limit_button">
+					<div class="editcancel_btns">
+						<template if:true={reqData.statusCheckMMOPcancel}>
+							<lightning-button role="button" class="lt-button cancel" variant="base"
+								label={label.CANCELREQUEST} onclick={cancelRequest} style="font-size:16px;">
+							</lightning-button>
+						</template>
+						<template if:true={reqData.statusCheckMMOP}>
+							<!-- <div if:true={reqData.hasProducts}> -->
+							<lightning-button role="button" class="lt-button" variant="base" label={label.editReq}
+								onclick={navigateEdit} style="font-size:16px;">
+							</lightning-button>
+							<!-- </div> -->
+						</template>
+						<template if:true={reqData.statusCheckMMOPReallocation}>
+							<!-- <div if:true={reqData.hasProducts}> -->
+							<lightning-button role="button" class="lt-button" variant="base"
+								label="Request to Re-allocate" onclick={navigateEdit} style="font-size:16px;">
+							</lightning-button>
+							<!-- </div> -->
+						</template>
+						<template if:true={reqData.statusCheckMDP}>
+							<lightning-button role="button" class="lt-button cancel" variant="base"
+								label={label.CANCELREQUEST} onclick={cancelRequest} style="font-size:16px;">
+							</lightning-button>
+							<lightning-button role="button" class="lt-button" variant="base" label={label.editReq}
+								onclick={navigateEdit} style="font-size:16px;">
+							</lightning-button>
+						</template>
+					</div>
+					<div class="delivered_btn">
+						<template if:true={reqData.isopentoMarkDelivered}>
+							<lightning-button role="button" class="lt-button" variant="base"
+								label={label.markAsDeliveredBtn} onclick={markDelivered} style="font-size:16px;">
+							</lightning-button>
+						</template>
+					</div>
+				</div>
+			</div>
+			<template if:true={reqData.isMDPrectype}>
+				<lightning-layout class="request-container">
+					<div class="reqcontainer-cls">
+						<lightning-layout-item size="3" class="layout-cls">
+							<h4 class="h-four">{reqData.country}</h4>
+							<!-- <p class="num-cls">{reqData.reqName}</p> -->
+						</lightning-layout-item>
+						<lightning-layout-item size="2" class="layout-cls" style="width:auto;">
+							<h6 class="num-cls">Authorization Number</h6>
+							<p class="d-cls">{reqData.reqName}</p>
+						</lightning-layout-item>
+						<lightning-layout-item size="1" class="layout-cls" style="width:auto;">
+							<h6 class="num-cls">{label.donationDate}</h6>
+							<p class="d-cls">{reqData.donationDate}</p>
+						</lightning-layout-item>
+						<lightning-layout-item size="4" class="layout-cls">
+							<h3 class="num-cls" style="width: max-content;">{label.ngo}</h3>
+							<p class="p-name">{reqData.doneeName}</p>
+						</lightning-layout-item>
+					</div>
+					<div class="reqcontainer-icon">
+						<lightning-layout-item size="2" class="layout-cls iconcls" style="width:auto;">
+							<div class={reqData.divlabelStatus}>
+								<lightning-icon icon-name={reqData.iconName} size="xx-small"
+									class={reqData.iconlabelStatus}>
+								</lightning-icon>{reqData.status}
+							</div>
+						</lightning-layout-item>
+					</div>
+				</lightning-layout>
+			</template>
+			<template if:true={reqData.isMMOPrectype}>
+				<lightning-layout class="request-container">
+					<div class="reqcontainer-cls-mmop">
+						<lightning-layout-item size="6" class="layout-cls">
+							<h4 class="h-four">{label.mmop} - {reqData.donationType}</h4>
+							<!-- <p class="num-cls"></p> -->
+						</lightning-layout-item>
+						<lightning-layout-item size="2" class="layout-cls" style="width:auto;">
+							<h6 class="num-cls">Authorization Number</h6>
+							<p class="d-cls">{reqData.reqName}</p>
+						</lightning-layout-item>
+						<lightning-layout-item size="2" class="layout-cls" style="width:auto;">
+							<h6 class="num-cls">{label.donationDate}</h6>
+							<p class="d-cls">{reqData.donationDate}</p>
+						</lightning-layout-item>
+					</div>
+					<div class="reqcontainer-icon">
+						<lightning-layout-item size="2" class="layout-cls iconcls" style="width:auto;">
+							<div class={reqData.divlabelStatus}>
+								<lightning-icon icon-name={reqData.iconName} size="xx-small"
+									class={reqData.iconlabelStatus}>
+								</lightning-icon>{reqData.status}
+							</div>
+							<!-- <div if:true={reqData.openForReallocation} class="open-cls">
+								{label.reallocation}
+							</div> -->
+						</lightning-layout-item>
+					</div>
+				</lightning-layout>
+			</template>
+			<template if:true={reqData.isMDPrectype}>
+				<lightning-layout class="request-container">
+					<div class="proddt-container">
+						<div class="prodname-title">
+							<div>
+								<template if:true={reqData.coldchain}>
+									<span>
+										<lightning-icon icon-name="utility:frozen" size="small" style="margin-right:12px;" class="frozen-icon"></lightning-icon>
+										</span>
+								</template><span class="prod-Name">{reqData.prodName}</span>
+							</div>
+						</div>
+						<div class="line-item">
+							<lightning-layout-item>
+								<div class="line-items-cls">{label.country} :
+									<span class="comm-content"> {reqData.country}</span>
+								</div>
+							</lightning-layout-item>
+							<lightning-layout-item>
+								<div class="line-items-cls">{label.quantity} :
+									<span class="comm-content"> {reqData.quantity}</span>
+								</div>
+							</lightning-layout-item>
+						</div>
+						<!-- <template if:false={reqData.hasProducts}>
+							<div class="no-products-msg">No products available for this request.</div>
+					</template> -->
+					</div>
+				</lightning-layout>
+			</template>
+			<template if:true={reqData.isMMOPrectype}>
+				<div class="prod-section">
+					<template if:true={reqData.hasProducts}>
+						<template for:each={reqData.products} for:item="req">
+							<lightning-layout class="prod-sec-container" key={req.Id}>
+								<div class="proddt-container">
+									<div class="prodname-titles">
+										<div>
+											<template if:true={req.coldchains}>
+												<span>
+                                        <lightning-icon icon-name="utility:frozen" size="small" style="margin-right:12px;" class="frozen-icon">
+                                        </lightning-icon>
+                                    </span>
+											</template>
+											<span class="prod-Name">
+                                    {req.prodNames}
+                                </span>
+										</div>
+									</div>
+									<div class="line-item">
+										<lightning-layout-item size="3" class="layout-item-cls">
+											<div class="line-items-cls">{label.country} :
+												<span class="comm-content"> {req.countries}</span>
+											</div>
+										</lightning-layout-item>
+										<lightning-layout-item size="3" class="layout-item-cls"
+											if:false={reqData.qtyApproved}>
+											<div class="line-items-cls">Requested Quantity :
+												<span class="comm-content"> {req.quantities}</span>
+											</div>
+										</lightning-layout-item>
+										<lightning-layout-item size="3" class="layout-item-cls"
+											if:true={reqData.qtyApproved}>
+											<div class="line-items-cls">Approved Quantity :
+												<span class="comm-content"> {req.approvedqtys}</span>
+											</div>
+										</lightning-layout-item>
+										<lightning-layout-item size="5" class="layout-item-cls">
+											<div class="line-items-cls">{label.localPartner} :
+												<span class="comm-content"> {req.localpartners}</span>
+											</div>
+										</lightning-layout-item>
+									</div>
+									<div class="line-item">
+										<lightning-layout-item>
+											<div class="line-items-cls" size="3">{label.sap} :
+												<span class="comm-content"> {req.saps}</span>
+											</div>
+										</lightning-layout-item>
+										<lightning-layout-item>
+											<div class="line-items-cls" size="3">{label.ndc} :
+												<span class="comm-content"> {req.ndcnumber}</span>
+											</div>
+										</lightning-layout-item>
+										<div if:true={reqData.isExcess} class="is-excess">
+											<lightning-layout-item size="2" class="batch-cls">
+												<div class="line-items-cls">{label.batch} :
+													<span class="comm-content"> {req.batch}</span>
+												</div>
+											</lightning-layout-item>
+											<lightning-layout-item size="2" class="batch-cls">
+												<div class="line-items-cls">{label.exp} :
+													<span class="comm-content"> {req.exp}</span>
+												</div>
+											</lightning-layout-item>
+										</div>
+										<lightning-layout-item size="4" class="layout-item-cls"
+											if:true={reqData.qtyApproved}>
+											<div class="line-items-cls">Original Requested Quantity :
+												<span class="comm-content"> {req.originalQtys}</span>
+											</div>
+										</lightning-layout-item>
+									</div>
+								</div>
+							</lightning-layout>
+						</template>
+					</template>
+					<template if:false={reqData.hasProducts}>
+						<div class="no-products-msg">{label.noproducts}</div>
+					</template>
+				</div>
+
+			</template>
+			<template if:true={reqData.isMDPrectype}>
+				<div class="info-container">
+					<p class="title-cls">{label.donationInfo}</p>
+					<lightning-layout multiple-rows class="donation-container">
+						<lightning-layout-item size="6" class="layitem-cls">
+							<div>
+								<p class="num-cls">{label.indication}</p>
+								<p class="value-content">{reqData.indication}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="6" class="layitem-cls">
+							<div>
+								<p class="num-cls">{label.donee}</p>
+								<p class="value-content">{reqData.doneeName}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="6" class="layitem-cls">
+							<div>
+								<p class="num-cls">{label.dType}</p>
+								<p class="value-content">{reqData.donationType}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="6" class="layitem-cls">
+							<div>
+								<p class="num-cls">{label.destination}</p>
+								<p class="value-content">{reqData.destination}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="6" class="layitem-cls">
+							<div>
+								<p class="num-cls">{label.appName}</p>
+								<p class="value-content">{reqData.applicantName}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="6" class="layitem-cls">
+							<div>
+								<p class="num-cls">{label.appInst}</p>
+								<p class="value-content">{reqData.applicantInst}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="6" class="layitem-cls">
+							<div>
+								<p class="num-cls">{label.tabReq}</p>
+								<p class="value-content">{reqData.tabletsreq}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="6" class="layitem-cls">
+							<div>
+								<p class="num-cls">{label.treatmentApp}</p>
+								<p class="value-content">{reqData.treatmentsapp}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="6" class="layitem-cls">
+							<div>
+								<p class="num-cls">{label.appDate}</p>
+								<p class="value-content">{reqData.approvaldate}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="6">
+							<div>
+								<p class="num-cls">{label.taxInclusion}</p>
+								<p class="value-content">{reqData.taxreport}</p>
+							</div>
+						</lightning-layout-item>
+					</lightning-layout>
+				</div>
+			</template>
+
+
+			<template if:true={reqData.isMDPrectype}>
+				<div class="info-container">
+					<p class="title-cls">Consignee Information</p>
+					<lightning-layout multiple-rows class="donation-container">
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Name</p>
+								<p class="value-content">{reqData.consigneeName}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Unit</p>
+								<p class="value-content">{reqData.consigneeUnit}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Organization</p>
+								<p class="value-content">{reqData.consigneeOrg}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Address 1</p>
+								<p class="value-content">{reqData.consigneeAdd1}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Address 2</p>
+								<p class="value-content">{reqData.consigneeAdd2}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Address 3</p>
+								<p class="value-content">{reqData.consigneeAdd3}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Country</p>
+								<p class="value-content">{reqData.consigneeCountry}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">State</p>
+								<p class="value-content">{reqData.consigneeState}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">City</p>
+								<p class="value-content">{reqData.consigneeCity}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Zip Code</p>
+								<p class="value-content">{reqData.consigneeZip}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Phone 1</p>
+								<p class="value-content">{reqData.consigneePhone1}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Phone 2</p>
+								<p class="value-content">{reqData.consigneePhone2}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Fax Number</p>
+								<p class="value-content">{reqData.consigneeFax}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Email Address 1</p>
+								<p class="value-content">{reqData.consigneeEmail1}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Email Address 2</p>
+								<p class="value-content">{reqData.consigneeEmail2}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Email Address 3</p>
+								<p class="value-content">{reqData.consigneeEmail3}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Email Address 4</p>
+								<p class="value-content">{reqData.consigneeEmail4}</p>
+							</div>
+						</lightning-layout-item>
+					</lightning-layout>
+				</div>
+
+				<div class="info-container">
+					<p class="title-cls">Final Recepient Information</p>
+					<lightning-layout multiple-rows class="donation-container">
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Name</p>
+								<p class="value-content">{reqData.finalName}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Unit</p>
+								<p class="value-content">{reqData.finalUnit}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Organization</p>
+								<p class="value-content">{reqData.finalOrg}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Address 1</p>
+								<p class="value-content">{reqData.finalAdd1}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Address 2</p>
+								<p class="value-content">{reqData.finalAdd2}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Address 3</p>
+								<p class="value-content">{reqData.finalAdd3}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Country</p>
+								<p class="value-content">{reqData.finalCountry}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">State</p>
+								<p class="value-content">{reqData.finalState}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">City</p>
+								<p class="value-content">{reqData.finalCity}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Zip Code</p>
+								<p class="value-content">{reqData.finalZip}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Phone 1</p>
+								<p class="value-content">{reqData.finalPhone1}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Phone 2</p>
+								<p class="value-content">{reqData.finalPhone2}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Fax Number</p>
+								<p class="value-content">{reqData.finalFax}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Email Address 1</p>
+								<p class="value-content">{reqData.finalEmail1}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Email Address 2</p>
+								<p class="value-content">{reqData.finalEmail2}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Email Address 3</p>
+								<p class="value-content">{reqData.finalEmail3}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" small-device-size="12" medium-device-size="6"
+							large-device-size="4" class="layitem-cls">
+							<div>
+								<p class="num-cls">Email Address 4</p>
+								<p class="value-content">{reqData.finalEmail4}</p>
+							</div>
+						</lightning-layout-item>
+					</lightning-layout>
+				</div>
+			</template>
+			<template if:true={reqData.isMMOPrectype}>
+				<div class="info-container">
+					<p class="title-cls">{label.donationInfo}</p>
+					<lightning-layout multiple-rows class="donation-container">
+						<lightning-layout-item size="6" class="layitem-cls">
+							<div>
+								<p class="num-cls">{label.donee}</p>
+								<p class="value-content">{reqData.doneeName}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="6" class="layitem-cls">
+							<div>
+								<p class="num-cls">{label.dType}</p>
+								<p class="value-content">{reqData.donationType}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="6" class="layitem-cls">
+							<div>
+								<p class="num-cls">{label.donationDate}</p>
+								<p class="value-content">{reqData.donationDate}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="6" class="layitem-cls">
+							<div>
+								<p class="num-cls">{label.ponumber}</p>
+								<p class="value-content">{reqData.poNumber}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="12" class="layitem-cls">
+							<div>
+								<p class="num-cls">{label.appName}</p>
+								<p class="value-content">{reqData.applicantName}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="6" class="layitem-cls">
+							<div>
+								<p class="num-cls">Requested Donation Value</p>
+								<p class="value-content">{reqData.requestedDonationValue}</p>
+							</div>
+						</lightning-layout-item>
+						<lightning-layout-item size="6" class="layitem-cls" if:false={reqData.isApprovedQty}>
+							<div>
+								<p class="num-cls">Approved Donation Value</p>
+								<p class="value-content">{reqData.approvedDonationValue}</p>
+							</div>
+						</lightning-layout-item>
+					</lightning-layout>
+				</div>
+			</template>
+			<template if:true={reqData.isMDPrectype}>
+				<div class="comment-container">
+					<p class="title-cls">{label.comments}</p>
+					<p class="comm-content">{reqData.comments} </p>
+				</div>
+			</template>
+			<div class="doc-container">
+				<p class="title-cls">{label.docs}</p>
+				<!-- <template for:each={documents} for:item="doc">
+					<p key={doc.Id}>
+						<span><lightning-icon icon-name="utility:attach" alternative-text="Doc image" size="xx-small" style="margin-right:8px;"></lightning-icon></span>
+						<a href="javascript:void(0);" onclick={handleClick} data-id={doc.Id} style="color: #00857C;font-family: 'InventionRg';text-decoration:none;">{doc.Title}.{doc.FileExtension}</a>
+					</p>
+				</template> -->
+				<template if:true={contentDocuments}>
+					<template for:each={contentDocuments} for:item="doc" key={doc.name}>
+						<p key={doc.name}>
+							<span>
+                <lightning-icon icon-name="utility:attach" alternative-text="Doc image" size="xx-small" style="margin-right:8px;"></lightning-icon>
+            </span>
+							<a onclick={openDocument} data-filename={doc.name} data-url={doc.url}
+								data-type={doc.fileType} data-extension={doc.fileExtension}
+								style="color: #00857C;font-family: 'InventionRg';text-decoration:none;">
+								{doc.name}
+							</a>
+						</p>
+					</template>
+				</template>
+			</div>
+			<template if:true={reqData.isMMOPrectype}>
+				<template if:true={reqData.isProductsOrdered}>
+					<div class="doc-container">
+						<p class="title-cls">{label.uploadDocuments}</p>
+						<div>
+							<lightning-layout multiple-rows>
+								<lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+									large-device-size="12">
+									<div class="slds-form-element">
+										<span class="slds-form-element__label" id="file-selector-primary-label-118">{label.uploadTaxLetter}</span>
+										<div class="slds-form-element__control">
+											<div class="slds-file-selector slds-file-selector_images"
+												style="background: #00000005;">
+												<div class="slds-file-selector__dropzone">
+													<input type="file" class="fileInput slds-file-selector__input slds-assistive-text" accept={fileFormats} id="file-upload-input-120"
+                                    aria-labelledby="file-selector-primary-label-118 file-selector-secondary-label119" onchange={handleFileInput} multiple
+                                    name="uploadTaxLetter"/>
+													<label class="slds-file-selector__body" for="file-upload-input-120" id="file-selector-secondary-label119" style="display: flex; flex-direction: column; align-items: center;">
+                                    <lightning-icon class="upload-icon" icon-name="utility:upload" size="x-large" alternative-text="Upload" title="Upload"></lightning-icon>
+                                    <span class="slds-file-selector__text">{label.areaToUpload}</span>
+                                    <span class="file_sub" style="color: #0000008A">{label.documentTags}</span>
+                                </label>
+												</div>
+											</div>
+										</div>
+										<div class="file-invalid uploadTaxLetter">
+											<b style="text-decoration:underline;font-family:'InventionRg';font-size:14px;">Files Uploaded: </b>
+
+											<template for:each={taxLetterNames} for:item="fileName">
+												<li key={fileName}>
+													<span style="font-family:'InventionRg';">{fileName}</span>
+													<!-- <button class="remove-btn" title="Remove" onclick={taxLetterNames} data-filename={fileName}>✕</button> -->
+												</li>
+											</template>
+											<template if:true={approvalTypeMsg}>
+												<div style="color:#9A151C">{approvalTypeMsg}</div>
+											</template>
+										</div>
+									</div>
+								</lightning-layout-item>
+							</lightning-layout>
+						</div>
+						<div class="dr-form_btnGroup">
+							<lightning-button role="button" class="lt-button" variant="base" label={label.cancelBtn}
+								onclick={cancelDocuments} style="font-size:16px;" disabled={cancelBtnStatus}>
+							</lightning-button>
+							<lightning-button role="button" class="lt-button" variant="base"
+								label={label.submitDocumentBtn} onclick={handleSubmit} style="font-size:16px;"
+								disabled={submitBtnStatus}>
+							</lightning-button>
+						</div>
+					</div>
+
+				</template>
+
+
+			</template>
+		</div>
+
+		<template if:true={cancelpop}>
+			<div>
+				<section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01">
+					<div class="slds-modal slds-fade-in-open slds-align_absolute-center modalcss">
+						<div class="cancel-popup">
+							<p class="title-cls">{label.CANCELREQUEST}?</p>
+							<p class="comm-content">{label.cancelMsg}</p>
+							<div class="pop-btns">
+								<button class="cancel-btn" onclick={onCancel}>{label.cancelBtn}</button>
+								<button class="cancelReq-btn" onclick={oncancelRequest}>{label.CANCELREQUEST}</button>
+							</div>
+						</div>
+					</div>
+				</section>
+				<div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+			</div>
+		</template>
+		<template if:true={deliveredPop}>
+			<div>
+				<section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01">
+					<div class="slds-modal slds-fade-in-open slds-align_absolute-center modalcss">
+						<div class="cancel-popup">
+							<p class="title-cls">{label.delconfirm}</p>
+							<p class="comm-content">{label.popMsg}</p>
+							<div class="pop-btns">
+								<button class="cancel-btn" onclick={onDelCancel}>{label.cancelBtn}</button>
+								<button class="confirm-btn" onclick={onConfirm}>{label.confirmbtn}</button>
+							</div>
+						</div>
+					</div>
+				</section>
+				<div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+			</div>
+		</template>
+	</div>
+	<div if:true={showSpinner}>
+		<c-pds-spinner></c-pds-spinner>
+	</div>
+	<c-pds-toast-message auto-close-time="4000"></c-pds-toast-message>
+
+</template>

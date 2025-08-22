@@ -1,0 +1,133 @@
+<template>
+    <c-custom-toast auto-close-time="3000"></c-custom-toast>
+    <template if:false={isHEQCustomerProfile}>
+        <div class="containerCls">
+            <div class="gapcls">
+                <!-- Topics -->
+                <div if:true={widgets.topicsWidget.isShow} class="topics-Class">
+                    <lightning-layout-item size="12" class="topicCls">
+                        <div class="combobox-label">Topics</div>
+                        <lightning-combobox name="topics" value={selectedTopic} placeholder="Select a Topic"
+                            options={topicOptions} onchange={handleTopicChange} class="lightning-combobox-custom">
+                        </lightning-combobox>
+                    </lightning-layout-item>
+
+                    <div class="section-title">
+                        <div class="viewallbtn">
+                            <p class="BoldText">{selectedTopic}</p>
+                            <a href="#" class="viewCls" data-title="Topics" data-type="Browse All"
+                                data-category={selectedTopic} onclick={handleViewAll}
+                                style="text-decoration:underline;">{label.ViewAll}</a>
+                        </div>
+                    </div>
+
+                    <div class="card-container" data-id="cardContainers">
+                        <template if:true={isNoResourcesTopics}>
+                            <p class="no-resources-text">No resources</p>
+                        </template>
+                        <template if:false={isNoResourcesTopics}>
+                            <template for:each={limitedTopics} class="therapeuticCardCls" for:item="item">
+                                <c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles key={item.id} item={item} grid-type="grid2" genericview="list"
+                                    menu-options={item.menuOptions} category="Expiring Soon" contentdocumentid={item.contentdocumentid}
+                                    onshowmenu={handleShowMenu} onmenuclick={handleMenuClick} onclosedropdown={closeDropdown}
+                                    onselectdocument={handleDocumentSelection}>
+                                </c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles>
+                            </template>
+                        </template>
+                    </div>
+                    <div class="navigation" if:false={isNoResourcesTopics}>
+                        <lightning-icon icon-name="utility:back" variant="base" alternative-text="Previous"
+                            class="ArrowCls" onclick={handleBackwardClick}></lightning-icon>
+                        <lightning-icon icon-name="utility:forward" variant="base" alternative-text="Next"
+                            class="ArrowCls" onclick={handleForwardClick}></lightning-icon>
+                    </div>
+                </div>
+
+                <!-- Therapeutic area -->
+                <div if:true={widgets.taWidget.isShow} class="therapeutic-area">
+                    <lightning-layout-item size="12" class="therapeuticCls">
+                        <div class="combobox-label">Therapeutic area</div>
+                        <lightning-combobox name="therapeuticArea" value={selectedTherapeuticArea}
+                            placeholder="Select a Therapeutic Area" options={therapeuticAreaOptions}
+                            onchange={handleTherapeuticAreaChange} class="lightning-combobox-custom">
+                        </lightning-combobox>
+                    </lightning-layout-item>
+                    <div class="section-title">
+                        <div class="viewallbtn">
+                            <p class="BoldText">{selectedTherapeuticArea}</p>
+                            <a href="#" class="viewCls" data-title="Therapeutic Area" data-type="Browse All"
+                                data-category={selectedTherapeuticArea} onclick={handleViewAll}
+                                style="text-decoration:underline;">{label.ViewAll}</a>
+                        </div>
+                    </div>
+                    <div class="card-container" data-id="cardContainer">
+                        <!-- Generic Tile -->
+                        <template if:true={isNoResources}>
+                            <p class="no-resources-text">No resources</p>
+                        </template>
+                        <template if:false={isNoResources}>
+                            <template for:each={limitedTherapeuticCards} class="therapeuticCardCls" for:item="item">
+                                <c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles key={item.id} item={item} grid-type="grid2" genericview="list"
+                                    menu-options={item.menuOptions} category="Expiring Soon" contentdocumentid={item.contentdocumentid}
+                                    onshowmenu={handleShowMenu} onmenuclick={handleMenuClick} onclosedropdown={closeDropdown}
+                                    onselectdocument={handleDocumentSelection}>
+                                </c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles>
+                            </template>
+                        </template>
+                    </div>
+                    <div class="navigation" if:false={isNoResources}>
+                        <lightning-icon icon-name="utility:back" variant="base" alternative-text="Previous"
+                            class="ArrowCls" onclick={handleBackward} disabled></lightning-icon>
+                        <lightning-icon icon-name="utility:forward" variant="base" alternative-text="Next"
+                            class="ArrowCls" onclick={handleForward} disabled></lightning-icon>
+                    </div>
+                </div>
+            </div>
+            <div class="tumcls">
+                <!-- Tumor type -->
+                <div if:true={widgets.tumorTypeWidget.isShow} class="tumor-Class">
+                    <lightning-layout-item size="12" class="topicCls">
+                        <div class="combobox-label">Tumor type</div>
+                        <lightning-combobox name="topics" value={selectedTumorType} placeholder="Select a Tumor type"
+                            options={tumorTypeOptions} onchange={handleTumortypeChange} class="lightning-combobox-custom">
+                        </lightning-combobox>
+                    </lightning-layout-item>
+
+                    <div class="section-title">
+                        <div class="viewallbtn">
+                            <p class="BoldText">{selectedTumorType}</p>
+                            <a href="#" class="viewCls" data-title="Tumor type" data-type="Browse All"
+                                data-category={selectedTumorType} onclick={handleViewAll}
+                                style="text-decoration:underline;">{label.ViewAll}</a>
+                        </div>
+                    </div>
+
+                    <div class="card-container" data-id="tumorcardContainer">
+                        <template if:true={isNoResourcesTumorType}>
+                            <p class="no-resources-text">No resources</p>
+                        </template>
+                        <template if:false={isNoResourcesTumorType}>
+                            <template for:each={limitedTumortype} class="therapeuticCardCls" for:item="item">
+                                <c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles key={item.id} item={item} grid-type="grid2" genericview="list"
+                                    menu-options={item.menuOptions} category="Expiring Soon" contentdocumentid={item.contentdocumentid}
+                                    onshowmenu={handleShowMenu} onmenuclick={handleMenuClick} onclosedropdown={closeDropdown}
+                                    onselectdocument={handleDocumentSelection}>
+                                </c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles>
+                            </template>
+                        </template>
+                    </div>
+                    <div class="navigation" if:false={isNoResourcesTumorType}>
+                        <lightning-icon icon-name="utility:back" variant="base" alternative-text="Previous"
+                            class="ArrowCls" onclick={handletumorBackwardClick}></lightning-icon>
+                        <lightning-icon icon-name="utility:forward" variant="base" alternative-text="Next"
+                            class="ArrowCls" onclick={handletumorForwardClick}></lightning-icon>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <div if:true={showSpinner}>
+        <c-m-s-d_-c-o-r-e_-h-e-q_-spinner></c-m-s-d_-c-o-r-e_-h-e-q_-spinner>
+    </div>
+</template>

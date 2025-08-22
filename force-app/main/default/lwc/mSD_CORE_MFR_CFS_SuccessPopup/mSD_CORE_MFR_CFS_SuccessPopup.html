@@ -1,0 +1,43 @@
+<template>
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+        class="slds-modal popupheight slds-fade-in-open">
+        <div class="slds-modal__container">
+            <div class="containerPopup" class:collapsed={isCollapsed}>
+                <div class="left-panel-popup">
+                    <div class="righticoncls">
+                        <img class="imgcls" src={MSD_CORE_Contracr_Success_Icon} alt="Image" />
+                    </div>
+                    <div class="welcls_popup">Success!</div>
+                    <div class="welclsmatr-popup" if:true={isRequestUpdated}>
+                        Your request has been updated.
+                    </div>
+                    <div class="welclsmatr-popup" if:false={isRequestUpdated}>
+                        <!-- Your request has been updated. -->
+                        Your request has been submitted.
+                    </div>
+                    <div class="btnsContainer">
+                        <button class="learnmorebtn" data-name="learnmorebtn" onclick={ediAppointmentClick}>Edit request</button>
+                        <button class="requestreviewbtn" data-name="requestreviewbtn" onclick={gotodashclick}>
+                        Go to dashboard
+                        </button>
+                    </div>
+                </div>
+
+                <div class="right-panel-popup">
+                    <div class="img-container logo">
+                        <img class="imgcls" src={contractPopupImage} alt="Image" />
+                        <div if:false={isLearnMorePage} class="collapse-expand-icons">
+                            <img src={close_icon} class="img-hover" onclick={cancelClick} alt="Collapse" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <template if:true={isEditAppointment}>
+        <c-m-s-d_-c-o-r-e_-m-f-r_-c-f-s_-create_-edit_-popup selectedmeetingrequestid={selectedmeetingid}
+            selectedmeetingdetails={selectedmeeting} onclosepopup={handlePopupClose} onclosesuccess={handleSuccess}>
+        </c-m-s-d_-c-o-r-e_-m-f-r_-c-f-s_-create_-edit_-popup>
+    </template>
+</template>

@@ -1,0 +1,153 @@
+.maincontainer {
+    display: flex;
+    justify-content: space-between;
+    margin: auto;
+    background: #FFF;
+    height: 66px;
+    padding: 13px 12px 13px 16px;
+    margin-bottom: 15px;
+    align-items: center;
+}
+
+.pagination-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.pagination-button {
+    background-color: #F4F4F4;
+    border: 0px;
+    padding: 11px 16px 11px 16px;
+    cursor: pointer;
+    color: black;
+    font-family: 'Invention';
+    border-radius: 4px;
+    width: 150px;
+    height: 40px;
+    justify-content: space-between;
+    display: flex;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    align-items: center;/*Changes made*/
+}
+
+.pagination-button img {
+    margin: auto 0;
+}
+
+.page-numbers {
+    display: flex;
+    gap: 8px;
+}
+
+.pagination-button[disabled] {
+    cursor: not-allowed;
+    opacity: 0.6;
+    color: #ccc;
+}
+
+.pagination-page {
+    background-color: #F4F4F4;
+    border: 0px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-family: 'Invention';
+    margin: 0 2px;
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+    line-height: 21px;
+    font-weight: 700;
+}
+
+.pagination-page.active {
+    background-color: #00857C;
+    color: #FFF;
+}
+
+.pagination-ellipsis {
+    margin: 0 5px;
+    font-size: 18px;
+    display: flex;
+}
+
+.pagination-ellipsis span {
+    margin: auto;
+}
+
+.per-page-dropdown {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    line-height: 21px;
+    font-family: 'Invention';
+    font-weight: 500;
+}
+
+.per-page-dropdown label {
+    margin-right: 12px;
+}
+
+.pagedropdown {
+    background-color: #F4F4F4;
+    font-size: 14px;
+    line-height: 21px;
+    font-family: 'Invention';
+    font-weight: 500;
+    margin-bottom: 0px;
+}
+.pagedropdown .slds-select_container .slds-select{
+    border: none;
+    background: rgba(244, 244, 244, 1);
+    width: 66px;
+    height: 40px;
+    font-family: 'Invention';
+    font-weight: 500;
+    padding-left: 16px;
+}
+
+/* Mobile */
+@media only screen and (max-width: 769px) { 
+    .maincontainer {
+        margin-bottom: 4px;
+        flex-direction: column-reverse;
+        width: 100%;
+        height: 100%;
+        justify-content: space-between;
+        gap: 8px;
+        background: none;
+        padding: 0;
+    }
+    .pagination-container {
+        background: #FFFFFF;
+        height: 66px;
+        width: 100%;/*Changes made*/
+        padding:13px 9px;/*Changes made*/
+        margin-bottom: 8px;
+    }
+    .pagination-button {
+        width: 135px;
+    }
+    .per-page-dropdown {
+        background: #FFFFFF;
+        height: 66px;
+        justify-content: end;
+        padding-right: 14px;
+        width: 100%;/*Changes made*/
+    }
+    /*Changes made*/
+    .page-numbers {
+        display: flex;
+        gap: 8px;
+        width: 100%;
+    }
+}
+
+@media only screen and (max-width: 835px) {
+    .pagination-button {
+        width: 100px;
+    }
+}

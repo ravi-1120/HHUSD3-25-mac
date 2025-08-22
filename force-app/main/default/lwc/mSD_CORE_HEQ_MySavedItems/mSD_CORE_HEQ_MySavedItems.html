@@ -1,0 +1,35 @@
+<template>
+    <!-- Saved Items main -->
+    <main class="cart-main">
+        <div class="breadcrumbs">
+            <span role="link" class="breadcrumb1" onclick={redirectToHome} onkeydown={redirectToHomeEvent} aria-label={label.home} tabindex="0"> {label.home} ></span>
+            <h1 class="breadcrumb2">{label.customizedTemplates}</h1>
+        </div>
+        <div class="cart-container">
+            <div class="cart-header">{label.customizedTemplates}</div>
+            <div class="cart-content">
+                <template if:true={savedItems}>
+                    <template for:each={savedItems} for:item="item">
+                        <div key={item.id}>
+                            <c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles key={item.id} item={item} grid-type="grid2"
+                                genericview="list" menu-options={item.menuOptions} category="Expiring Soon"
+                                contentdocumentid={item.contentdocumentid} onshowmenu={handleShowMenu}
+                                onmenuclick={handleMenuClick} onclosedropdown={closeDropdown}
+                                onselectdocument={handleDocumentSelection}
+                                onrefreshsaveditems={handleRefreshSavedItems}>
+                            </c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles>
+                        </div>
+                    </template>
+                </template>
+                <template if:false={savedItems}>
+                    <div class="no-records">No customized templates found.
+                    </div>
+                </template>
+            </div>
+        </div>
+    </main>
+    <!-- Saved Items main end-->
+    <template if:true={showSpinner}>
+        <c-m-s-d_-c-o-r-e_-h-e-q_-spinner></c-m-s-d_-c-o-r-e_-h-e-q_-spinner>
+    </template>
+</template>

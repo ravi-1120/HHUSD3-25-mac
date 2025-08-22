@@ -1,0 +1,148 @@
+<template>
+    <template if:true={isLoading}>
+        <div class="slds-is-relative slds-p-around_medium">
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </div>
+    </template> 
+    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_large">
+        <div class="slds-modal__container">
+            <!-- Modal Header -->
+            <header class="slds-modal__header custom-header">
+                <button class="slds-button slds-button_icon slds-button_icon-inverse slds-modal__close"
+                    title="Close" onclick={handleClose}>
+                    <lightning-icon icon-name="utility:close" alternative-text="Close" size="small"></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <h2 class="slds-modal__title">{labels.overlayHeaderLabel}</h2>
+            </header>
+
+            <!-- Modal Body -->
+            <div class="slds-modal__content modal-content-fixed">
+                <div class="question-box">
+                    <template if:true={isQuestionsPage}>
+                        <template for:each={questions} for:item="question">
+                            <div key={question.id} class="question-item ">
+                                <div class="question-item">
+                                    <!-- Question Label -->
+                                    <div class="slds-form-element__label slds-text-heading_small slds-m-bottom_x-small">
+                                        <template if:true={question.mandatory}>
+                                            <span class="slds-text-color_error">*</span>
+                                        </template>
+                                        {question.label}
+                                    </div>
+
+                                    <!-- Help Text Icon -->
+                                    <template if:true={question.informationText}>
+                                        <lightning-helptext content={question.informationText}
+                                            class="slds-m-left_x-small">
+                                        </lightning-helptext>
+                                    </template>
+
+                                    <!-- Radio Group -->
+                                    <lightning-radio-group name={question.key} options={question.options}
+                                        value={question.selectedOption} onchange={handleOptionChange}
+                                        data-id={question.id} type="radio">
+                                    </lightning-radio-group>
+                                </div>
+                            </div>
+                        </template>
+                    </template>
+
+                    <template if:true={isProductSelectionPage}>
+                        <div class="slds-form-element">
+                            <fieldset class="slds-form-element">
+                                <legend class="slds-form-element__legend slds-form-element__label">
+                                    <span class="slds-required">*</span>{labels.selectProductTypeLabel}
+                                </legend>
+                                <div class="slds-form-element__control">
+                                    <template for:each={productOptions} for:item="product">
+                                        <div key={product.value} class="slds-checkbox slds-m-bottom_small">
+                                            <input
+                                                type="checkbox"
+                                                name="product-options"
+                                                id={product.value}
+                                                value={product.value}
+                                                checked={product.isSelected}
+                                                onchange={handleProductChange} />
+                                            <label class="slds-checkbox__label" for={product.value}>
+                                                <span class="slds-checkbox_faux"></span>
+                                                <span class="slds-form-element__label">{product.label}</span>
+                                            </label>
+                                            <!-- Help text display -->
+                                            <template if:true={product.helpText}>
+                                                <lightning-helptext content={product.helpText}
+                                                    class="slds-m-left_x-small">
+                                                </lightning-helptext>
+                                            </template>
+                                        </div>
+                                    </template>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </template>
+
+                    <template if:true={isLastPage}>
+                        <template if:false={scriptsLoaded}>
+                            <div class="slds-is-relative slds-p-around_large slds-align_absolute-center">
+                                <lightning-spinner alternative-text="Loading scripts..." size="medium">
+                                </lightning-spinner>
+                            </div>
+                        </template>
+
+                        <template if:true={scriptsLoaded}>
+                            <template if:true={hasScripts}>
+                                <lightning-combobox name="script" label={labels.recommendedScriptLabel}
+                                    placeholder="Recommended Script" options={scriptOptions} value={selectedScript}
+                                    onchange={handleScriptChange} required>
+                                </lightning-combobox>
+                            </template>
+
+                            <template if:false={hasScripts}>
+                                <div class="slds-text-align_center slds-p-around_large">
+                                    <lightning-icon icon-name="utility:warning" size="medium"
+                                        class="slds-m-bottom_small">
+                                    </lightning-icon>
+                                    <h3 class="slds-text-heading_medium slds-text-color_weak">
+                                        No Scripts Available!
+                                    </h3>
+                                    <p class="slds-text-body_regular slds-text-color_weak">
+                                        No script templates match your current selection.
+                                    </p>
+                                </div>
+                            </template>
+                        </template>
+                    </template>
+                </div>
+            </div>
+
+            <div class="page-indicator-container">
+                <p class="slds-text-align_center">
+                    {currentPageNumber} of {totalPages}
+                </p>
+            </div>
+            <!-- Modal Footer -->
+            <footer class="slds-modal__footer custom-footer">
+                <div class="slds-grid slds-grid_align-spread">
+                    <lightning-button variant="brand" label={labels.previousButtonLabel} onclick={handlePrevious}
+                        class="slds-m-right_x-small button" disabled={isFirstPage}>
+                    </lightning-button>
+
+                    <!-- Page indicator -->
+                    <div class="slds-align_absolute-center">
+                        <template for:each={pageIndicators} for:item="indicator" for:index="index">
+                            <div key={indicator.page} class={indicator.class} data-page={indicator.page}
+                                onclick={handlePageIndicatorClick} title={indicator.title}>
+                            </div>
+                        </template>
+                    </div>
+
+                    <lightning-button variant="brand" label={nextButtonLabel} onclick={handleNextOrSubmit}
+                        class="slds-m-left_x-small button">
+                    </lightning-button>
+                </div>
+            </footer>
+        </div>
+    </section>
+
+    <!-- <div class="slds-backdrop slds-backdrop_open"></div> -->
+</template>

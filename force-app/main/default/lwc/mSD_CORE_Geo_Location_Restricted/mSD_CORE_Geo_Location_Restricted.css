@@ -1,0 +1,27 @@
+.container {
+    font-family: Arial, sans-serif;
+    width: 100%;
+}
+
+.header {
+    background-color: #00857c;
+    color: white;
+    padding: 15px 20px;
+    font-size: 20px;
+    text-align: center;
+    font-family: Salesforce Sans;
+    margin-left:1rem;
+    margin-right:1rem;
+    margin-top:1rem;
+}
+
+.content {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.message {
+    font-size: 18px;
+    text-align: left;
+    font-weight: bold;
+}

@@ -1,0 +1,111 @@
+<template>
+  <div class="container">
+    <!-- Collapsed state -->
+    <template if:true={collapsed}>
+      <div class="collapsed" onclick={toggleBanner}>
+        <span class="showmorebtn full-width-btn">Show more <img src={MSD_CORE_MFR_MHEE_DOWN_ARROW} alt="Down Arrow" class="downarrowclass" /></span>
+      </div>
+    </template>
+
+    <!-- Expanded state -->
+    <template if:false={collapsed}>
+      <div class="expanded">
+        <div class="content">
+          <div>
+            <div class="header-section">
+              <img src={MSD_CORE_MFR_MHEE_DASHBOARD_ICON} alt="Master Dashboard Icon" class="iconimgcls" />
+              <h2 class="headercls">Healthcare Economic Insights</h2>
+            </div>
+            <p class="description">
+              The Merck Medical & Health Economic Evidence (MHEE) portal offers health care decision makers resources to
+              support formulary decisions.
+            </p> </br>
+            <p class="description">
+              Use the portal to connect with your Merck Medical Affairs team, browse information, and more.
+            </p>
+            <button class="mheebtn" onclick={handleMHEERedirectionBtnClick}>
+              Medical & Health Economic Evidence <img src={MSD_CORE_MFR_MHEE_RIGHT_ARROW} alt="Right Arrow" class="rightarrowimgcls" />
+            </button>
+            <div class="custom-checkbox">
+              <input type="checkbox" id="collapseDefault" checked={isCollapsedByDefault} onchange={handleCheckbox} />
+              <label for="collapseDefault">Load this banner in a collapsed state by default</label>
+            </div>
+          </div>
+
+          <div class="image">
+            <img src={bannerImage} alt="Healthcare Economic Insights"/>
+          </div>
+        </div>
+
+        <div class="collapse-link" onclick={toggleBanner}>
+          <span class="showlessbtn full-width-btn">Show less <img src={MSD_CORE_MFR_MHEE_UP_ARROW} alt="Up Arrow" class="uparrowclass" /></span>
+        </div>
+      </div>
+    </template>
+  </div>
+  <div if:true={showResponse}>
+  <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+    class="slds-modal slds-fade-in-open slds-modal_full-mobile">
+    <div class="slds-modal__container">
+
+      <!-- Modal Header -->
+      <div class="slds-modal__header modal-header">
+        <div class="slds-grid slds-wrap" style="align-items: center;">
+          <div class="slds-col slds-size_10-of-12 slds-small-size_9-of-12 header-title-col">
+            <h1 id="modal-heading-01" class="slds-text-align_left slds-modal__title slds-hyphenate requestsubmit">
+              <span class="header-title-text">
+                <b>Merck Medical &amp; Health Economic Evidence</b>
+              </span>
+            </h1>
+          </div>
+          <div class="slds-col slds-size_2-of-12 slds-small-size_3-of-12 header-close-col">
+          <button class="slds-button slds-button_neutral close-btn"
+            data-label="back to screen_X" onclick={closeResponse}>
+            <img src={cross} alt="Close" class="close-icon">
+          </button>
+        </div>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="slds-modal__content modal-body" id="modal-content-id-2">
+        <div class="slds-align_absolute-center">
+          <div class="box">
+            <span class="para1">
+              <p class="info1">
+                Search the database for available information and submit requests to our Medical Information team.
+              </p>
+              <br/>
+              <p class="info2">
+                You are now leaving the Merck Formulary Resources portal.
+              </p>
+            </span>
+
+            <div class="slds-align_absolute-center">
+              <button class="slds-button slds-button_neutral continue-btn"
+                data-name="Continue to Merck Medical &amp; Health Economic Evidence"
+                onclick={handleHealthEconomicEvidence}>
+                Continue to Merck Medical &amp; Health Economic Evidence
+                <img src={HeaderArrow} class="continue-icon">
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="slds-modal__footer popupfooter modal-footer">
+        <button class="slds-button slds-button_neutral footer-btn"
+          data-label="return to mfr portal" onclick={closeResponse}>
+          Return to Merck Formulary Resources portal
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Backdrop -->
+  <div class="slds-backdrop slds-backdrop_open" role="presentation">
+    <p class="job">{label.jobcode}</p>
+  </div>
+</div>
+</template>

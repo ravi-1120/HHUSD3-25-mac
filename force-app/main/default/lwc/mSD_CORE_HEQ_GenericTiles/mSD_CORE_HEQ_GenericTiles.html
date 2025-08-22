@@ -1,0 +1,937 @@
+<template>
+    <c-custom-toast auto-close-time="3000"></c-custom-toast>
+    <template if:false={getListView}>
+        <div key={item.id} class="getItemClass" data-id={item.id}>
+            <div class={item.headerClass}>
+                <div class="headingCls">{item.heading}</div>
+                <div if:false={iscloseicon} class="dropdown">
+                    <div if:false={item.showSelector}>
+                        <div onclick={handleShowMenu} class="threetileDotsCls" data-id={item.id}
+                            data-grid-type={gridType} data-category={category} aria-label="More options menu" aria-expanded={isMenuVisible} aria-haspopup="true" onkeydown={handleShowMenu} tabindex="0" role="button">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" class="hide-dropdown"
+                                viewBox="0 0 21 20" fill="none" aria-hidden="true" role="presentation">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M3.57692 7.69238C4.84615 7.69238 5.88461 8.73084 5.88461 10.0001C5.88461 11.2693 4.84615 12.3078 3.57692 12.3078C2.30769 12.3078 1.26923 11.2693 1.26923 10.0001C1.26923 8.73084 2.30769 7.69238 3.57692 7.69238ZM10.5 7.69238C11.7692 7.69238 12.8077 8.73084 12.8077 10.0001C12.8077 11.2693 11.7692 12.3078 10.5 12.3078C9.23076 12.3078 8.1923 11.2693 8.1923 10.0001C8.1923 8.73084 9.23076 7.69238 10.5 7.69238ZM17.4231 7.69238C18.6923 7.69238 19.7308 8.73084 19.7308 10.0001C19.7308 11.2693 18.6923 12.3078 17.4231 12.3078C16.1538 12.3078 15.1154 11.2693 15.1154 10.0001C15.1154 8.73084 16.1538 7.69238 17.4231 7.69238Z"
+                                    fill="white" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div if:true={item.showSelector}>
+                        <div class="checkbox">
+                            <lightning-input type="checkbox" aria-label={item.boldText} value={item.isSelectedTile} data-id={item.id}
+                                onchange={handleCheck}>
+                            </lightning-input>
+                        </div>
+                    </div>
+                    <div if:true={item.showMenu} class="menu-content" onclick={handleMenuClick} tabindex="0" onkeydown={handleMenuEnterclick}>
+                        <template for:each={returnedoptions} for:item="option">
+                            <div key={option.action}>
+                                <template if:true={option.downloadActive}>
+                                    <a href="javascript:void(0)" data-link={item.downloadLink}
+                                        data-resourcename={item.boldText} data-id={item.id} onclick={handleDownload}
+                                        target="_self" download="Download" style="text-decoration:none;" onkeydown={handleDownloadclick}>
+                                        <div class="menu-item" data-action={option.action} data-id={item.id}
+                                            data-external-link={item.externalLinkURL}
+                                            data-contentdocumentid={item.contentDocumentId} data-category={category}
+                                            style="color:#333;" tabindex="0">
+                                            {option.label}
+                                        </div>
+                                    </a>
+                                </template>
+                                <template if:true={option.isModelBox}>
+                                    <div class="menu-item" data-action={option.action} data-id={item.id}
+                                        data-external-link={item.externalLinkURL} onclick={modelClick}
+                                        data-contentdocumentid={item.contentDocumentId} data-category={category}
+                                        data-resourcename={item.boldText} tabindex="0" onkeydown={handleModelclick}>
+                                        {option.label}
+                                    </div>
+                                </template>
+                                <template if:false={option.downloadActive}>
+                                    <template if:false={option.isModelBox}>
+                                        <div class="menu-item" data-action={option.action} data-id={item.id}
+                                            data-contentdocumentid={item.contentDocumentId} data-category={category}
+                                            data-external-link={item.externalLinkURL} tabindex="0">
+                                            {option.label}
+                                        </div>
+                                    </template>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+                <div if:true={iscloseicon} class="closeiconcls" onclick={closeResource} onkeydown={closeResourceevt}  tabindex="0">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Close">
+                        <path
+                            d="M2.46732 17.1673L0.833984 15.534L7.36732 9.00065L0.833984 2.46732L2.46732 0.833984L9.00065 7.36732L15.534 0.833984L17.1673 2.46732L10.634 9.00065L17.1673 15.534L15.534 17.1673L9.00065 10.634L2.46732 17.1673Z"
+                            fill="white" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="imageCls" data-id={item.id} data-external-link1={item.externalLinkURL}
+                onclick={handleViewDetails} onkeydown={handleViewDetailsClick} tabindex="0" role="button">
+                <template if:true={item.isNewItem}>
+                    <div class="newItemLayout">
+                        <div class="newItemText">{label.NewItem}</div>
+                    </div>
+                </template>
+                <div class="imageMidCls">
+                    <img src={item.imageUrl} alt={item.heading} class="grid-image" onclick={handleViewDetails}
+                        data-id={item.id} data-external-link1={item.externalLinkURL}  onkeydown={handleViewDetailsClick} tabindex="0">
+                </div>
+            </div>
+            <div class="gridBottomCls">
+                <div class="tooltip-container">
+                    <p class="bold-text truncate" onclick={handleViewDetails} data-id={item.id}
+                        data-external-link1={item.externalLinkURL} onkeydown={handleViewDetailsClick} tabindex="0" role="button">{item.boldText}</p>
+                    <!-- <p if:true={item.externalLinkURL} class="bold-text truncate" onclick={handleOpenExternalFromLink}
+                        data-id={item.id} data-external-link1={item.externalLinkURL} >{item.boldText}</p> -->
+                    <div class="slds-popover slds-popover_tooltip slds-nubbin_top-left slds-rise-from-ground tooltip"
+                        role="tooltip" id="help">
+                        <div class="slds-popover__body">{item.boldText}</div>
+                    </div>
+                </div>
+                <template if:false={item.notTruncated}>
+                    <div class="normalText truncate-text">{item.normalText}</div>
+                    <div class="normalText1 truncate-text">{item.normalText1}</div>
+                </template>
+                <template if:true={item.notTruncated}>
+                    <div class="normalText">{item.normalText}</div>
+                    <div class="normalText1">{item.normalText1}</div>
+                </template>
+                <div class="codeCls">{item.code}</div>
+                <div if:true={item.expiryDays} class="expiry-text">{label.expires} {item.expiryDays}</div>
+            </div>
+        </div>
+
+        <template if:true={showuser}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+                class="slds-modal slds-fade-in-open slds-modal_medium">
+                <div class="slds-modal__container filter-modal">
+                    <div id="modal-heading-01" class="slds-modal__content mainmodel-print">
+                        <div>
+                            <div class="print-bd">
+                                <c-m-s-d_-c-o-r-e_-h-e-q_-customer main-header="" footerbtnname="Send"
+                                    customertype="allcustomers" feature="edeliver" is-footerbutton=true
+                                    onclosemodel={closeEmailModal} onsharecustomerdata={getSelectedCustomer}>
+                                </c-m-s-d_-c-o-r-e_-h-e-q_-customer>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+
+
+        <template if:true={showPopup}>
+            <template if:true={formfactorvalMob}>
+                <!-- Mobile Dialog Box -->
+                <div class="slds-backdrop slds-backdrop_open backgroundCls">
+                    <section role="dialog" tabindex="-1" class="deletepopupmob">
+
+                        <div class="header1">
+                            <!--<div class="popup-header">Confirmation</div>-->
+                            <div class="popup-header">{popupMessage}</div>
+                            <lightning-icon class="closeicon" icon-name="utility:close" alternative-text="close"
+                                title={label.Close} onclick={closePopup} size="small"></lightning-icon>
+                            <span class="slds-assistive-text">{label.Close}</span>
+                        </div>
+                        <br/>
+                        <br/>
+                        <div class="deletepopup-actions">
+                            <button class="slds-button slds-button_neutral button"
+                        onclick={closePopup}>Ok</button>
+                        </div>
+
+                    </section>
+                </div>
+            </template>
+            <template if:false={formfactorvalMob}>
+                <!-- Desktop Dialog Box -->
+                <div class="slds-backdrop slds-backdrop_open backgroundCls">
+                    <section role="dialog" tabindex="-1" class="deletepopup">
+
+                        <div class="header1">
+                            <!--<div class="popup-header">Confirmation</div>-->
+                            <div class="popup-header">{popupMessage}</div>
+                            <lightning-icon class="closeicon" icon-name="utility:close" alternative-text="close"
+                                title={label.Close} onclick={closePopup} size="small"></lightning-icon>
+                            <span class="slds-assistive-text">{label.Close}</span>
+                        </div>
+                        <br/>
+                        <br/>
+                        <div class="deletepopup-actions">
+                            <button class="slds-button slds-button_neutral button"
+                                    onclick={closePopup}>Ok</button>
+                        </div>
+                    </section>
+                </div>
+            </template>
+
+
+
+        </template>
+
+
+    </template>
+    <template if:true={getListView}>
+        <template if:true={item.isSavedItem}>
+            <div class="savedviewcontainer">
+                <div class="saved-content-wrapper">
+                    <div class="saved-content-list-wrapper">
+                        <div class="saved-thumbcls">
+                            <div class={item.headerClasslist}>
+                                <template if:false={item.isSavedItem}>
+                                    <div class="headinglistCls"><span>{item.heading}</span></div>
+                                </template>
+                                <div class="saved-listimage" data-id={item.id}>
+                                    <template if:true={item.isNewItem}>
+                                        <div class="newItemLayoutcls">
+                                            <div class="newItemText">{label.NewItem}</div>
+                                        </div>
+                                    </template>
+                                    <div class="listimage2">
+                                        <template if:false={item.isSavedItem}>
+                                            <img src={item.imageUrl}  alt={item.heading} class="listimagecls" role="button">
+                                        </template>
+                                        <template if:true={item.isSavedItem}>
+                                            <img src={item.imageUrl} data-url={item.imageUrl} data-cid={item.customizationId} onload={handleImageLoad} onerror={handleImageError} alt={item.heading} class="saved-list-image-cls">
+                                            <template if:true={imageSpinner}>
+                                                <lightning-spinner alternative-text="Loading" size="medium">
+                                                </lightning-spinner>
+                                            </template>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="list-tile-content">
+                            <div class="tooltip-containerVertical">
+                                <p if:false={item.externalLinkURL} class="boldlist-text truncate-text"
+                                    onclick={handleViewDetails} data-id={item.id} onkeydown={handleViewDetailsClick}>{item.boldText}</p>
+
+                                <div class="slds-popover slds-popover_tooltip slds-nubbin_top-left slds-rise-from-ground tooltipVertical"
+                                    role="tooltip" id="help2">
+                                    <div class="slds-popover__body">{item.boldText}</div>
+                                </div>
+                            </div>
+                            <div if:true={item.isSavedItem} class="normallistText truncate-text mb-hide">
+                                {label.resourceCode}:
+                                {item.code}</div>
+                            <div if:true={item.isSavedItem} class="normallistText truncate-text mb-hide">
+                                {label.customizationId}:
+                                {item.customizationId}</div>
+                            <div if:true={item.isSavedItem} class="normallistText truncate-text mb-hide">
+                                {label.lastSaved}:
+                                {item.lastSaved}</div>
+                            <div if:true={item.isSavedItem} class={item.batchType}> {item.status}</div>
+                        </div>
+                        <div class="saved-icons-container mb-display">
+                            <template if:false={item.isCustomer}>
+                                <template if:false={item.isDraftItem}>
+                                    <div if:true={returnedoptions} class="saved-listdropdown">
+                                        <div class="saved-maindropdowncls">
+                                            <div onclick={handleShowMenu} class="dropdownicon" data-id={item.id}
+                                                data-grid-type={gridType} data-category={category} onkeydown={handleShowMenu} role="button" tabindex="0">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                                    viewBox="0 0 20 20" fill="none">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                                        d="M3.07698 7.69238C4.34621 7.69238 5.38467 8.73084 5.38467 10.0001C5.38467 11.2693 4.34621 12.3078 3.07698 12.3078C1.80775 12.3078 0.769287 11.2693 0.769287 10.0001C0.769287 8.73084 1.80775 7.69238 3.07698 7.69238ZM10.0001 7.69238C11.2693 7.69238 12.3077 8.73084 12.3077 10.0001C12.3077 11.2693 11.2693 12.3078 10.0001 12.3078C8.73083 12.3078 7.69236 11.2693 7.69236 10.0001C7.69236 8.73084 8.73083 7.69238 10.0001 7.69238ZM16.9231 7.69238C18.1924 7.69238 19.2308 8.73084 19.2308 10.0001C19.2308 11.2693 18.1924 12.3078 16.9231 12.3078C15.6539 12.3078 14.6154 11.2693 14.6154 10.0001C14.6154 8.73084 15.6539 7.69238 16.9231 7.69238Z"
+                                                        fill="#A4A4A4" />
+                                                </svg>
+                                            </div>
+                                            <div if:true={item.showMenu} class="menu-content-list"
+                                                onclick={handleMenuClick} tabindex="0" onkeydown={handleMenuEnterclick}>
+                                                <template for:each={returnedoptions} for:item="option">
+                                                    <div key={option.action}>
+                                                        <template if:true={option.downloadActive}>
+                                                            <a href="javascript:void(0)" data-link={item.downloadLink}
+                                                                data-resourcename={item.boldText} data-id={item.id}
+                                                                onclick={handleDownload} target="_self"
+                                                                download="Download" style="text-decoration:none;" onkeydown={handleDownloadclick}>
+                                                                <div class="menu-item" data-action={option.action}
+                                                                    data-id={item.id}
+                                                                    data-external-link={item.externalLinkURL}
+                                                                    data-contentdocumentid={item.contentDocumentId}
+                                                                    data-category={category} style="color:#333;" tabindex="0">
+                                                                    {option.label}
+                                                                </div>
+                                                            </a>
+                                                        </template>
+                                                        <template if:true={option.isModelBox}>
+                                                            <div class="menu-item" data-action={option.action}
+                                                                data-id={item.id} onclick={modelClick}
+                                                                data-contentdocumentid={item.contentDocumentId}
+                                                                data-category={category}
+                                                                data-resourcename={item.boldText}
+                                                                data-external-link={item.externalLinkURL} tabindex="0" onkeydown={handleModelclick}>
+                                                                {option.label}
+                                                            </div>
+                                                        </template>
+                                                        <template if:false={option.downloadActive}>
+                                                            <template if:false={option.isModelBox}>
+                                                                <div class="menu-item" data-action={option.action}
+                                                                    data-id={item.id}
+                                                                    data-contentdocumentid={item.contentDocumentId}
+                                                                    data-category={category}
+                                                                    data-external-link={item.externalLinkURL} tabindex="0">
+                                                                    {option.label}
+                                                                </div>
+                                                            </template>
+                                                        </template>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                                <template if:true={item.isDraftItem}>
+                                    <div></div>
+                                </template>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="mb-display">
+                        <div>
+                            <div if:true={item.isSavedItem} class="normallistText truncate-text flex-data">
+                                <div class="header-bld">{label.resourceCode}</div>
+                                <div>{item.code}</div>
+                            </div>
+                        </div>
+                        <hr />
+                        <div>
+                            <div if:true={item.isSavedItem} class="normallistText truncate-text flex-data">
+                                <div class="header-bld">{label.customizationId}</div>
+                                <div>{item.customizationId}</div>
+                            </div>
+                        </div>
+                        <hr />
+                        <div>
+                            <div if:true={item.isSavedItem} class="normallistText truncate-text flex-data">
+                                <div class="header-bld">{label.lastSaved}</div>
+                                <div>{item.lastSaved}</div>
+                            </div>
+                        </div>
+                        <hr />
+                    </div>
+
+                    <template if:true={showuser}>
+                        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+                            class="slds-modal slds-fade-in-open slds-modal_medium">
+                            <div class="slds-modal__container filter-modal">
+                                <div class="slds-modal__content mainmodel-print">
+                                    <div>
+                                        <div class="print-bd">
+                                            <c-m-s-d_-c-o-r-e_-h-e-q_-customer main-header="" footerbtnname="Send"
+                                                customertype="allcustomers" feature="edeliver" is-footerbutton=true
+                                                onclosemodel={closeEmailModal}
+                                                onsharecustomerdata={getSelectedCustomer}>
+                                            </c-m-s-d_-c-o-r-e_-h-e-q_-customer>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+                    </template>
+
+                    <template class="slds-backdrop slds-backdrop_open slds-modal slds-fade-in-open slds-modal_medium"
+                        if:true={showPopup}>
+                        <template if:true={formfactorvalMob}>
+                            <!-- Mobile Dialog Box -->
+                            <div class="slds-backdrop slds-backdrop_open backgroundCls">
+                                <section role="dialog" tabindex="-1" class="deletepopupmob">
+
+                                    <div class="header1">
+                                        <!--<div class="popup-header">Confirmation</div>-->
+                                        <div class="popup-header">{popupMessage}</div>
+                                        <lightning-icon class="closeicon" icon-name="utility:close"
+                                            alternative-text="close" title={label.Close} onclick={closePopup}
+                                            size="small"></lightning-icon>
+                                        <span class="slds-assistive-text">{label.Close}</span>
+                                    </div>
+                                    <br/>
+                                    <br/>
+                                    <div class="deletepopup-actions">
+                                        <button class="slds-button slds-button_neutral button"
+                                            onclick={closePopup}>Ok</button>
+                                    </div>
+
+                                </section>
+                            </div>
+                        </template>
+                        <template if:false={formfactorvalMob}>
+                            <!-- Desktop Dialog Box -->
+                            <div class="slds-backdrop slds-backdrop_open backgroundCls">
+                                <section role="dialog" tabindex="-1" class="deletepopup">
+
+                                    <div class="header1">
+                                        <!--<div class="popup-header">Confirmation</div>-->
+                                        <div class="popup-header">{popupMessage}</div>
+                                        <lightning-icon class="closeicon" icon-name="utility:close"
+                                            alternative-text="close" title={label.Close} onclick={closePopup}
+                                            size="small"></lightning-icon>
+                                        <span class="slds-assistive-text">{label.Close}</span>
+                                    </div>
+                                    <br/>
+                                    <br/>
+                                    <div class="deletepopup-actions">
+                                        <button class="slds-button slds-button_neutral button"
+                                            onclick={closePopup}>Ok</button>
+                                    </div>
+                                </section>
+                            </div>
+                        </template>
+                    </template>
+
+                    <div class="saved-icons-container">
+                        <template if:false={item.isCustomer}>
+                            <template if:false={item.isDraftItem}>
+                                <div if:true={returnedoptions} class="saved-listdropdown mb-hide">
+                                    <div class="saved-maindropdowncls">
+                                        <div onclick={handleShowMenu} class="dropdownicon" data-id={item.id}
+                                            data-grid-type={gridType} data-category={category} role="button" tabindex="0">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                                viewBox="0 0 20 20" fill="none">
+                                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                                    d="M3.07698 7.69238C4.34621 7.69238 5.38467 8.73084 5.38467 10.0001C5.38467 11.2693 4.34621 12.3078 3.07698 12.3078C1.80775 12.3078 0.769287 11.2693 0.769287 10.0001C0.769287 8.73084 1.80775 7.69238 3.07698 7.69238ZM10.0001 7.69238C11.2693 7.69238 12.3077 8.73084 12.3077 10.0001C12.3077 11.2693 11.2693 12.3078 10.0001 12.3078C8.73083 12.3078 7.69236 11.2693 7.69236 10.0001C7.69236 8.73084 8.73083 7.69238 10.0001 7.69238ZM16.9231 7.69238C18.1924 7.69238 19.2308 8.73084 19.2308 10.0001C19.2308 11.2693 18.1924 12.3078 16.9231 12.3078C15.6539 12.3078 14.6154 11.2693 14.6154 10.0001C14.6154 8.73084 15.6539 7.69238 16.9231 7.69238Z"
+                                                    fill="#A4A4A4" />
+                                            </svg>
+                                        </div>
+                                        <div if:true={item.showMenu} class="menu-content-list"
+                                            onclick={handleMenuClick} tabindex="0" onkeydown={handleMenuEnterclick}>
+                                            <template for:each={returnedoptions} for:item="option">
+                                                <div key={option.action}>
+                                                    <template if:true={option.downloadActive}>
+                                                        <a href={item.downloadLink} target="_self" download="Download"
+                                                            style="text-decoration:none;">
+                                                            <div class="menu-item" data-action={option.action}
+                                                                data-id={item.id}
+                                                                data-contentdocumentid={item.contentDocumentId}
+                                                                data-category={category}
+                                                                data-external-link={item.externalLinkURL}
+                                                                style="color:#333;" tabindex="0">
+                                                                {option.label}
+                                                            </div>
+                                                        </a>
+                                                    </template>
+                                                    <template if:true={option.isModelBox}>
+                                                        <div class="menu-item" data-action={option.action}
+                                                            data-id={item.id} onclick={modelClick}
+                                                            data-contentdocumentid={item.contentDocumentId}
+                                                            data-category={category} data-resourcename={item.boldText}
+                                                            data-external-link={item.externalLinkURL} tabindex="0" onkeydown={handleModelclick}>
+                                                            {option.label}
+                                                        </div>
+                                                    </template>
+                                                    <template if:false={option.downloadActive}>
+                                                        <template if:false={option.isModelBox}>
+                                                            <div class="menu-item" data-action={option.action}
+                                                                data-id={item.id}
+                                                                data-contentdocumentid={item.contentDocumentId}
+                                                                data-category={category}
+                                                                data-external-link={item.externalLinkURL} tabindex="0">
+                                                                {option.label}
+                                                            </div>
+                                                        </template>
+                                                    </template>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-display"></div>
+                            </template>
+                            <template if:true={item.isDraftItem}>
+                                <div></div>
+                            </template>
+                        </template>
+                        <template if:true={item.isCustomer}>
+                            <template if:true={item.isDraftItem}>
+                                <div></div>
+                            </template>
+                            <template if:false={item.isDraftItem}>
+                                <a href="javascript:void(0)" class="download-cls" data-link={item.downloadLink}
+                                    data-resourcename={item.boldText} data-id={item.id} onclick={handleDownload}
+                                    target="_self" download="Download" onkeydown={handleDownloadclick}>
+                                    {label.download}</a>
+                            </template>
+                        </template>
+                        <div if:true={item.isSavedItem} class="icons">
+                            <template if:true={item.isDraftItem}>
+                                <div title="Edit">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="svg-icon" data-id={item.templateId}
+                                        data-code={item.code} onclick={handleCustomizeResource} width="24" height="24"
+                                        viewBox="0 0 24 24" fill="none">
+                                        <path
+                                            d="M20.625 19.5938H3.375C2.96016 19.5938 2.625 19.9289 2.625 20.3438V21.1875C2.625 21.2906 2.70937 21.375 2.8125 21.375H21.1875C21.2906 21.375 21.375 21.2906 21.375 21.1875V20.3438C21.375 19.9289 21.0398 19.5938 20.625 19.5938ZM6.03984 17.625C6.08672 17.625 6.13359 17.6203 6.18047 17.6133L10.1227 16.9219C10.1695 16.9125 10.2141 16.8914 10.2469 16.8563L20.182 6.92109C20.2038 6.89941 20.221 6.87366 20.2328 6.8453C20.2445 6.81695 20.2506 6.78656 20.2506 6.75586C20.2506 6.72516 20.2445 6.69477 20.2328 6.66642C20.221 6.63806 20.2038 6.61231 20.182 6.59063L16.2867 2.69297C16.2422 2.64844 16.1836 2.625 16.1203 2.625C16.057 2.625 15.9984 2.64844 15.9539 2.69297L6.01875 12.6281C5.98359 12.6633 5.9625 12.7055 5.95312 12.7523L5.26172 16.6945C5.23892 16.8201 5.24707 16.9493 5.28545 17.071C5.32384 17.1927 5.39132 17.3032 5.48203 17.393C5.63672 17.543 5.83125 17.625 6.03984 17.625Z"
+                                            fill="black" fill-opacity="0.45" />
+                                    </svg>
+                                </div>
+                            </template>
+                            <template if:false={item.isDraftItem}>
+                                <div title="Create new customization">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="svg-icon" data-id={item.templateId}
+                                        data-code={item.code} data-save="savedItemPage"
+                                        onclick={handleCustomizeResource} width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none">
+                                        <path
+                                            d="M12 1.5C6.20156 1.5 1.5 6.20156 1.5 12C1.5 17.7984 6.20156 22.5 12 22.5C17.7984 22.5 22.5 17.7984 22.5 12C22.5 6.20156 17.7984 1.5 12 1.5ZM16.5 12.5625C16.5 12.6656 16.4156 12.75 16.3125 12.75H12.75V16.3125C12.75 16.4156 12.6656 16.5 12.5625 16.5H11.4375C11.3344 16.5 11.25 16.4156 11.25 16.3125V12.75H7.6875C7.58437 12.75 7.5 12.6656 7.5 12.5625V11.4375C7.5 11.3344 7.58437 11.25 7.6875 11.25H11.25V7.6875C11.25 7.58437 11.3344 7.5 11.4375 7.5H12.5625C12.6656 7.5 12.75 7.58437 12.75 7.6875V11.25H16.3125C16.4156 11.25 16.5 11.3344 16.5 11.4375V12.5625Z"
+                                            fill="black" fill-opacity="0.45" />
+                                    </svg>
+                                </div>
+                            </template>
+                            <div title="Delete">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="svg-icon" data-id={item.id}
+                                    data-resname={item.boldText} onclick={handleDeleteItem} width="24" height="24"
+                                    viewBox="0 0 24 24" fill="none">
+                                    <path
+                                        d="M20.25 6H17.25V4.125C17.25 3.29766 16.5773 2.625 15.75 2.625H8.25C7.42266 2.625 6.75 3.29766 6.75 4.125V6H3.75C3.33516 6 3 6.33516 3 6.75V7.5C3 7.60313 3.08437 7.6875 3.1875 7.6875H4.60312L5.18203 19.9453C5.21953 20.7445 5.88047 21.375 6.67969 21.375H17.3203C18.1219 21.375 18.7805 20.7469 18.818 19.9453L19.3969 7.6875H20.8125C20.9156 7.6875 21 7.60313 21 7.5V6.75C21 6.33516 20.6648 6 20.25 6ZM15.5625 6H8.4375V4.3125H15.5625V6Z"
+                                        fill="black" fill-opacity="0.45" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+        <template if:false={item.isSavedItem}>
+            <div class="tileviewcontainer">
+                <div class="content-wrapper">
+                    <div class="content-list-wrapper">
+                        <div class="thumbcls">
+                            <div class={item.headerClasslist}>
+                                <template if:false={item.isSavedItem}>
+                                    <div class="headinglistCls"><span>{item.heading}</span></div>
+                                </template>
+                                <div class="listimage" data-id={item.id} data-external-link1={item.externalLinkURL}
+                                    onclick={handleViewDetails} onkeydown={handleViewDetailsClick}>
+                                    <template if:true={item.isNewItem}>
+                                        <div class="newItemLayoutcls">
+                                            <div class="newItemText">{label.NewItem}</div>
+                                        </div>
+                                    </template>
+                                    <div class="listimage2">
+                                        <template if:false={item.isSavedItem}>
+                                            <img src={item.imageUrl} alt={item.heading} class="listimagecls" role="button">
+                                        </template>
+                                        <template if:true={item.isSavedItem}>
+                                            <img src={item.imageUrl} alt={item.heading} class="list-image-cls">
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="listcontent">
+                            <div class="tooltip-containerVertical">
+                                <p class="boldlist-text truncate-text" onclick={handleViewDetails} data-id={item.id}
+                                    data-external-link1={item.externalLinkURL} onkeydown={handleViewDetailsClick}>{item.boldText}</p>
+                                <div class="slds-popover slds-popover_tooltip slds-nubbin_top-left slds-rise-from-ground tooltipVertical"
+                                    role="tooltip" id="help1">
+                                    <div class="slds-popover__body">{item.boldText}</div>
+                                </div>
+                            </div>
+                            <div if:true={item.normalText} class="normallistText truncate-text">{item.normalText}</div>
+                            <div if:true={item.isSavedItem} class="normallistText truncate-text">{item.code}</div>
+                            <div if:true={item.isSavedItem} class="normallistText truncate-text">{label.lastSaved}:
+                                {item.lastSaved}</div>
+                            <div if:true={item.normalText1} class="normallistText truncate-text">{item.normalText1}
+                            </div>
+                            <div if:true={item.code} class="codelistCls">{item.code}</div>
+                            <div if:true={item.expiryDays} class="expirylist-text">{label.expires} {item.expiryDays}
+                            </div>
+                            <div if:true={item.isSavedItem} class={item.batchType}> {item.status}</div>
+                        </div>
+                    </div>
+
+                    <template if:true={showuser}>
+                        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+                            class="slds-modal slds-fade-in-open slds-modal_medium">
+                            <div class="slds-modal__container filter-modal">
+                                <div class="slds-modal__content mainmodel-print">
+                                    <div>
+                                        <div class="print-bd">
+                                            <c-m-s-d_-c-o-r-e_-h-e-q_-customer main-header="" footerbtnname="Send"
+                                                customertype="allcustomers" feature="edeliver" is-footerbutton=true
+                                                onclosemodel={closeEmailModal}
+                                                onsharecustomerdata={getSelectedCustomer}>
+                                            </c-m-s-d_-c-o-r-e_-h-e-q_-customer>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+                    </template>
+
+                    <template class="slds-backdrop slds-backdrop_open slds-modal slds-fade-in-open slds-modal_medium"
+                        if:true={showPopup}>
+                        <template if:true={formfactorvalMob}>
+                            <!-- Mobile Dialog Box -->
+                            <div class="slds-backdrop slds-backdrop_open backgroundCls">
+                                <section role="dialog" tabindex="-1" class="deletepopupmob">
+
+                                    <div class="header1">
+                                        <!--<div class="popup-header">Confirmation</div>-->
+                                        <div class="popup-header">{popupMessage}</div>
+                                        <lightning-icon class="closeicon" icon-name="utility:close"
+                                            alternative-text="close" title={label.Close} onclick={closePopup}
+                                            size="small"></lightning-icon>
+                                        <span class="slds-assistive-text">{label.Close}</span>
+                                    </div>
+                                    <br/>
+                                    <br/>
+                                    <div class="deletepopup-actions">
+                                        <button class="slds-button slds-button_neutral button"
+                                onclick={closePopup}>Ok</button>
+                                    </div>
+
+                                </section>
+                            </div>
+                        </template>
+                        <template if:false={formfactorvalMob}>
+                            <!-- Desktop Dialog Box -->
+                            <div class="slds-backdrop slds-backdrop_open backgroundCls">
+                                <section role="dialog" tabindex="-1" class="deletepopup">
+
+                                    <div class="header1">
+                                        <!--<div class="popup-header">Confirmation</div>-->
+                                        <div class="popup-header">{popupMessage}</div>
+                                        <lightning-icon class="closeicon" icon-name="utility:close"
+                                            alternative-text="close" title={label.Close} onclick={closePopup}
+                                            size="small"></lightning-icon>
+                                        <span class="slds-assistive-text">{label.Close}</span>
+                                    </div>
+                                    <br/>
+                                    <br/>
+                                    <div class="deletepopup-actions">
+                                        <button class="slds-button slds-button_neutral button"
+                                onclick={closePopup}>Ok</button>
+                                    </div>
+                                </section>
+                            </div>
+                        </template>
+                    </template>
+
+                    <div class="icons-container">
+                        <template if:false={item.isCustomer}>
+                            <div if:true={returnedoptions} class="listdropdown">
+                                <div class="maindropdowncls">
+                                    <div onclick={handleShowMenu} class="dropdownicon" data-id={item.id} aria-label="More options menu" aria-expanded={isMenuVisible} aria-haspopup="true"
+                                        data-grid-type={gridType} data-category={category} onkeydown={handleShowMenu} tabindex="0" role="button">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                            viewBox="0 0 20 20" fill="none" role="presentation">
+                                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                                d="M3.07698 7.69238C4.34621 7.69238 5.38467 8.73084 5.38467 10.0001C5.38467 11.2693 4.34621 12.3078 3.07698 12.3078C1.80775 12.3078 0.769287 11.2693 0.769287 10.0001C0.769287 8.73084 1.80775 7.69238 3.07698 7.69238ZM10.0001 7.69238C11.2693 7.69238 12.3077 8.73084 12.3077 10.0001C12.3077 11.2693 11.2693 12.3078 10.0001 12.3078C8.73083 12.3078 7.69236 11.2693 7.69236 10.0001C7.69236 8.73084 8.73083 7.69238 10.0001 7.69238ZM16.9231 7.69238C18.1924 7.69238 19.2308 8.73084 19.2308 10.0001C19.2308 11.2693 18.1924 12.3078 16.9231 12.3078C15.6539 12.3078 14.6154 11.2693 14.6154 10.0001C14.6154 8.73084 15.6539 7.69238 16.9231 7.69238Z"
+                                                fill="#A4A4A4" />
+                                        </svg>
+                                    </div>
+                                    <div if:true={item.showMenu} class="menu-content-list" onclick={handleMenuClick} tabindex="0" onkeydown={handleMenuEnterclick}>
+                                        <template for:each={returnedoptions} for:item="option">
+                                            <div key={option.action}>
+                                                <template if:true={option.downloadActive}>
+
+                                                    <a href="javascript:void(0)" data-link={item.downloadLink}
+                                                        data-resourcename={item.boldText} data-id={item.id}
+                                                        onclick={handleDownload} target="_self" download="Download"
+                                                        style="text-decoration:none;" onkeydown={handleDownloadclick}>
+                                                        <div class="menu-item" data-action={option.action}
+                                                            data-id={item.id} data-external-link={item.externalLinkURL}
+                                                            data-contentdocumentid={item.contentDocumentId}
+                                                            data-category={category} style="color:#333;" tabindex="0">
+                                                            {option.label}
+                                                        </div>
+                                                    </a>
+                                                </template>
+                                                <template if:true={option.isModelBox}>
+                                                    <div class="menu-item" data-action={option.action} data-id={item.id}
+                                                        onclick={modelClick}
+                                                        data-contentdocumentid={item.contentDocumentId}
+                                                        data-category={category} data-resourcename={item.boldText}
+                                                        data-external-link={item.externalLinkURL} tabindex="0" onkeydown={handleModelclick}>
+                                                        {option.label}
+                                                    </div>
+                                                </template>
+                                                <template if:false={option.downloadActive}>
+                                                    <template if:false={option.isModelBox}>
+                                                        <div class="menu-item" data-action={option.action}
+                                                            data-id={item.id}
+                                                            data-contentdocumentid={item.contentDocumentId}
+                                                            data-category={category}
+                                                            data-external-link={item.externalLinkURL} tabindex="0">
+                                                            {option.label}
+                                                        </div>
+                                                    </template>
+                                                </template>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                        <template if:true={item.isCustomer}>
+                            <a href="javascript:void(0)" class="download-cls" data-link={item.downloadLink}
+                                data-resourcename={item.boldText} data-id={item.id} onclick={handleDownload}
+                                target="_self" download="Download" onkeydown={handleDownloadclick}>
+                                {label.download}</a>
+                        </template>
+                        <div if:true={item.isSavedItem} class="icons">
+                            <template if:true={isDraftItem}>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="svg-icon" data-id={item.templateId}
+                                    data-code={item.code} onclick={handleCustomizeResource} width="24" height="24"
+                                    viewBox="0 0 24 24" fill="none">
+                                    <path
+                                        d="M20.625 19.5938H3.375C2.96016 19.5938 2.625 19.9289 2.625 20.3438V21.1875C2.625 21.2906 2.70937 21.375 2.8125 21.375H21.1875C21.2906 21.375 21.375 21.2906 21.375 21.1875V20.3438C21.375 19.9289 21.0398 19.5938 20.625 19.5938ZM6.03984 17.625C6.08672 17.625 6.13359 17.6203 6.18047 17.6133L10.1227 16.9219C10.1695 16.9125 10.2141 16.8914 10.2469 16.8563L20.182 6.92109C20.2038 6.89941 20.221 6.87366 20.2328 6.8453C20.2445 6.81695 20.2506 6.78656 20.2506 6.75586C20.2506 6.72516 20.2445 6.69477 20.2328 6.66642C20.221 6.63806 20.2038 6.61231 20.182 6.59063L16.2867 2.69297C16.2422 2.64844 16.1836 2.625 16.1203 2.625C16.057 2.625 15.9984 2.64844 15.9539 2.69297L6.01875 12.6281C5.98359 12.6633 5.9625 12.7055 5.95312 12.7523L5.26172 16.6945C5.23892 16.8201 5.24707 16.9493 5.28545 17.071C5.32384 17.1927 5.39132 17.3032 5.48203 17.393C5.63672 17.543 5.83125 17.625 6.03984 17.625Z"
+                                        fill="black" fill-opacity="0.45" />
+                                </svg>
+                            </template>
+                            <template if:false={isDraftItem}>
+                                <div title="Create new customization">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="svg-icon" data-id={item.templateId}
+                                        data-code={item.code} data-save="savedItemPage"
+                                        onclick={handleCustomizeResource} width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none">
+                                        <path
+                                            d="M12 1.5C6.20156 1.5 1.5 6.20156 1.5 12C1.5 17.7984 6.20156 22.5 12 22.5C17.7984 22.5 22.5 17.7984 22.5 12C22.5 6.20156 17.7984 1.5 12 1.5ZM16.5 12.5625C16.5 12.6656 16.4156 12.75 16.3125 12.75H12.75V16.3125C12.75 16.4156 12.6656 16.5 12.5625 16.5H11.4375C11.3344 16.5 11.25 16.4156 11.25 16.3125V12.75H7.6875C7.58437 12.75 7.5 12.6656 7.5 12.5625V11.4375C7.5 11.3344 7.58437 11.25 7.6875 11.25H11.25V7.6875C11.25 7.58437 11.3344 7.5 11.4375 7.5H12.5625C12.6656 7.5 12.75 7.58437 12.75 7.6875V11.25H16.3125C16.4156 11.25 16.5 11.3344 16.5 11.4375V12.5625Z"
+                                            fill="black" fill-opacity="0.45" />
+                                    </svg>
+                                </div>
+                            </template>
+                            <div title="Delete">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="svg-icon" data-id={item.id}
+                                    data-resname={item.boldText} onclick={handleDeleteItem} width="24" height="24"
+                                    viewBox="0 0 24 24" fill="none">
+                                    <path
+                                        d="M20.25 6H17.25V4.125C17.25 3.29766 16.5773 2.625 15.75 2.625H8.25C7.42266 2.625 6.75 3.29766 6.75 4.125V6H3.75C3.33516 6 3 6.33516 3 6.75V7.5C3 7.60313 3.08437 7.6875 3.1875 7.6875H4.60312L5.18203 19.9453C5.21953 20.7445 5.88047 21.375 6.67969 21.375H17.3203C18.1219 21.375 18.7805 20.7469 18.818 19.9453L19.3969 7.6875H20.8125C20.9156 7.6875 21 7.60313 21 7.5V6.75C21 6.33516 20.6648 6 20.25 6ZM15.5625 6H8.4375V4.3125H15.5625V6Z"
+                                        fill="black" fill-opacity="0.45" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </template>
+
+    <!-- Collection Model -->
+    <template if:true={isCollectionModel}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="addToCollectionDialogTitle"
+            class="slds-modal slds-fade-in-open slds-modal_medium">
+            <div class="slds-modal__container">
+                <div class="slds-modal__content mainmodelcls">
+                    <div>
+                        <div class="collectionheadercls">
+                            <div id="addToCollectionDialogTitle" class="collectionheadertxt">{label.addtocollection}</div>
+                            <div class="toppadcls">
+                                <lightning-icon icon-name="utility:close" size="small" alternative-text="close"
+                                    class="closeiconclick" title="close" onclick={handleCloseCollectionModel}>
+                                </lightning-icon>
+                            </div>
+                        </div>
+                        <div class="collectionbodytxt">
+                            {label.collectionbody}
+                        </div>
+                        <div>
+                            <lightning-combobox class="collectionlistcls" name="Collections" value=""
+                                placeholder="My collection" options={collectionList} data-id="collectioncombo"
+                                onchange={handleCollectionChange}
+                                message-when-value-missing="Please pick from the drop-down or create new" required
+                                variant="label-hidden">
+                            </lightning-combobox>
+                        </div>
+                    </div>
+                    <div if:false={formfactorvalMob} class="collectionfootercls">
+                        <div class="createnewtxt" data-id={item.id} onclick={handleCreateNew}>
+                            <span>{label.createNew}</span>
+                        </div>
+
+                        <div class="collectionbuttoncls">
+                            <button class="slds-button slds-button_neutral"
+                                onclick={handleCloseCollectionModel}>{label.cancel}</button>
+
+                            <button class="slds-button slds-button_brand" onclick={handlecollectionsubmit}>{label.submit}</button>
+
+                        </div>
+
+                    </div>
+                    <!-- Added By RD for UI changes -->
+                    <div if:true={formfactorvalMob}>
+                        <div class="padrightcls1">
+                            <lightning-layout>
+                                <lightning-layout-item size="4"></lightning-layout-item>
+                                <lightning-layout-item size="3">
+                                    <button class="slds-button slds-button_neutral"
+                                        onclick={handleCloseCollectionModel}>{label.cancel}</button>
+                                </lightning-layout-item>
+                                <lightning-layout-item size="2"></lightning-layout-item>
+                                <lightning-layout-item size="3">
+                                    <button class="slds-button slds-button_brand" onclick={handlecollectionsubmit}>{label.submit}</button>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                        </div>
+                        <br/><br/>
+                        <div class="padlefttcls1">
+                            <lightning-layout>
+                                <lightning-layout-item size="6"></lightning-layout-item>
+                                <lightning-layout-item size="6">
+                                    <div class="createnewtxt" data-id={item.id} onclick={handleCreateNew}>
+                                        <span>{label.createNew}</span>
+                                    </div>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+    <!-- Confirm Model -->
+    <template if:true={isConfirmModel}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+            class="slds-modal slds-fade-in-open slds-modal_medium">
+            <div class="slds-modal__container">
+                <div if:false={formfactorvalMob}>
+                    <div class="slds-modal__content confirmModel">
+                        <div>
+                            <div class="cnfcollectionheadercls">
+                                <div class="cnfcollectionheadertxt">{label.addedto} {selectedCollectionName}</div>
+                                <div class="toppadcls">
+                                    <lightning-icon icon-name="utility:close" size="small" alternative-text="close"
+                                        class="closeiconclick" title="close" onclick={handleCloseConfirmModel}>
+                                    </lightning-icon>
+                                </div>
+                            </div>
+                            <div class="cnfcollectionbodytxt">
+                                {selectedResourceName}
+                            </div>
+                        </div>
+                        <div class="collectionfootercls">
+                            <div class="collectionbuttoncls">
+                                <button class="slds-button slds-button_brand" onclick={handleCloseConfirmModel}>Ok</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div if:true={formfactorvalMob}>
+                    <div class="slds-modal__content confirmModelmbl">
+                        <div>
+                            <div class="cnfcollectionheadercls">
+                                <div class="cnfcollectionheadertxt">{label.addedto} {selectedCollectionName}</div>
+                                <div class="toppadcls">
+                                    <lightning-icon icon-name="utility:close" size="small" alternative-text="close"
+                                        class="closeiconclick" title="close" onclick={handleCloseConfirmModel}>
+                                    </lightning-icon>
+                                </div>
+                            </div>
+                            <div class="cnfcollectionbodytxt">
+                                {selectedResourceName}
+                            </div>
+                        </div>
+                        <div class="collectionfootercls">
+                            <div class="collectionbuttoncls">
+                                <button class="slds-button slds-button_brand" onclick={handleCloseConfirmModel}>Ok</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+
+    <!-- Customer List -->
+    <template if:true={showPrintUser}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+            class="slds-modal slds-fade-in-open slds-modal_medium">
+            <div class="slds-modal__container filter-modal">
+                <div class="slds-modal__content mainmodel-print">
+                    <div>
+                        <div class="print-bd print-model-box">
+                            <!-- <c-m-s-d_-c-o-r-e_-h-e-q_-customer main-header="" footerbtnname="Add to cart"
+                                customertype="registered" feature="print" is-footerbutton=true onclosemodel={closeModal}
+                                onsharecustomerdata={getSelectedCustomer}>
+                            </c-m-s-d_-c-o-r-e_-h-e-q_-customer> -->
+                            <c-m-s-d_-c-o-r-e_-h-e-q_-customer main-header="" footerbtnname="Add to cart"
+                                customertype="registered" feature="print" is-footerbutton=true onclosemodel={closeModal}
+                                onsharecustomerdata={getSelectedCustomer}>
+                            </c-m-s-d_-c-o-r-e_-h-e-q_-customer>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+    <!-- Customer List End-->
+
+    <!-- External Link Popup -->
+    <template if:true={showexternalpopup}>
+        <div class="slds-backdrop slds-backdrop_open backgroundCls">
+            <section role="dialog" tabindex="-1" class="popup">
+                <div>
+                    <div class="popup-header">{label.leaveHeq}</div>
+                    <lightning-icon class="closeexticon" icon-name="utility:close" alternative-text="close"
+                        title={label.Close} onclick={handleCancelExternal} size="small"></lightning-icon>
+                    <span class="slds-assistive-text">{label.Close}</span>
+                </div>
+                <div class="labelgap">
+                    <!-- <p class="labelcls">{label.popupmsg} </p> -->
+                </div>
+                <div class="popup-actions">
+                    <button class="slds-button slds-button_brand button" onclick={handleProceed}>{label.Proceed}</button>
+                    <button class="slds-button slds-button_neutral"
+                    onclick={handleCancelExternal}>{label.cancel}</button>
+                </div>
+            </section>
+        </div>
+    </template>
+
+    <!-- Delete Confirmation Popup -->
+    <template if:true={deleteConfirmation}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+            class="slds-modal slds-fade-in-open slds-modal_medium">
+            <div class="slds-modal__container">
+                <div class="slds-modal__content cnf-popup">
+                    <div>
+                        <div class="cnf-headercls">
+                            <div class="cnf-headercls-txt">{label.deleteConfirmation}</div>
+                            <div>
+                                <lightning-icon icon-name="utility:close" size="small" alternative-text="close"
+                                    class="closeiconclick" title="close" onclick={handleClosePopup}>
+                                </lightning-icon>
+                            </div>
+                        </div>
+                        <div class="cnf-headercls-body">
+                            {label.deleteCustomizated}
+                        </div>
+                        <div class="cnf-headercls-bold">
+                            {currentItemName}
+                        </div>
+                    </div>
+                    <div class="cnf-popup-footer">
+                        <div class="dr-form_btnGroup_bottom slds-float_right">
+                            <lightning-button role="button" class="lt-button" variant="base" label="Delete"
+                                title="Delete" onclick={handleDeleteSavedItem}>
+                            </lightning-button>
+                            <lightning-button role="button" class="lt-button cancel" variant="base" label="Cancel"
+                                title="Cancel" onclick={handleClosePopup}>
+                            </lightning-button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+    <!-- Delete Confirmation Popup -->
+
+    <div if:true={showSpinner}>
+        <c-m-s-d_-c-o-r-e_-h-e-q_-spinner></c-m-s-d_-c-o-r-e_-h-e-q_-spinner>
+    </div>
+</template>

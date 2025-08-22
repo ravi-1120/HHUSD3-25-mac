@@ -1,0 +1,36 @@
+<template>
+    <div class="container slds-grid slds-wrap">
+        <template for:each={configurations} for:item="config">
+            <div key={config.id} class="resource-types slds-col slds-large-size_2-of-4 slds-medium-size_1-of-2 slds-small-size_1-of-1">
+                <div class="resource">
+                    <div class="icon">
+                        <img src={config.imagelink}>
+                    </div>
+                    <div class="description">
+                         <template if:true={config.isNotMirSearch}>
+                            <a class="title" data-name={config.MSD_Core_MHEE_Explore_header__c} onclick={handleViewresource}>{config.Resource_Type_Explore_Header__c}</a>
+                        </template>
+                        <template if:false={config.isNotMirSearch}>
+                            <a class="title" data-name={config.MSD_Core_MHEE_Explore_header__c} onclick={navigateToMirSearch} onmouseover={handleMouseOver} onmouseout={handleMouseOut}>
+                                Medical information
+                                <img class="arrow" src={arrowiconimage} alt="Arrow Icon">
+                                <img class="arrow hover hidden" src={arrowhovericonimage} alt="Arrow Hover Icon">
+                            </a>
+                        </template>
+                        <div class="details">{config.MSD_Core_MHEE_Detailed_Description__c}</div>
+                    </div>
+                </div>
+            </div> 
+        </template>
+    </div>
+    <!-- <div class="recently-added-container">  
+        <div class="headcls">
+            <div class="headmatr">
+                {recentleyAdded}
+            </div>
+            <div>
+                <c-m-s-d_-c-o-r-e_-m-h-e-e_-recently_-added_-generic></c-m-s-d_-c-o-r-e_-m-h-e-e_-recently_-added_-generic>
+            </div>
+        </div>  
+    </div> -->
+</template>

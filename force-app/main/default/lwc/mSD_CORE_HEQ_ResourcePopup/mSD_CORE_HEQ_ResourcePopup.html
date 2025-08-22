@@ -1,0 +1,231 @@
+<template>
+    <!-- Resource Selection Popup -->
+    <template if:true={showResourcePopup}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Model Dialog"
+            class="slds-modal slds-fade-in-open slds-modal_medium">
+            <div class="slds-modal__container filter-modal">
+                <div class="slds-modal__content mainmodel-print">
+                    <div class="model-popup">
+                        <template if:false={mobilescreen}>
+                            <div class="filter-header">
+                                <div class="filter-header-txt">Select your items</div>
+                                <div class="close-icon">
+                                    <lightning-icon role="button" icon-name="utility:close" size="small" alternative-text="close"
+                                        class="closeiconclick" title="close" onclick={closeModal} aria-label="Close" onkeydown={closeModal} tabindex="0">
+                                    </lightning-icon>
+                                </div>
+                            </div>
+                            <div class="print-bd">
+                                <div class="resource-selection-wrapper">
+                                    <div class="filter-screen">
+                                        <!-- <c-m-s-d_-c-o-r-e_-h-e-q_-search-category
+                                            onselectedcategories={handleSelectedCategories}
+                                            oncategoriesid={handlecategoriesid}
+                                            onexpandcollapssidebar={handleExpandCollapsSidebar}
+                                            onselectedfiltersupdate={handleSelectedFilters}
+                                            oncategoriesupdate={handleCategoriesUpdate}
+                                            oncheckboxchange={handleCheckboxChange}>
+                                        </c-m-s-d_-c-o-r-e_-h-e-q_-search-category> -->
+                                        <c-m-s-d_-c-o-r-e_-h-e-q_-search-category onselectedcategories={handleSelectedCategories}
+                                            oncategoriesid={handlecategoriesid} ongetsavedsearch={handleSavedSearch}
+                                            onexpandcollapssidebar={handleExpandCollapsSidebar} onselectedfiltersupdate={handleSelectedFilters}
+                                            oncategoriesupdate={handleCategoriesUpdate} oncheckboxchange={handleCheckboxChange}
+                                            onclearcategories={handleClearCategories} onclosecategorymodel={handleSearchCategory}
+                                            ongetkeywordvalue={handlegetkeyword} foldercount={foldercount} onexpirednewwithin={getexpirednewwithin}>
+                                        </c-m-s-d_-c-o-r-e_-h-e-q_-search-category>
+                                    </div>
+                                    <div class="resource-selection">
+                                        <div class="slds-var-m-bottom_medium mainDivCls" if:true={isShowClearAll}>
+                                            <div role="button" class="clearallcls" onclick={handleclearall} onkeydown={handleclearall} aria-label={label.clearall}>
+                                                {label.clearall}
+                                            </div>
+                                            <div class="catagoriesCls">
+                                                <template for:each={categoryNameAndIdMap} for:item="filter">
+                                                    <span class="filterCls" key={filter}>{filter.name}
+                                                        <svg role="button" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"
+                                                            fill="none" onclick={closeFilter} onkeydown={closeFilter} data-filter={filter.name} data-id={filter.idValue} 
+                                                            data-keywordid={filter.keywordidValue}
+                                                            data-iskeyword={filter.keyword} aria-label="Close">
+                                                            <path
+                                                                d="M10.7096 5.54323C10.7096 5.47448 10.6534 5.41823 10.5846 5.41823L9.55337 5.42292L8.00025 7.27448L6.44869 5.42448L5.41588 5.4198C5.34713 5.4198 5.29088 5.47448 5.29088 5.5448C5.29088 5.57448 5.30182 5.60261 5.32057 5.62605L7.35338 8.04792L5.32057 10.4682C5.30169 10.4911 5.29121 10.5198 5.29088 10.5495C5.29088 10.6182 5.34713 10.6745 5.41588 10.6745L6.44869 10.6698L8.00025 8.81823L9.55181 10.6682L10.5831 10.6729C10.6518 10.6729 10.7081 10.6182 10.7081 10.5479C10.7081 10.5182 10.6971 10.4901 10.6784 10.4667L8.64868 8.04636L10.6815 5.62448C10.7002 5.60261 10.7096 5.57292 10.7096 5.54323Z"
+                                                                fill="white" />
+                                                            <path
+                                                                d="M8 1.01562C4.13438 1.01562 1 4.15 1 8.01562C1 11.8813 4.13438 15.0156 8 15.0156C11.8656 15.0156 15 11.8813 15 8.01562C15 4.15 11.8656 1.01562 8 1.01562ZM8 13.8281C4.79063 13.8281 2.1875 11.225 2.1875 8.01562C2.1875 4.80625 4.79063 2.20312 8 2.20312C11.2094 2.20312 13.8125 4.80625 13.8125 8.01562C13.8125 11.225 11.2094 13.8281 8 13.8281Z"
+                                                                fill="white" />
+                                                        </svg>
+                                                    </span>
+                                                </template>
+                                            </div>
+                                            <div class="totalRecords">{resultsText}</div>
+                                        </div>
+                                        
+                                        <div class="slds-grid slds-wrap tileviewcls">
+                                            <template if:true={sections}>
+                                                <template for:each={limitedsections} for:item="section">
+                                                    <template if:true={section.topics}>
+                                                        <template for:each={section.topics} for:item="item">
+                                                            <div class={item.isSelectedTileColor} key={item}>
+                                                                <c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles key={item.id}
+                                                                    item={item} grid-type="grid2" genericview="tile"
+                                                                    menu-options={item.menuOptions} category="Expiring Soon"
+                                                                    calledfromcart = {calledfromcart}
+                                                                    contentdocumentid={item.contentdocumentid}
+                                                                    onshowmenu={handleShowMenu}
+                                                                    onmenuclick={handleMenuClick}
+                                                                    onselectdocument={handleDocumentSelection}>
+                                                                </c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles>
+                                                            </div>
+                                                        </template>
+                                                    </template>
+                                                    <template if:false={section.topics}>
+                                                        <div class="slds-grid slds-grid_align-spread slds-p-horizontal_medium slds-p-vertical_small"
+                                                            key={section}>
+                                                            <div class="cardtitle slds-text-heading_small">
+                                                                {label.noresourcefound}</div>
+                                                        </div>
+                                                    </template>
+                                                </template>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="popup-actions">
+                                <div>{lengthofResourcesSelected} Items selected</div>
+                                <div class="dr-form_btnGroup slds-float_right">
+                                    <!-- <lightning-button role="button" class="lt-button cancel" variant="base"
+                                        label="Cancel" title="Cancel" onclick={closeModal} onkeydown={closeModal} tabindex="0" aria-label="Cancel">
+                                    </lightning-button> -->
+                                    <button role="button" class="slds-button slds-button_neutral lt-button cancel" title="Cancel"
+                                        onclick={closeModal} onkeydown={closeModal} tabindex="0" aria-label="Cancel">Cancel</button>
+                                    <!-- <lightning-button role="button" class="lt-button" variant="base"
+                                        label={submitButton} title={submitButton} onclick={handleShareClick} onkeydown={handleShareClick} aria-label={submitButton} tabindex="0">
+                                    </lightning-button> -->
+                                    <button role="button" class="slds-button slds-button_brand lt-button" title={submitButton}
+                                        onclick={handleShareClick} onkeydown={handleShareClick} aria-label={submitButton} tabindex="0">{submitButton}</button>
+                                </div>
+                            </div>
+                        </template>
+
+                        <template if:true={mobilescreen}>
+                            <div>
+                                <div class="filter-header">
+                                    <div class="filter-header-txt">Select your items</div>
+                                    <div class="close-icon">
+                                        <lightning-icon icon-name="utility:close" size="small" alternative-text="close"
+                                            class="closeiconclick" title="close" onclick={closeModal} onkeydown={closeModal}>
+                                        </lightning-icon>
+                                    </div>
+                                </div>
+                                <div role="button" class="filter" onclick={handleFilterClick} onkeydown={handleFilterClick} aria-label="Filter" tabindex="0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none">
+                                        <path
+                                            d="M20.626 3.60938H3.37128C2.79707 3.60938 2.43847 4.23516 2.72675 4.73438L8.17832 14.2359V19.6406C8.17832 20.0555 8.51113 20.3906 8.92363 20.3906H15.0736C15.4861 20.3906 15.8189 20.0555 15.8189 19.6406V14.2359L21.2728 4.73438C21.5588 4.23516 21.2002 3.60938 20.626 3.60938ZM14.1408 18.7031H9.85644V15.2344H14.1432V18.7031H14.1408ZM14.3658 13.3922L14.1689 13.7344H9.82597L9.6291 13.3922L7.83613 10.2656H16.1611L14.3658 13.3922ZM17.0213 8.76562H6.97597L4.98378 5.29688H19.0135L17.0213 8.76562Z"
+                                            fill="black" fill-opacity="0.45" />
+                                    </svg> Filter
+                                </div>
+
+                                <div class="generic-tile-class">
+                                    <template if:true={sections}>
+                                        <template for:each={sections} for:item="section">
+                                            <template if:true={section.topics}>
+                                                <template for:each={section.topics} for:item="item">
+                                                    <div class={item.isSelectedTileColor} key={item}>
+                                                        <c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles key={item.id}
+                                                            item={item} grid-type="grid2" genericview="tile"
+                                                            menu-options={item.menuOptions} category="Expiring Soon"
+                                                            calledfromcart = {calledfromcart}
+                                                            contentdocumentid={item.contentdocumentid}
+                                                            onshowmenu={handleShowMenu} onmenuclick={handleMenuClick}
+                                                            onselectdocument={handleDocumentSelection}>
+                                                        </c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles>
+                                                    </div>
+                                                </template>
+                                            </template>
+                                            <template if:false={section.topics}>
+                                                <div class="slds-grid slds-grid_align-spread slds-p-horizontal_medium slds-p-vertical_small"
+                                                    key={section}>
+                                                    <div class="cardtitle slds-text-heading_small">No resources
+                                                        found matching your
+                                                        criteria. Please try with
+                                                        different keywords</div>
+                                                </div>
+                                            </template>
+                                        </template>
+                                    </template>
+                                </div>
+
+                                <div class="popup-actions-mbl">
+                                    <div>{lengthofResourcesSelected} Items selected</div>
+                                    <div class="dr-form_btnGroup slds-float_right">
+                                        <lightning-button role="button" class="lt-button" variant="base"
+                                            label={submitButton} title={submitButton} onclick={handleShareClick} onkeydown={handleShareClick} tabindex="0">
+                                        </lightning-button>
+                                    </div>
+                                </div>
+                            </div>
+                            <template if:true={isFilterVisible}>
+                                <div role="button" class="floatbutton" onclick={handleSearchCategory} onkeydown={handleSearchCategory} aria-label="Filter" tabindex="0">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M20.6269 3.60938H3.37226C2.79804 3.60938 2.43945 4.23516 2.72773 4.73438L8.17929 14.2359V19.6406C8.17929 20.0555 8.5121 20.3906 8.92461 20.3906H15.0746C15.4871 20.3906 15.8199 20.0555 15.8199 19.6406V14.2359L21.2738 4.73438C21.5598 4.23516 21.2012 3.60938 20.6269 3.60938ZM14.1418 18.7031H9.85742V15.2344H14.1441V18.7031H14.1418ZM14.3668 13.3922L14.1699 13.7344H9.82695L9.63007 13.3922L7.8371 10.2656H16.1621L14.3668 13.3922ZM17.0223 8.76562H6.97695L4.98476 5.29688H19.0144L17.0223 8.76562Z"
+                                            fill="black" fill-opacity="0.45" />
+                                    </svg>
+                                </div>
+                                <div class="mobilecategory">
+                                    <section role="dialog" tabindex="-1" aria-modal="true"
+                                        aria-labelledby="modal-heading-01" aria-label="Model Dialog"
+                                        class="slds-modal slds-fade-in-open slds-modal_medium">
+                                        <div class="slds-modal__container filter-modal">
+                                            <div class="slds-modal__content mainmodel-print">
+                                                <div>
+                                                    <div class="filter-header">
+                                                        <div class="filter-header-txt" onclick={handleSearchCategory}>
+                                                            &lt; &nbsp; Select your items</div>
+                                                        <div class="close-icon">
+                                                            <lightning-icon icon-name="utility:close" size="small"
+                                                                alternative-text="close" class="closeiconclick"
+                                                                title="close" onclick={handleSearchCategory}>
+                                                            </lightning-icon>
+                                                        </div>
+                                                    </div>
+                                                    <div class="print-bd">
+                                                        <c-m-s-d_-c-o-r-e_-h-e-q_-search-category ongetsavedsearch={handleSavedSearch}
+                                                            onselectedcategories={handleSelectedCategories}
+                                                            oncategoriesid={handlecategoriesid}
+                                                            onexpandcollapssidebar={handleExpandCollapsSidebar}
+                                                            onselectedfiltersupdate={handleSelectedFilters}
+                                                            oncategoriesupdate={handleCategoriesUpdate}
+                                                            oncheckboxchange={handleCheckboxChange}
+                                                            ongetkeywordvalue={handlegetkeyword}
+                                                            onclearcategories={handleClearCategories}
+                                                            onclosecategorymodel={handleSearchCategory}
+                                                            foldercount={foldercount} 
+                                                            onexpirednewwithin={getexpirednewwithin}>
+                                                        </c-m-s-d_-c-o-r-e_-h-e-q_-search-category>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </section>
+                                    <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+                                </div>
+                            </template>
+                        </template>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+    <!-- Resource Selection Popup End-->
+
+    <div if:true={showSpinner}>
+        <c-m-s-d_-c-o-r-e_-h-e-q_-spinner></c-m-s-d_-c-o-r-e_-h-e-q_-spinner>
+    </div>
+</template>

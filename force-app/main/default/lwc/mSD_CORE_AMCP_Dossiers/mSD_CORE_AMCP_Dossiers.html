@@ -1,0 +1,72 @@
+<template>
+    <div>
+        <div>
+            <div>
+                <div class="bannercls">
+                    <img src={bannerimg}>
+                </div>
+            </div>
+            <div class="container position_cls">
+                <div class="boxshadow_cls">
+                    <div class="slds-size_12-of-12 mobDiv">
+                        <div class="scrolldiv">
+                            <div class="breadcrumbs">
+                                <div class="containe">
+                                    <div class="breadcrumb-container">
+                                        <div class="breadcrumbs-content">
+                                            <a href={siteNames.Dashboard} onclick={handleNavigateDashboard} class="dashboard-underline dashboard-underline-prop">
+                                                {dashboard}
+                                            </a>
+                                            <div class="breadcrumb-separator">/</div>
+                                            <a onclick={handleNavigateAllResources} class="dashboard-underline resource-catalog-prop">
+                                                {resourceCatalog}
+                                            </a>
+                                            <a onclick={handleNavigateAllResources} class="dashboard-underline resource-catalog-pro">
+                                                ...
+                                            </a>
+                                            <div class="breadcrumb-separator">/</div>
+                                            <span class="dashboard-allresources dashboard-amcp-prop">
+                                                {amcpdossierstitle}
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <h1 class="header-title">
+                                        {amcpdossierstitle}
+                                    </h1>
+                                    <p class="header-desc">
+                                        {amcpheaderdescription}
+                                    </p>
+
+                                    <div class="pipeline-expanded">
+                                        <div class="icon-wrapper">
+                                            <img class="icon" src={dossiersInfoImg} />
+                                        </div>
+                                        <div class="frame-153">
+                                            <div class="dossiers-are-being-provided-in-response-to-an-unsolicited-request-this-formulary-submission-dossier-contains-up-to-date-information-as-of-the-date-included-in-the-dossier">
+                                                {mheeDossiersInfo}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="info-expanded">
+                                        <span class="span">
+                                            <!-- {mheeDossiersAdditionalInfo} <span class="number">{mheeDossiersContactNumber}</span> <a href="tel:{mheeDossiersContactNumber}" class="number">{mheeDossiersContactNumber}</a> -->
+                                            {mheeDossiersAdditionalInfo}  <a href="tel:{mheeDossiersContactNumber}" class="number">{mheeDossiersContactNumber}</a>
+                                        </span>
+                                    </div>
+
+                                    <div class="line-7"></div>
+
+                                    <div>
+                                        <c-m-s-d_-c-o-r-e_-a-m-c-p_-all_-dossiers></c-m-s-d_-c-o-r-e_-a-m-c-p_-all_-dossiers>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

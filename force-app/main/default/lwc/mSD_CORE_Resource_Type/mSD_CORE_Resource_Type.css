@@ -1,0 +1,418 @@
+.container {
+    max-width: 1127px;
+    /* padding: 40px; */
+    padding: 40px 16px 40px 40px;
+    row-gap: 40px;
+    column-gap: 24px;
+    background: linear-gradient(94deg, #3A379F -0.01%, #514DDB 113.98%);
+    align-items: inherit;
+
+}
+.resource-types {
+    width: 31% !important;
+}
+.header {
+    color: white;
+    font-size: 24px;
+    font-family: Invention;
+    font-weight: 700;
+    line-height: 36px;
+    word-wrap: break-word;
+}
+
+.resource {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 16px;
+    max-width: 500px;
+    height: auto;
+    /* padding: 14px; */
+}
+
+.icon {
+    width: 32px;
+    height: 32px;
+    position: relative;
+}
+
+.icon-background {
+    width: 30px;
+    height: 32px;
+    position: absolute;
+    background: white;
+}
+
+.description {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 8px;
+    align-self: stretch;
+}
+
+.description-div {
+    width: 196px;
+    height: 27px;
+}
+
+.title {
+    color: white !important;
+    font-size: 18px;
+    font-family: Invention;
+    font-weight: 700;
+    text-decoration: underline !important;
+    line-height: 27px;
+    word-wrap: break-word;
+}
+
+.title:hover {
+    color: #C3C1F5 !important;
+	text-decoration: none !important;
+}
+
+.details {
+    color: #FFF;
+    font-size: 16px;
+    font-family: Invention;
+    font-weight: 400;
+    word-wrap: break-word;
+}
+
+.arrow {
+    position: relative;
+    justify-content: center;
+    align-items: center;
+	padding-left: 8px;
+	text-decoration: none !important;
+}
+
+.arrow.hover {
+    color: #C3C1F5 !important;
+	text-decoration: none !important;
+}
+.hidden {
+    display: none;
+}
+
+.headcls{
+    display: flex;
+    max-width: 1127px;
+    margin-top: 40px !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch !important;
+    gap: 40px;
+    /*border-radius: 10px;*/
+    background: #FFF;
+    /*margin-bottom: 24px;
+     box-shadow: 0px 2px 2px 0px rgba(0, 0, 0, 0.20); 
+	box-shadow: 0px 2px 10px 2px rgba(0, 0, 0, 0.20);*/
+    margin: auto;
+}
+.headmatr{
+	font-size: 24px;
+    font-family: Invention;
+    font-weight: 700;
+    line-height: 36px;
+    word-wrap: break-word;
+    align-self: flex-start;
+    padding: 0px 40px;
+    height: 36px;
+    max-width: 1127px;
+}
+.titlecls{
+	color: var(--Primary-Atlernative-Primary-Dark, #3A379F);
+	font-feature-settings: 'liga' off, 'clig' off;
+	font-family: Invention;
+	font-size: 19.584px;
+	font-style: normal;
+	font-weight: 700;
+	line-height: 29.376px; /* 150% */
+}
+.tabcls{
+	display: flex;
+    gap: 16px;
+    /* margin: 0px 40px 0px 40px; */
+    max-width: 1127px;
+    margin: auto;
+    padding-left: 40px;
+    padding-right: 40px;
+}
+.desccls{
+	color: var(--Primary-Atlernative-Primary-Dark, #3A379F);
+	font-feature-settings: 'liga' off, 'clig' off;
+	font-family: Invention;
+	font-size: 15.667px;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 23.501px; /* 150% */
+}
+.contentcls{
+	color: #05215B;
+	text-align: center;
+	font-feature-settings: 'liga' off, 'clig' off;
+	/* Button/Button */
+	font-family: Invention;
+	font-size: 14px;
+	font-style: normal;
+	font-weight: 700;
+	line-height: 18px; /* 128.571% */
+	letter-spacing: 0.862px;
+	border-radius: var(--borderRadius, 4px);
+    background: #D4DDFC;
+	padding: 2px 8px 2px 8px;
+}
+.tabsubcls{
+	display: flex;
+    padding: 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    border-radius: 10px;
+    border: 1px solid var(--Primary-Atlernative-Primary, #5450E4);
+    background: #FFF;
+    width: 338px;
+    height: 156px;  
+}
+.tabsubcls:hover {
+	background: #F6F6FE;
+}
+.buttoncls{
+	display: flex;
+	padding: 7px 16px;
+	justify-content: center;
+	align-items: center;
+	gap: 16px;
+	border-radius: 5px;
+	background: var(--Primary-Atlernative-Primary, #5450E4);
+	border: none;
+}
+.buttontext{
+	color: var(--Neutral-White, #FFF);
+	text-align: center;
+	font-feature-settings: 'liga' off, 'clig' off;
+	/* Button/Button */
+	font-family: Invention;
+	font-size: 14px;
+	font-style: normal;
+	font-weight: 700;
+	line-height: 18px; /* 128.571% */
+	letter-spacing: 0.862px;
+}
+.emptystate button:hover {
+  background-color: #5450E4;
+  /* color: white; */
+}
+
+.emptystate button:hover .btncls{
+  /* background-color: #5450E4; */
+  color: white;
+}
+
+.emptystate {
+    display: flex;
+    flex-direction: column;
+    /* padding: 16px; */
+}
+
+.emptystate p{
+    font-family: 'Invention';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: center;
+    color: #757575;
+    margin: auto;
+}
+
+.emptystate button {
+    margin: auto;
+    /* margin-top: 16px; */
+    padding: 11px 16px;
+    border: 2px solid #5450E4;
+    border-radius: 5px;
+    background: white;
+}
+.emptystate button span {
+    font-family: 'Invention';
+    font-style: normal;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: 0.861539px;
+    color: #5450E4;
+}
+.arrowcls{
+    margin-top: 1px;
+    margin-left: 16px;
+    width: 16px;
+    height: 16px;
+    font-size: 21px !important;
+    font-weight: 700 !important;
+}
+
+/*
+.arrow:hover {
+    transform: rotate(-45deg);
+	text-decoration: none !important;
+}
+
+.arrow.default {
+    display: inline;
+}
+
+.arrow.hover {
+    display: none;
+    transform: rotate(45deg);
+}
+
+.hovered .arrow.default {
+    display: none;
+}
+
+.hovered .arrow.hover {
+    display: inline;
+}
+*/
+/* Responsive Design */
+@media only screen and (min-width: 1300px) and (max-width: 1366px) {
+    .slds-modal__content {
+        overflow-y: auto;
+        max-height: unset;
+        scroll-behavior: auto;
+        height: 30rem !important;
+    }
+}
+
+@media only screen and (min-width: 1024px) and (max-width: 1300px) {
+    .slds-modal__content {
+        overflow-y: auto;
+        max-height: unset;
+        scroll-behavior: auto;
+        height: 26rem !important;
+    }
+}
+
+@media only screen and (max-width: 767px) {
+    .container {
+        width: auto;
+        height: 100%;
+        padding: 40px 24px 0px 24px;
+        background: linear-gradient(94deg, #3A379F -0.01%, #514DDB 113.98%);
+        gap: 24px;
+        display: block;
+    }
+
+    .header {
+        font-size: 20px;
+        font-style: normal;
+        line-height: 30px;
+    }
+
+    .resource-types {
+        align-self: stretch;
+        display: contents;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 24px;
+        height: auto;
+    }
+
+    .resource {
+        width: auto;
+        align-items: center;
+        gap: 24px;
+        align-self: stretch;
+    }
+
+    .icon {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        align-self: stretch;
+    }
+
+    .title {
+        font-size: 18px;
+        text-decoration: underline !important;
+        line-height: 24px;
+    }
+
+    .details {
+        color: #FFF;
+        font-size: 16px;
+        word-wrap: break-word;
+        line-height: 21px;
+        font-feature-settings: 'clig' off, 'liga' off;
+        height: auto;
+        width: auto;
+    }
+
+    .headcls{
+		display: block;
+        width: auto;
+        margin: auto;
+	}
+	.emptystate button {
+		margin: auto;
+		justify-content: center;
+	}
+	.tabcls{
+		display: block;
+		margin-bottom: 16px;
+        width: auto;
+        margin: auto;
+        padding-left: 24px;
+        padding-right: 24px;
+	}
+	.tabsubcls{
+		margin-bottom: 16px;
+        width: auto;
+        height: 137px;
+        padding: 16px;
+	}
+	.headmatr{
+		font-size: 20px;
+		margin-bottom: 16px;
+        padding: 0px 24px;
+        height: 36px;
+        width: auto;
+	}
+	.btnwdth{
+		width: 100%;
+	}
+	.buttoncls{
+		width: 100%;
+	}
+
+    .titlecls{
+        font-size: 18px;
+        font-family: Invention;
+        font-weight: 700;
+        line-height: 27px;
+        word-wrap: break-word;
+    }
+
+    .description {
+        gap: 8px;
+        width: auto;
+        height: auto !important;
+    }
+
+    .resource {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 16px;
+        height: auto;
+        padding-bottom: 40px;
+    }
+}

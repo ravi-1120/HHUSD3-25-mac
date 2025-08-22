@@ -1,0 +1,78 @@
+<template>
+    <div>
+        <div class="pbanner">
+            <img class="pbanner_img" src={bannerLogo}>
+        </div>
+        <div class="container">
+            <div class="left-panel">
+                <div class="img-container deskimage">
+                    <img src={Welcomelogo} />
+                </div>
+                <div class="img-container mobimage">
+                    <img src={Loginnewmoblogo} />
+                </div>
+                <div class="learnmore learnmob">
+                    <p class="learnhead">
+                        {learnMore}
+                    </p>
+                    <p class="learnmatr">
+                        {learnMoreDesc}
+                        <br/> 
+                        <br/>
+                        <a href="javascript:void(0);" onclick={learnmoreClick}><u>{learnMore}</u></a>&nbsp;{learnMoreDescription}
+                    </p>
+                </div>
+            </div>
+            <div class="right-panel">
+                <div>
+                    <p class="welcls">
+                        {login}
+                    </p>
+                    <p class="welclsmatr">
+                        {welcome1}
+                    </p>
+                    <div class="field-box">
+                        <label class={emaillabelclass} if:true={showEmailLabel}>{email}</label>
+                        <input type="email" value={emailinp} onkeyup={handleChange} onchange={handleChange} placeholder={email} class={emailclass} onclick={emailclick} />
+                    </div>
+
+                    <div class="field-box">
+                        <label class={passwordlabelclass} if:true={showPasswordLabel}>{passwordPlaceHolder}</label>
+                        <input type={inputType} value={password} onkeyup={handlepasword} onchange={handlepasword} placeholder={passwordPlaceHolder} class={passwordclass} onclick={passwordclick}/>
+                        <div class="eye-icon" onclick={togglePasswordVisibility}>
+                            <lightning-icon class="eyeclass" icon-name={eyeIcon} alternative-text="Toggle Password Visibility"></lightning-icon>
+                        </div>   
+                    </div>
+                    <div class="chkdivcls">
+                        <lightning-input type="checkbox" label={rememberMe} checked={subscribe} onchange={handleCheckboxChange} class="checkclass" ></lightning-input>
+                    </div>
+                    <div if:true={iserror} class="warndiv">
+                        <p class="warnmtr">
+                            {passwrodError}
+                        </p>
+                    </div>
+                    <button class="loginbtn" data-name="loginbtn" onclick={handlelogin}>
+                            {login}
+                    </button>
+                    <div class="hyperlink">
+                        <p class="fgtquestionClas"><a href="javascript:void(0);" onclick={forgotpasswordClick} class="frgcls"><u>{forgotPassword}</u></a>{questionmark}</p>
+                    </div>
+                    <div class="hyperlinkDontHaveAccount">
+                        <p class="linktext">{didntHaveAccount}&nbsp;<a href="javascript:void(0);" onclick={signupClick} class="signupcls">{signup}</a>{period}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="learnmore learnmob1">
+                <p class="learnhead">
+                    {learnMore}
+                </p>
+                <p class="learnmatr">
+                    {learnMoreDesc}
+                    <br/> 
+                    <br/>
+                    <a href="javascript:void(0);" onclick={learnmoreClick}><u>{learnMore}</u></a>&nbsp;{learnMoreDescription}
+                </p>
+            </div>
+        </div>
+    </div>
+</template>

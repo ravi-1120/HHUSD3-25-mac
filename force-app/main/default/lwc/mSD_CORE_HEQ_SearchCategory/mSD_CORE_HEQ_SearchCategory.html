@@ -1,0 +1,243 @@
+<template>
+    <div class="container">
+        <div if:true={isSidebar}>
+            <div class="headerdivcls">
+                <div class="slds-grid slds-grid_align-spread headertxt">
+                    <div class="filtertxtcls">
+                        {label.Filter}
+                    </div>
+                    <div role="button" class="doublelefticoncls" onclick={closesidebar} onkeydown={closesidebarevt} tabindex="0" aria-label="Collapse">
+                        <img src={lefticon} alt="Collapse">
+                    </div>
+                </div>
+                <div>
+                    <div class="search-box">
+                        <div title={label.keywordsearch} class="search-container">
+                            <input type="search" value={searchKey} onkeyup={handlesearch} variant="label-hidden"
+                                placeholder={label.keywordsearch} title={label.keywordsearch} name={label.keywordsearch} role="search" aria-label={label.keywordsearch} class="custom-search-input" tabindex="0"/>
+                            <div role="button" class="search-icon-container" onclick={searchKeyword} onkeydown={searchKeyword} tabindex="0" aria-label="Search">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25"
+                                    fill="none">
+                                    <path
+                                        d="M21.3187 20.5273L15.232 14.4406C16.1766 13.2195 16.6875 11.7266 16.6875 10.1562C16.6875 8.27656 15.9539 6.51406 14.6273 5.18516C13.3008 3.85625 11.5336 3.125 9.65625 3.125C7.77891 3.125 6.01172 3.85859 4.68516 5.18516C3.35625 6.51172 2.625 8.27656 2.625 10.1562C2.625 12.0336 3.35859 13.8008 4.68516 15.1273C6.01172 16.4562 7.77656 17.1875 9.65625 17.1875C11.2266 17.1875 12.7172 16.6766 13.9383 15.7344L20.025 21.8187C20.0428 21.8366 20.064 21.8508 20.0874 21.8604C20.1107 21.8701 20.1357 21.8751 20.1609 21.8751C20.1862 21.8751 20.2112 21.8701 20.2345 21.8604C20.2578 21.8508 20.279 21.8366 20.2969 21.8187L21.3187 20.7992C21.3366 20.7814 21.3508 20.7602 21.3604 20.7369C21.3701 20.7135 21.3751 20.6885 21.3751 20.6633C21.3751 20.638 21.3701 20.613 21.3604 20.5897C21.3508 20.5664 21.3366 20.5452 21.3187 20.5273ZM13.3688 13.8688C12.375 14.8602 11.0578 15.4062 9.65625 15.4062C8.25469 15.4062 6.9375 14.8602 5.94375 13.8688C4.95234 12.875 4.40625 11.5578 4.40625 10.1562C4.40625 8.75469 4.95234 7.43516 5.94375 6.44375C6.9375 5.45234 8.25469 4.90625 9.65625 4.90625C11.0578 4.90625 12.3773 5.45 13.3688 6.44375C14.3602 7.4375 14.9062 8.75469 14.9062 10.1562C14.9062 11.5578 14.3602 12.8773 13.3688 13.8688Z"
+                                        fill="#555555" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="buttonmain">
+                    <div class="buttonsubcls">
+                        <button class="slds-button buttoncls1 slds-button_neutral" title={label.SaveSearch} label={label.SaveSearch}
+                            onclick={openSaveSearchModal} disabled={isSaveSearchDisabled}>{label.SaveSearch}</button>
+                    </div>
+                    <div class="buttonsubcls">
+                        <button class="slds-button buttoncls2 slds-button_neutral" title={label.ViewSaved} label={label.ViewSaved}
+                            onclick={openViewSavedModal}>{label.ViewSaved}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="categorycontainer">
+                <div if:true={searchCategory}>
+                    <template for:each={searchCategory} for:item="category">
+                        <div key={category.id}>
+                            <div role="button" class={category.selectedcategorycls} data-id={category.id} onclick={toggleSection} onkeydown={toggleSectionevt} tabindex="0">
+                                <div class="categorycls">
+                                    <span class="categoryname">{category.name}</span>
+                                </div>
+                                <div class="iconToggle">
+                                    <lightning-icon icon-name={category.iconName} alternative-text="Toggle"
+                                        size="x-small"></lightning-icon>
+                                </div>
+                            </div>
+                            <template if:true={category.isOpen}>
+                                <div class="childcategorypadding">
+                                    <template if:false={category.isExpireNewWithin}>
+                                        <template for:each={category.childCategories} for:item="childCategory">
+                                            <div key={childCategory.id}>
+                                                <c-m-s-d_-c-o-r-e_-h-e-q_-child-category category={childCategory} is-dots-spinner={isDotsSpinner}
+                                                    onpasscategoryid={handlecategory} onhandlecheck={handlegetcheck}>
+                                                </c-m-s-d_-c-o-r-e_-h-e-q_-child-category>
+                                            </div>
+                                        </template>
+                                    </template>
+                                </div>
+                                <template if:true={category.isExpireNewWithin}>
+                                    <div class="expiredwithincls">
+                                        {category.name}
+                                        <lightning-input type="number" variant="label-hidden" 
+                                            onchange={handleChange}
+                                            data-id={category.name} title="Expire New Within"
+                                            pattern="^[0-9]*$"
+                                            message-when-pattern-mismatch="Please enter only numeric value"
+                                            value={category.expireValue}>
+                                        </lightning-input>
+                                        Days(s)
+                                    </div>
+                                </template>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </div>
+            <div class="bottombuttoncls">
+                <button class="slds-button slds-button_neutral" title={label.clearall} type="button" onclick={handleClearClick} disabled={isSaveSearchDisabled}>
+                    {label.clearall}</button>
+                <button class="slds-button slds-button_brand" type="button" title={label.submit}
+                    onclick={handleSubmit}>{label.submit}</button>
+            </div>
+        </div>
+        <div class="righticoncls" if:false={isSidebar}>
+            <div role="button" class="doublerighticoncls" onclick={opensidebar} onkeydown={opensidebarevt} tabindex="0" aria-label="Expand">
+                <img src={righticon} alt="Expand">
+            </div>
+        </div>
+
+        <!-- Spinner -->
+        <div if:true={showSpinner}>
+            <div class="spinner-overlay">
+                <div id="spinner" class="slds-spinner_container slds-is-relative">
+                    <div role="status" class="slds-spinner slds-spinner--large slds-spinner--brand">
+                        <div class="slds-spinner__dot-a"></div>
+                        <div class="slds-spinner__dot-b"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for saving search -->
+    <template class="slds-backdrop slds-backdrop_open backgroundCls" if:true={isSaveModalOpen}>
+        <section role="dialog" tabindex="-1" class="popup" aria-labelledby="saveSearchDialogTitle">
+            <div class="header">
+                <div id="saveSearchDialogTitle" class="popup-header">{label.SaveSearch}</div>
+                <lightning-icon class="closeicon" icon-name="utility:close" alternative-text="close" title={label.Close}
+                    onclick={closeSaveModal} onkeydown={closeSaveModalEvt} size="small" tabindex="0"></lightning-icon>
+                <span class="slds-assistive-text">{label.Close}</span>
+            </div>
+
+            <div class="labelgap">
+                <!-- <p class="labelcls">{label.EnterNewName} </p> -->
+                <input class="inputbox" label={label.NewName} aria-label={label.NewName} placeholder="Enter name" placevalue={searchName}
+                    oninput={handleNameChange}>
+            </div>
+            <template if:true={errorMessage}>
+                <div class="slds-text-color_error">
+                    {errorMessage}
+                </div>
+            </template>
+            <div class="popup-actions">
+                <div>
+                    <button class="slds-button slds-button_neutral button"
+                        onclick={closeSaveModal}>{label.cancel}</button>
+                </div>
+                <div>
+                    <button class="slds-button slds-button_brand button" disabled={isSaveButtonDisabled}
+                        onclick={handleSaveSearch}>{label.Save}</button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open backgroundCls"></div>
+    </template>
+
+
+
+    <!-- Modal for viewing saved searches -->
+    <template if:true={isViewSavedModalOpen}>
+        <section role="dialog" tabindex="-1" class="viewpopup slds-backdrop slds-backdrop_open" aria-labelledby="viewsaveSearchDialogTitle">
+            <div class="header">
+                <div id="viewsaveSearchDialogTitle" class="popup-header">{label.SavedSearch}</div>
+                <lightning-icon class="closeicon" icon-name="utility:close" alternative-text="close" title={label.Close}
+                    onclick={closeViewSavedModal} onkeydown={closeViewSavedModalevt} size="small" tabindex="0"></lightning-icon>
+                <span class="slds-assistive-text">{label.Close}</span>
+            </div>
+
+            <div class="slds-p-around_medium viewlayout">
+                <template if:true={savedSearches.length}>
+                    <template for:each={savedSearches} for:item="savedSearch">
+                        <div key={savedSearch.Id} class="saved-search-item">
+                            <a href="javascript:void(0);" class="saved-search-name" data-id={savedSearch.Id}
+                                onclick={handleViewSavedSearch}>
+                                {savedSearch.MSD_CORE_Search_Name__c}
+                            </a>
+                            <div class="icon-buttons">
+                                <button title="Edit" data-id={savedSearch.Id} class="icon-button"
+                                    onclick={handleRenameSavedSearch} aria-label="Edit">
+                                    <img src={editIcon} alt="Edit Icon">
+                                </button>
+                                <button title="Delete" data-id={savedSearch.Id} class="icon-button"
+                                    onclick={handleDeleteSavedSearch} aria-label="Delete">
+                                    <img src={deleteIcon} alt="Delete Icon">
+                                </button>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+                <template if:false={savedSearches.length}>
+                    <p>{label.noresultfound}</p>
+                </template>
+            </div>
+            <div class="popup-actions">
+                <button class="slds-button slds-button_neutral cancelbutton"
+                    onclick={closeViewSavedModal}>{label.closeButton}</button>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Rename Saved Search Modal -->
+    <template class="slds-backdrop slds-backdrop_open" if:true={isRenameModalOpen}>
+        <section role="dialog" tabindex="-1" class="popup" aria-labelledby="renamesaveSearchDialogTitle">
+            <div class="header">
+                <div id="renamesaveSearchDialogTitle" class="popup-header">{label.Rename}</div>
+                <lightning-icon class="closeicon closeiconrename" icon-name="utility:close" alternative-text="close"
+                    title={label.Close} onclick={closeRenameModal} onkeydown={closeRenameModalevt} size="small"></lightning-icon>
+                <span class="slds-assistive-text">{label.Close}</span>
+            </div>
+
+            <div class="labelgap">
+                <!-- <p class="labelcls">{label.editName}</p> -->
+                <input class="inputbox" label={label.editName} aria-label={label.editName}  value={newSearchName} oninput={handleNewNameChange}>
+            </div>
+            <template if:true={errorMessage}>
+                <div class="slds-text-color_error errorMSG">
+                    {errorMessage}
+                </div>
+            </template>
+            <div class="popup-actions">
+                <button class="slds-button slds-button_neutral button"
+                    onclick={closeRenameModal}>{label.cancel}</button>
+                <button class="slds-button slds-button_brand button" onclick={saveNewName}
+                    disabled={isSaveButtonDisabled}>{label.Save}</button>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Delete Confirmation Modal -->
+    <template class="slds-backdrop slds-backdrop_open" if:true={isDeleteModalOpen}>
+        <section role="dialog" tabindex="-1" class="deletepopup" aria-labelledby="deleteconfirmationDialogTitle">
+            <div class="header">
+                <div id="deleteconfirmationDialogTitle" class="popup-header">{label.ConfirmDelete}</div>
+                <lightning-icon class="closeicon" icon-name="utility:close" alternative-text="close" title={label.Close}
+                    onclick={closeDeleteModal} onkeydown={closeDeleteModalevt} size="small"></lightning-icon>
+                <span class="slds-assistive-text">{label.Close}</span>
+            </div>
+
+            <div class="labelgap">
+                <p class="deletelabelcls">{label.warningmsg1} </p>
+            </div>
+            <div class="deletepopup-actions">
+                <button class="slds-button slds-button_brand button" onclick={confirmDelete}>Delete</button>
+                <button class="slds-button slds-button_neutral button"
+                    onclick={closeDeleteModal}>{label.cancel}</button>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <template if:true={filter}>
+        <c-m-s-d_-c-o-r-e_-h-e-q_-all-resource selected-categories-array={selectedCategoriesArray}>
+        </c-m-s-d_-c-o-r-e_-h-e-q_-all-resource>
+    </template>
+</template>

@@ -1,0 +1,406 @@
+<template>
+    <!-- Toast Message -->
+    <c-custom-toast auto-close-time="3000"></c-custom-toast>
+    <!-- Toast Message End -->
+    <!-- Resource Selection Popup -->
+    <template if:true={showResourceSelector}>
+        <c-m-s-d_-c-o-r-e_-h-e-q_-resource-popup type="Browse All" submit-button="Add Items" page="Print"
+            onselectedresources={handleSelectedResources} onclosemodelpopup={handleCloseSelector}>
+        </c-m-s-d_-c-o-r-e_-h-e-q_-resource-popup>
+    </template>
+    <!-- Resource Selection Popup End-->
+
+    <!-- Cart Content -->
+    <main class="cart-main">
+        <div class="breadcrumbs">
+            <span tabindex="0" role="button" class="breadcrumb1" data-id="home-btn" onkeydown={handleKeystroke} onclick={redirectToHome}> Home ></span>
+            <span class="breadcrumb2">Cart</span>
+        </div>
+        <div class="cart-container">
+            <div class="cart-header">
+                Cart
+                <div class="dr-form_btnGroup slds-float_right">
+                    <lightning-button role="button" class="lt-button cancel" variant="base" label="Continue browsing"
+                        title="Continue browsing" onclick={handleContinuebrowsing}>
+                    </lightning-button>
+                    <lightning-button role="button" class="lt-button" variant="base" label="Place print order"
+                        title="Place print order" disabled={isprintbtndisable}  onclick={handlePrintOrder}>
+                    </lightning-button>
+                </div>
+            </div>
+
+            <template if:true={showPopup}>
+                <template if:true={formfactorvalMob}>
+                    <div class="slds-backdrop slds-backdrop_open backgroundCls">
+                        <section role="dialog" tabindex="-1" class="deletepopupmob">
+
+                            <div class="header1">
+                                <div class="popup-header">{popupMessage}</div>
+                                <lightning-icon class="closeicon" icon-name="utility:close" alternative-text="close" role="button"
+                                    title={label.Close} onclick={closePopup} tabindex="0" data-id="cl-con-popup" onkeydown={handleKeystroke} size="small"></lightning-icon>
+                                <span class="slds-assistive-text">{label.Close}</span>
+                            </div>
+                            <br/>
+                            <br/>
+                            <div class="deletepopup-actions">
+                                <button class="slds-button slds-button_neutral button"
+                        onclick={closePopup}>Ok</button>
+                            </div>
+
+                        </section>
+                    </div>
+                </template>
+                <template if:false={formfactorvalMob}>
+                    <div class="slds-backdrop slds-backdrop_open backgroundCls">
+                        <section role="dialog" tabindex="-1" class="deletepopup">
+
+                            <div class="header1">
+                                <div class="popup-header">{popupMessage}</div>
+                                <lightning-icon class="closeicon" icon-name="utility:close" alternative-text="close" role="button"
+                                    title={label.Close} data-id="close-btn" tabindex="0" onkeydown={handleKeystroke} onclick={closePopup} size="small"></lightning-icon>
+                                <span class="slds-assistive-text">{label.Close}</span>
+                            </div>
+                            <br/>
+                            <br/>
+                            <div class="deletepopup-actions">
+                                <button class="slds-button slds-button_neutral button"
+                                    onclick={closePopup}>Ok</button>
+                            </div>
+                        </section>
+                    </div>
+                </template>
+            </template>
+
+            <template for:each={displayedData} for:item="row">
+                <div key={row.cartId} class="cart-content">
+                    <div class="info">
+                        <div class="infoMainCls">
+                            <div class="infoName">{row.customerName}</div>
+                            <div>{row.customerEmail}</div>
+                        </div>
+                        <div class="infoAddress">
+                            <div class="deliveryAddress" if:true={row.customerAddress}>Delivery address:&nbsp;
+                                <div class="address-custom">{row.customerAddress}</div>
+                            </div>
+                            <div><a href="javascript:void(0)" class="change-address-btn" data-id="c-add-btn" onkeydown={handleKeystroke} data-account={row.accountId} data-customer={row.cartId}
+                                    data-selfprint={row.isSelfPrint} onclick={handleChangeAddress}>
+                                    <template if:true={row.isSelfPrint}>
+                                        <template if:true={row.customerAddress}>Change address</template>
+                                        <template if:false={row.customerAddress}>Assign address</template>
+                                    </template>
+                                    <template if:false={row.isSelfPrint}>Change address</template>
+                                </a></div>
+                        </div>
+                    </div>
+                    <div class="grid-container">
+                        <div class="grid-header">
+                            <div></div>
+                            <div>
+                                Resource name
+                            </div>
+                            <div>
+                                Resource code
+                            </div>
+                            <div class="grid-quantity">
+                                Quantity
+                            </div>
+                            <div>
+                                <div class="placeholder"></div>
+                            </div>
+                        </div>
+                        <template for:each={row.resources} for:item="resource">
+                            <div key={row.id} class="grid-row">
+                                <!-- Thumbnail Image -->
+                                <div class="image">
+                                    <template if:true={resource.ThumbnailUrl}>
+                                        <img src={resource.ThumbnailUrl} alt={resource.resourceName} role="presentation" class="image-preview" />
+                                    </template>
+                                </div>
+
+                                <!-- Resource Name -->
+                                <div>
+                                    <template if:true={resource.resourceName}>
+                                        <div class="grid-name">{resource.resourceName}</div>
+                                    </template>
+                                </div>
+
+                                <!-- Resource Code -->
+                                <div>
+                                    <template if:true={resource.resourceCode}>
+                                        <div class="grid-resCode">{resource.resourceCode}</div>
+                                    </template>
+                                </div>
+
+                                <!-- Quantity -->
+                                <div class="grid-quantity">
+                                    <template if:true={resource.quantity}>
+                                        <div class="icons" data-id={resource.cartId} data-keyid="dec-btn" onkeydown={handleKeystrokes} onclick={handleDecrement}>
+                                            <svg tabindex="0" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-label="Decrement"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <rect width="40" height="40" rx="4" fill="#F4F4F4" />
+                                                <path d="M23.3489 19.176V20.828H17.4129V19.176H23.3489Z"
+                                                    fill={decrementFillColor} />
+                                            </svg>
+                                        </div>
+                                        <lightning-input class="quantity-input" type="number" min="1" max="100" aria-label="Quantity"
+                                            data-id={resource.cartId} variant="label-hidden" value={resource.quantity}
+                                            onblur={handleQuantity}></lightning-input>
+                                        <!-- <div class="quantity-input">{resource.quantity}</div> -->
+                                        <div class="icons" data-id={resource.cartId} onclick={handleIncrement} data-keyid="inc-btn" onkeydown={handleKeystrokes} title="Maximum Quantity: 100">
+                                            <svg tabindex="0" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-label="Increment"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <rect width="40" height="40" rx="4" fill="#F4F4F4" />
+                                                <path
+                                                    d="M23.5712 20.87H20.9252V23.586H19.0772V20.87H16.4312V19.162H19.0772V16.446H20.9252V19.162H23.5712V20.87Z"
+                                                    fill="#333333" />
+                                            </svg>
+                                        </div>
+                                    </template>
+                                </div>
+                                <div title="Delete" class="remove">
+                                    <svg onclick={handleDeleteItem} onkeydown={handleKeystrokes} data-keyid="del-btn" tabindex="0" data-id={resource.cartId}
+                                        data-name={resource.resourceName} aria-label={resource.resourceName} xmlns="http://www.w3.org/2000/svg" width="24"
+                                        height="24" viewBox="0 0 24 24" fill="none">
+                                        <path
+                                            d="M8.4375 4.3125H8.25C8.35313 4.3125 8.4375 4.22812 8.4375 4.125V4.3125H15.5625V4.125C15.5625 4.22812 15.6469 4.3125 15.75 4.3125H15.5625V6H17.25V4.125C17.25 3.29766 16.5773 2.625 15.75 2.625H8.25C7.42266 2.625 6.75 3.29766 6.75 4.125V6H8.4375V4.3125ZM20.25 6H3.75C3.33516 6 3 6.33516 3 6.75V7.5C3 7.60313 3.08437 7.6875 3.1875 7.6875H4.60312L5.18203 19.9453C5.21953 20.7445 5.88047 21.375 6.67969 21.375H17.3203C18.1219 21.375 18.7805 20.7469 18.818 19.9453L19.3969 7.6875H20.8125C20.9156 7.6875 21 7.60313 21 7.5V6.75C21 6.33516 20.6648 6 20.25 6ZM17.1398 19.6875H6.86016L6.29297 7.6875H17.707L17.1398 19.6875Z"
+                                            fill="#8C8C8C" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                    <div key={row.id} class="dr-form_btnGroup_bottom1 slds-float_right addmore">
+                        <lightning-button role="button" data-id={row.cartId} data-isselfprint={row.isSelfPrint}
+                            class="lt-button cancel" variant="base" label="Add more items" title="Add more items"
+                            onclick={handleAddmoreItems}>
+                        </lightning-button>
+                    </div>
+                </div>
+
+                <!-- Mobile layout -->
+                <div class="mobileCls" key={row.cartId}>
+                    <div key={row.cartId} class="cart-contentmbl">
+                        <!-- <div class="mbl-grid-container"> -->
+                        <div class="grid-header">
+                            <div></div>
+                            <div>
+                                Resource name
+                            </div>
+                            <div>
+                                Resource code
+                            </div>
+                            <div class="grid-quantity">
+                                Quantity
+                            </div>
+                            <div>
+                                <div class="placeholder"></div>
+                            </div>
+                        </div>
+                        <template for:each={row.resources} for:item="resource">
+                            <div key={row.id} class="grid-row1">
+                                <!-- Thumbnail Image -->
+                                <div class="image">
+                                    <template if:true={resource.ThumbnailUrl}>
+                                        <img src={resource.ThumbnailUrl} alt={resource.resourceName} role="presentation" class="image-preview" />
+                                    </template>
+                                </div>
+
+                                <!-- Resource Name -->
+                                <div>
+                                    <template if:true={resource.resourceName}>
+                                        <div class="grid-name">{resource.resourceName}</div>
+                                    </template>
+                                </div>
+                            </div>
+                            <div key={row.id} style="">
+                                <!-- Quantity -->
+                                <div>
+                                    <div class="grid-quantity">
+                                        <div class="mbl-quantity"> Quantity </div>
+                                        <template if:true={resource.quantity}>
+                                            <div class="icons" data-id={resource.cartId} data-keyid="dec-mb-btn" onkeydown={handleKeystrokes} onclick={handleDecrement}>
+                                            </div>
+                                            <div style="display: flex; flex-direction: row;">
+                                                <svg tabindex="0" width="40" height="40" aria-label="Decrement" viewBox="0 0 40 40" fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <rect width="40" height="40" rx="4" fill="#F4F4F4" />
+                                                    <path d="M23.3489 19.176V20.828H17.4129V19.176H23.3489Z"
+                                                        fill="#A4A4A4" />
+                                                </svg>
+                                                <lightning-input class="quantity-input" type="number" min="1" max="100"
+                                                    data-id={resource.cartId} variant="label-hidden" aria-label="Quantity"
+                                                    value={resource.quantity} onblur={handleQuantity}></lightning-input>
+                                                <!-- <div class="quantity-input">{resource.quantity}</div> -->
+                                                <div class="icons" data-id={resource.cartId} data-keyid="inc-mb-btn" onkeydown={handleKeystrokes} onclick={handleIncrement} title="Maximum Quantity: 100">
+                                                    <svg tabindex="0" width="40" height="40" aria-label="Increment" viewBox="0 0 40 40"
+                                                        fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <rect width="40" height="40" rx="4" fill="#F4F4F4" />
+                                                        <path
+                                                            d="M23.5712 20.87H20.9252V23.586H19.0772V20.87H16.4312V19.162H19.0772V16.446H20.9252V19.162H23.5712V20.87Z"
+                                                            fill="#333333" />
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                    <div
+                                        style="display:flex; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid #d8dde6;">
+                                        <div class="mbl-quantity">Resource code</div>
+                                        <!-- Resource Code -->
+                                        <div class="mbl-resource-code">
+                                            <template if:true={resource.resourceCode}>
+                                                {resource.resourceCode}
+                                            </template>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div title="Delete" class="remove" key={row.id}>
+                                <svg onclick={handleDeleteItem} tabindex="0" data-keyid="del-mb-btn" onkeydown={handleKeystrokes} data-id={resource.cartId}
+                                    data-name={resource.resourceName} xmlns="http://www.w3.org/2000/svg" width="24"
+                                    height="24" viewBox="0 0 24 24" fill="none">
+                                    <path
+                                        d="M8.4375 4.3125H8.25C8.35313 4.3125 8.4375 4.22812 8.4375 4.125V4.3125H15.5625V4.125C15.5625 4.22812 15.6469 4.3125 15.75 4.3125H15.5625V6H17.25V4.125C17.25 3.29766 16.5773 2.625 15.75 2.625H8.25C7.42266 2.625 6.75 3.29766 6.75 4.125V6H8.4375V4.3125ZM20.25 6H3.75C3.33516 6 3 6.33516 3 6.75V7.5C3 7.60313 3.08437 7.6875 3.1875 7.6875H4.60312L5.18203 19.9453C5.21953 20.7445 5.88047 21.375 6.67969 21.375H17.3203C18.1219 21.375 18.7805 20.7469 18.818 19.9453L19.3969 7.6875H20.8125C20.9156 7.6875 21 7.60313 21 7.5V6.75C21 6.33516 20.6648 6 20.25 6ZM17.1398 19.6875H6.86016L6.29297 7.6875H17.707L17.1398 19.6875Z"
+                                        fill="#8C8C8C" />
+                                </svg>
+                            </div>
+                            <div class="delDownCls" key={row.id}></div>
+                        </template>
+
+                        <!-- </div> -->
+                    </div>
+
+                    <div key={row.id} class="dr-form_btnGroup_bottommob slds-float_right addmorembl">
+                        <lightning-button role="button" data-id={row.cartId} data-isselfprint={row.isSelfPrint}
+                            class="add-more-mobile" variant="base" label="Add more items" title="Add more items"
+                            onclick={handleAddmoreItems}>
+                        </lightning-button>
+                    </div>
+                </div>
+                <!-- Mobile layout Ends-->
+            </template>
+            <div class="print-btns-mbl">
+                <div class="dr-form_btnGroup-print slds-float_right">
+                    <lightning-button role="button" class="lt-button cancel" variant="base" label="Continue browsing"
+                        title="Continue browsing" onclick={handleContinuebrowsing}>
+                    </lightning-button>
+                    <lightning-button role="button" class="lt-button" variant="base" label="Place print order"
+                        title="Place print order" disabled={isprintbtndisable} onclick={handlePrintOrder}>
+                    </lightning-button>
+                </div>
+            </div>
+
+            <template if:false={displayedData}>
+                <div class="no-records">No items in cart.</div>
+            </template>
+            <div class="print-btns">
+                <div class="dr-form_btnGroup slds-float_right">
+                    <lightning-button role="button" class="lt-button cancel" variant="base" label="Continue browsing"
+                        title="Continue browsing" onclick={handleContinuebrowsing}>
+                    </lightning-button>
+                    <lightning-button role="button" class="lt-button" variant="base" label="Place print order"
+                        title="Place print order" disabled={isprintbtndisable} onclick={handlePrintOrder}>
+                    </lightning-button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Cart Content End-->
+
+    <!-- Delete Confirmation Popup -->
+    <template if:true={deleteConfirmation}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Remove from cart"
+            class="slds-modal slds-fade-in-open slds-modal_medium">
+            <div class="slds-modal__container">
+                <div class="slds-modal__content mainmodelcls">
+                    <div>
+                        <div class="collectionheadercls">
+                            <div class="collectionheadertxt">Remove from cart</div>
+                            <div>
+                                <lightning-icon icon-name="utility:close" size="small" data-id="rm-cart-item" onkeydown={handleKeystroke} alternative-text="close"
+                                    class="closeiconclick" tabindex="0" title="close" role="button" aria-label="close" onclick={handleClosePopup}>
+                                </lightning-icon>
+                            </div>
+                        </div>
+                        <div class="DelMiddleCls">
+                            <!-- <template for:each={displayedData} for:item="item">
+                                <template for:each={item.resources} for:item="resource">
+                                    <div key={resource.resourceId} class="resource-name">
+                                        <template key={resource.resourceId} if:true={resource.resourceName}>{resource.resourceName}</template>
+                                    </div>
+                                </template>
+                            </template> -->
+
+                            <div class="resource-name"> {delCurrentName}</div>
+
+
+
+                            <div class="collectionbodytxt">
+                                Are you sure you want to remove this resource?
+                            </div>
+                        </div>
+                    </div>
+                    <div class="collectionfootercls">
+                        <div class="dr-form_btnGroup_bottom slds-float_right">
+                            <lightning-button role="button" class="lt-button cancel" variant="base" label="Cancel"
+                                title="Cancel" onclick={handleClosePopup}>
+                            </lightning-button>
+                            <lightning-button role="button" class="lt-button" variant="base" label="Remove"
+                                title="Remove" onclick={handleDeleteCartItem}>
+                            </lightning-button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+    <!-- Delete Confirmation Popup -->
+
+    <!-- Other Address Popup -->
+    <template if:true={showOtherAddress}>
+        <c-m-s-d_-c-o-r-e_-h-e-q_-change-address accountid={accountId} self-print-address={selfPrintAddress}
+            customer-id={selectedCustomer} onsavesubmit={handleSaveRefresh} onclosemodel={handleCloseOtherAddress}
+            onsubmitaddress={handleAddressRefresh}></c-m-s-d_-c-o-r-e_-h-e-q_-change-address>
+    </template>
+    <!-- Other Address Popup -->
+
+    
+    <!-- Error Popup -->
+    <template if:true={showErrorPopup}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Remove from cart"
+            class="slds-modal slds-fade-in-open slds-modal_medium">
+            <div class="slds-modal__container">
+                <div class="slds-modal__content mainmodelcls">
+                    <div>
+                        <div class="collectionheadercls">
+                            <div class="collectionheadertxt">{label.errormissingfileheader}</div>
+                            <div>
+                                <lightning-icon icon-name="utility:close" size="small" data-id="rm-cart-item" onkeydown={handleCloseKeyDown} alternative-text="close"
+                                    class="closeiconclick" tabindex="0" title="close" role="button" aria-label="close" onclick={handleCloseErrorPopup}>
+                                </lightning-icon>
+                            </div>
+                        </div>
+                        <div class="DelMiddleCls">
+                            <div class="resource-name"> {errorMessage}</div>
+                        </div>
+                    </div>
+                    <div class="collectionfootercls">
+                        <div class="dr-form_btnGroup_bottom slds-float_right slds-p-top_medium">
+                            <lightning-button role="button" class="lt-button" variant="base" label="Ok"
+                                title="Ok" onclick={handleCloseErrorPopup}>
+                            </lightning-button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+    <!-- Error Popup -->
+
+    <div if:true={showSpinner}>
+        <c-m-s-d_-c-o-r-e_-h-e-q_-spinner></c-m-s-d_-c-o-r-e_-h-e-q_-spinner>
+    </div>
+</template>

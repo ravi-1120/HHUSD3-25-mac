@@ -1,0 +1,39 @@
+<template>
+    <div>
+        <div class="pbanner">
+            <template if:false={mheescreen}>
+                <img class="pbanner_img" src={bannerLogo}>
+            </template>
+            <template if:true={mheescreen}>
+                <img class="pbanner_img" src={PurpleBanner}>
+            </template>
+        </div>
+        <div class="container">
+            <div class="left-panel">
+                <div class="img-container logo">
+                    <img class="imgcls" src={SignupSubmit_Logo} />
+                </div>
+
+                <div class="img-container logo1">
+                    <img class="imgcls" src={SignupSubmit_Logo1} />
+                </div>
+
+            </div>
+            <div class="right-panel">
+                <div>
+                    <p class="welcls">
+                          Success!
+                    </p>
+                    <p class="welclsmatr">
+                           Your password has been reset.
+                    </p>
+                    
+                    <button class={homebtncls} data-name="loginbtn" onclick={loginclick} >
+                            Log in
+                    </button>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</template>

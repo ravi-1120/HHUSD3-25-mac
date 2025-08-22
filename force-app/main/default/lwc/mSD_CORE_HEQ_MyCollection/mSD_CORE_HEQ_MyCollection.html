@@ -1,0 +1,446 @@
+<template>
+    <c-custom-toast auto-close-time="3000"></c-custom-toast>
+    <div style="min-height: calc(100vh - 376px)" class="component-container">
+        <div class="breadcrumbs">
+            <div>
+                <span role="link" class="breadcrumb1" onclick={redirectToHome} onkeydown={redirectToHomeEvent} aria-label={labels.home} tabindex="0"> {labels.home} ></span>
+                <span class="breadcrumb2">{labels.collectionTitle}</span>
+            </div>
+        </div>
+        <div class="header-container">
+            <h1 class="title">{labels.collectionTitle}</h1>
+            <div class="addbtnmain">
+                <button if:true={isAccountExeProfile} role="button" class="slds-button slds-button_brand addbtncls"
+                    label={labels.newCollectionBtn} aria-label={labels.newCollectionBtn} title={labels.newCollectionBtn} onclick={handleButtonClick}>{labels.newCollectionBtn}</button>
+            </div>
+        </div>
+        <div if:true={isPagination} class="toppagination">
+            <c-m-s-d_-c-o-r-e_-h-e-q_-pagination total-records={totalRecords} current-page={currentPage}
+                records-per-page-options={recordsPerPageOptions} records-per-page={recordsPerPage}
+                total-pages={totalPages} onpageoptionchange={handlePageOptionChange} onpagechange={handlePageChange}>
+            </c-m-s-d_-c-o-r-e_-h-e-q_-pagination>
+        </div>
+        <!-- <template if:true={data}> -->
+            <table class="collectiontable" role="presentation">
+                <tbody>
+                    <tr class="headCls">
+                        <th role="presentation" class="thumb-class">
+                            
+                        </th>
+                        <th class="collection-name">
+                            <div role="button" class="sortable-header" onclick={handleSort} onkeydown={handleSortdown} data-field="name" aria-label={labels.headerName} tabindex="0">
+                                {labels.headerName}
+                                <lightning-icon icon-name={collectionNameIcon} class="iconCls"
+                                    size="xx-small"></lightning-icon>
+                            </div>
+                        </th>
+                        <th>
+                            <div role="button" if:true={isAccountExeProfile} class="sortable-header" onclick={handleSort} onkeydown={handleSortdown}
+                                data-field="createdDate" aria-label={labels.createdDate} tabindex="0">
+                                {labels.createdDate}
+                                <lightning-icon icon-name={createdDateSortIcon} class="iconCls" size="xx-small">
+                                </lightning-icon>
+                            </div>
+                            <div role="button" if:false={isAccountExeProfile} class="sortable-header" onclick={handleSort} onkeydown={handleSortdown}
+                                data-field="createdDate" aria-label={labels.shareddate} tabindex="0">
+                                {labels.shareddate}
+                                <lightning-icon icon-name={createdDateSortIcon} class="iconCls" size="xx-small">
+                                </lightning-icon>
+                            </div>
+                        </th>
+                        <th class="centeraligncls">
+                            <div role="button" class="sortable-header" onclick={handleSort} onkeydown={handleSortdown} data-field="Items" aria-label={labels.collectionItems} tabindex="0">
+                                {labels.collectionItems}
+                                <lightning-icon icon-name={itemsSortIcon} class="iconCls" size="xx-small">
+                                </lightning-icon>
+                            </div>
+                        </th>
+                        <th class="centeraligncls">
+                            <div role="button" if:true={isAccountExeProfile} class="sortable-header" onclick={handleSort}
+                                data-field="SharedWith" aria-label={labels.sharedWith}>
+                                {labels.sharedWith}
+                            </div>
+                            <div role="button" if:false={isAccountExeProfile} class="sortable-header" onclick={handleSort} onkeydown={handleSortdown} tabindex="0"
+                                data-field="sharedby" aria-label={labels.sharedby}>
+                                {labels.sharedby}
+                                <lightning-icon icon-name={nameSortIcon} class="iconCls"
+                                    size="xx-small"></lightning-icon>
+                            </div>
+                        </th>
+                        <th>
+                            <div>{labels.actions}</div>
+                        </th>
+                    </tr>
+                    <template for:each={displayedData} for:item="row">
+                        <tr key={row.Id} class="body-Class">
+                            <td class="resultsCls">
+                                <template if:true={row.ThumbnailUrl}>
+                                    <img src={row.ThumbnailUrl} alt="Thumbnail image" class="image-preview" />
+                                </template>
+                            </td>
+                            <td class="colnamecls">
+                                <div class="cl-link custom-color" data-id={row.id} onclick={handleCollectionClick} onkeydown={handleCollectionEvent} tabindex="0" role="button">
+                                    {row.name}
+                                </div>
+                            </td>
+                            <td class="coldatecls" >
+                                <div>
+                                    {row.createdDate}
+                                </div>
+                            </td>
+                            <td class="centeraligncls">
+                                <template if:true={isDotsSpinner}>
+                                    <span class="spinner">
+                                        <div class="bounce1"></div>
+                                        <div class="bounce2"></div>
+                                        <div class="bounce3"></div>
+                                    </span>
+                                </template>
+                                
+                                <template if:false={isDotsSpinner}>
+                                    <div class="cl-link custom-color" style="text-decoration:underline;" data-id={row.id}
+                                        onclick={handleResourceClick} onkeydown={handleResourceEvent} tabindex="0" role="button">{row.resourceCount}
+                                    </div>
+                                </template>
+                            </td>
+                            <td class="centeraligncls">
+                                <template if:true={isAccountExeProfile}>
+                                    <div class="cl-link custom-color" style="text-decoration:underline;"
+                                        data-id={row.id} onclick={handleSharedCollectionClick} onkeydown={handleSharedCollectionEvent} tabindex="0" role="button">
+                                        {row.sharedCollectionCount}
+                                    </div>
+                                </template>
+                                <template if:false={isAccountExeProfile}>
+                                    <div class="" >
+                                        {row.sharedBy}
+                                    </div>
+                                </template>
+                            </td>
+                            <td class="resultsCls">
+                                <div>
+                                    <template if:true={isAccountExeProfile}>
+                                        <div class="icon-container">
+                                            <div role="button" title="Copy" class="icon-border" data-id={row.id} data-name={row.name}
+                                                data-imageurl={row.imageUrl} onclick={handleDuplicate} aria-label="Copy" onkeydown={handleDuplicateEvent} tabindex="0">
+                                                <svg width="26" height="24" viewBox="0 0 26 24" fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <path
+                                                        d="M20.7263 1.5H7.47855C7.3698 1.5 7.28082 1.58437 7.28082 1.6875V3C7.28082 3.10312 7.3698 3.1875 7.47855 3.1875H19.7376V19.3125C19.7376 19.4156 19.8266 19.5 19.9354 19.5H21.3195C21.4282 19.5 21.5172 19.4156 21.5172 19.3125V2.25C21.5172 1.83516 21.1637 1.5 20.7263 1.5ZM17.5626 4.5H4.9081C4.47062 4.5 4.11719 4.83516 4.11719 5.25V17.6883C4.11719 17.8875 4.20122 18.0773 4.34952 18.218L8.63278 22.2797C8.68716 22.3312 8.74895 22.3734 8.81568 22.4086V22.4531H8.91949C9.00599 22.4836 9.09744 22.5 9.19136 22.5H17.5626C18.0001 22.5 18.3535 22.1648 18.3535 21.75V5.25C18.3535 4.83516 18.0001 4.5 17.5626 4.5ZM9.60412 21H9.59917L5.89673 17.4891V17.4844H9.60412V21Z"
+                                                        fill="black" fill-opacity="0.45" />
+                                                </svg>
+                                            </div>
+                                            <div role="button" title="Edit"  aria-label="Edit" class="icon-border" data-id={row.id} data-name={row.name} tabindex="0"
+                                                onclick={handleEdit} onkeydown={handleEditEvent}>
+                                                <svg width="27" height="24" viewBox="0 0 27 24" fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <path
+                                                        d="M22.5834 19.5938H4.39247C3.955 19.5938 3.60156 19.9289 3.60156 20.3438V21.1875C3.60156 21.2906 3.69054 21.375 3.79929 21.375H23.1766C23.2853 21.375 23.3743 21.2906 23.3743 21.1875V20.3438C23.3743 19.9289 23.0209 19.5938 22.5834 19.5938ZM7.20267 17.625C7.2521 17.625 7.30153 17.6203 7.35097 17.6133L11.5082 16.9219C11.5576 16.9125 11.6046 16.8914 11.6392 16.8563L22.1162 6.92109C22.1392 6.89941 22.1573 6.87366 22.1697 6.8453C22.1821 6.81695 22.1885 6.78656 22.1885 6.75586C22.1885 6.72516 22.1821 6.69477 22.1697 6.66642C22.1573 6.63806 22.1392 6.61231 22.1162 6.59063L18.0085 2.69297C17.9615 2.64844 17.8997 2.625 17.833 2.625C17.7662 2.625 17.7045 2.64844 17.6575 2.69297L7.18043 12.6281C7.14335 12.6633 7.12111 12.7055 7.11122 12.7523L6.3821 16.6945C6.35806 16.8201 6.36665 16.9493 6.40713 17.071C6.44761 17.1927 6.51877 17.3032 6.61443 17.393C6.77756 17.543 6.9827 17.625 7.20267 17.625Z"
+                                                        fill="black" fill-opacity="0.45" />
+                                                </svg>
+                                            </div>
+                                            <div role="button" title="Delete" aria-label="Delete" class="icon-border" data-id={row.id} tabindex="0"
+                                                data-name={row.name} onclick={handleDeleteClick} onkeydown={handleDeleteEvent}>
+                                                <svg width="26" height="24" viewBox="0 0 26 24" fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <path
+                                                        d="M21.519 6H18.3554V4.125C18.3554 3.29766 17.6461 2.625 16.7736 2.625H8.86449C7.99202 2.625 7.28267 3.29766 7.28267 4.125V6H4.11903C3.68156 6 3.32812 6.33516 3.32812 6.75V7.5C3.32812 7.60313 3.4171 7.6875 3.52585 7.6875H5.01869L5.62918 19.9453C5.66872 20.7445 6.36571 21.375 7.20852 21.375H18.4295C19.2748 21.375 19.9693 20.7469 20.0089 19.9453L20.6194 7.6875H22.1122C22.221 7.6875 22.3099 7.60313 22.3099 7.5V6.75C22.3099 6.33516 21.9565 6 21.519 6ZM16.5759 6H9.06222V4.3125H16.5759V6Z"
+                                                        fill="black" fill-opacity="0.45" />
+                                                </svg>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+
+            <div class="mobileview">
+                <template for:each={displayedData} for:item="row">
+                    <div class="mobilecontainer" key={row.Id}>
+                        <div class="mb-imagecontainer">
+                            <div>
+                                <template if:true={row.ThumbnailUrl}>
+                                    <img src={row.ThumbnailUrl} alt="image" class="image-preview" />
+                                </template>
+                            </div>
+                            <div>
+                                <div role="button" class="cl-link custom-color mb-name" data-id={row.id}
+                                    onclick={handleCollectionClick} onkeydown={handleCollectionClick} aria-label={row.name}>
+                                    {row.name}
+                                </div>
+                                <div>
+                                    {row.createdDate}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item-mobcls">
+                            <div>{labels.collectionItems}</div>
+                            <div>
+                                <div role="button" class="cl-link custom-color" style="text-decoration:underline;" data-id={row.id}
+                                    onclick={handleResourceClick} onkeydown={handleResourceClick} aria-label={row.resourceCount}>{row.resourceCount}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sharedwith-mobcls">
+                            <div>
+                                <div if:true={isAccountExeProfile} class="sortable-header" onclick={handleSort} onkeydown={handleSort}
+                                    data-field="SharedWith">
+                                    {labels.sharedWith}
+                                </div>
+                                <div if:false={isAccountExeProfile} class="sortable-header" onclick={handleSort} onkeydown={handleSort}
+                                    data-field="sharedby">
+                                    {labels.sharedby}
+                                    <lightning-icon icon-name={nameSortIcon} class="iconCls"
+                                        size="xx-small"></lightning-icon>
+                                </div>
+                            </div>
+                            <div>
+                                <template if:true={isAccountExeProfile}>
+                                    <div class="cl-link custom-color" style="text-decoration:underline;"
+                                        data-id={row.id} onclick={handleSharedCollectionClick}>
+                                        {row.sharedCollectionCount}
+                                    </div>
+                                </template>
+                                <template if:false={isAccountExeProfile}>
+                                    <div class="">
+                                        {row.sharedBy}
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                        <div>
+                            <div>
+                                <template if:true={isAccountExeProfile}>
+                                    <div class="icon-container">
+                                        <div role="button" aria-label="Copy" title="Copy" class="icon-border" data-id={row.id} data-name={row.name}
+                                            data-imageurl={row.imageUrl} onclick={handleDuplicate} onkeydown={handleDuplicate}>
+                                            <svg width="26" height="24" viewBox="0 0 26 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M20.7263 1.5H7.47855C7.3698 1.5 7.28082 1.58437 7.28082 1.6875V3C7.28082 3.10312 7.3698 3.1875 7.47855 3.1875H19.7376V19.3125C19.7376 19.4156 19.8266 19.5 19.9354 19.5H21.3195C21.4282 19.5 21.5172 19.4156 21.5172 19.3125V2.25C21.5172 1.83516 21.1637 1.5 20.7263 1.5ZM17.5626 4.5H4.9081C4.47062 4.5 4.11719 4.83516 4.11719 5.25V17.6883C4.11719 17.8875 4.20122 18.0773 4.34952 18.218L8.63278 22.2797C8.68716 22.3312 8.74895 22.3734 8.81568 22.4086V22.4531H8.91949C9.00599 22.4836 9.09744 22.5 9.19136 22.5H17.5626C18.0001 22.5 18.3535 22.1648 18.3535 21.75V5.25C18.3535 4.83516 18.0001 4.5 17.5626 4.5ZM9.60412 21H9.59917L5.89673 17.4891V17.4844H9.60412V21Z"
+                                                    fill="black" fill-opacity="0.45" />
+                                            </svg>
+                                        </div>
+                                        <div role="button" aria-label="Edit" title="Edit" class="icon-border" data-id={row.id} data-name={row.name}
+                                            onclick={handleEdit} onkeydown={handleEdit}>
+                                            <svg width="27" height="24" viewBox="0 0 27 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M22.5834 19.5938H4.39247C3.955 19.5938 3.60156 19.9289 3.60156 20.3438V21.1875C3.60156 21.2906 3.69054 21.375 3.79929 21.375H23.1766C23.2853 21.375 23.3743 21.2906 23.3743 21.1875V20.3438C23.3743 19.9289 23.0209 19.5938 22.5834 19.5938ZM7.20267 17.625C7.2521 17.625 7.30153 17.6203 7.35097 17.6133L11.5082 16.9219C11.5576 16.9125 11.6046 16.8914 11.6392 16.8563L22.1162 6.92109C22.1392 6.89941 22.1573 6.87366 22.1697 6.8453C22.1821 6.81695 22.1885 6.78656 22.1885 6.75586C22.1885 6.72516 22.1821 6.69477 22.1697 6.66642C22.1573 6.63806 22.1392 6.61231 22.1162 6.59063L18.0085 2.69297C17.9615 2.64844 17.8997 2.625 17.833 2.625C17.7662 2.625 17.7045 2.64844 17.6575 2.69297L7.18043 12.6281C7.14335 12.6633 7.12111 12.7055 7.11122 12.7523L6.3821 16.6945C6.35806 16.8201 6.36665 16.9493 6.40713 17.071C6.44761 17.1927 6.51877 17.3032 6.61443 17.393C6.77756 17.543 6.9827 17.625 7.20267 17.625Z"
+                                                    fill="black" fill-opacity="0.45" />
+                                            </svg>
+                                        </div>
+                                        <div role="Delete" aria-label="Delete" title="Delete" class="icon-border" data-id={row.id} data-name={row.name}
+                                            onclick={handleDeleteClick} onkeydown={handleDeleteClick}>
+                                            <svg width="26" height="24" viewBox="0 0 26 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M21.519 6H18.3554V4.125C18.3554 3.29766 17.6461 2.625 16.7736 2.625H8.86449C7.99202 2.625 7.28267 3.29766 7.28267 4.125V6H4.11903C3.68156 6 3.32812 6.33516 3.32812 6.75V7.5C3.32812 7.60313 3.4171 7.6875 3.52585 7.6875H5.01869L5.62918 19.9453C5.66872 20.7445 6.36571 21.375 7.20852 21.375H18.4295C19.2748 21.375 19.9693 20.7469 20.0089 19.9453L20.6194 7.6875H22.1122C22.221 7.6875 22.3099 7.60313 22.3099 7.5V6.75C22.3099 6.33516 21.9565 6 21.519 6ZM16.5759 6H9.06222V4.3125H16.5759V6Z"
+                                                    fill="black" fill-opacity="0.45" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <template if:true={showPopup}>
+                <template if:true={formfactorvalMob}>
+                    <div class="slds-backdrop slds-backdrop_open backgroundCls">
+                        <section role="dialog" tabindex="-1" class="deletepopupmob">
+
+                            <div class="header1">
+                                <div class="popup-header">{popupMessage}</div>
+                                <lightning-icon aria-label="Close" class="closeicon" icon-name="utility:close" alternative-text="close"
+                                    title={labels.Close} onclick={closePopup} onkeydown={closePopup} size="small" tabindex="0" role="button"></lightning-icon>
+                                <span class="slds-assistive-text" role="button">{labels.Close}</span>
+                            </div>
+                            <br />
+                            <br />
+                            <div class="deletepopup-actions">
+                                <button class="slds-button slds-button_neutral button" onclick={closePopup} onkeydown={closePopup} tabindex="0" role="button">{labels.ok}</button>
+                            </div>
+
+                        </section>
+                    </div>
+                </template>
+                <template if:false={formfactorvalMob}>
+                    <div class="slds-backdrop slds-backdrop_open backgroundCls">
+                        <section role="dialog" tabindex="-1" class="deletepopup" aria-labelledby="deleteconfirmationDialogTitle">
+
+                            <div class="header1">
+                                <div id="deleteconfirmationDialogTitle" class="popup-header">{popupMessage}</div>
+                                <lightning-icon role="button" aria-label={labels.Close} class="closeicon" icon-name="utility:close" alternative-text="close"
+                                    title={labels.Close} onclick={closePopup} onkeydown={closePopup} size="small" tabindex="0"></lightning-icon>
+                                <span class="slds-assistive-text">{labels.Close}</span>
+                            </div>
+                            <br />
+                            <br />
+                            <div class="deletepopup-actions">
+                                <button class="slds-button slds-button_neutral button" onclick={closePopup} onkeydown={closePopup} tabindex="0">{labels.ok}</button>
+                            </div>
+                        </section>
+                    </div>
+                </template>
+            </template>
+
+            <!-- Shared Customers Modal -->
+            <template if:true={showCustomerModal}>
+                <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open" aria-labelledby="sharedwithDialogTitle">
+                    <div class="slds-modal__container containerCls">
+                        <div class="slds-modal__content sharedmodelbody">
+                            <div class="headerCls">
+                                <div id="sharedwithDialogTitle" class="headingCls">{labels.sharedWith}</div>
+                                <div class="closeCls" onclick={closeCustomerModal} onkeydown={closeCustomerModal}>
+                                    <lightning-icon icon-name="utility:close" alternative-text="close"
+                                        size="small" tabindex="0"></lightning-icon>
+                                    <span class="slds-assistive-text">{labels.closetxt}</span>
+                                </div>
+                            </div>
+                            <template if:true={hasSharedCustomers}>
+                                <table class="itemtable">
+                                    <tr>
+                                        <th>{labels.accountName}</th>
+                                        <th>{labels.firstName}</th>
+                                        <th>{labels.lastName}</th>
+                                        <th>{labels.email}</th>
+                                    </tr>
+                                    <template for:each={sharedCustomers} for:item="customer">
+                                        <tr key={customer.Id}>
+                                            <td>{customer.AccountName}</td>
+                                            <td>{customer.FirstName}</td>
+                                            <td>{customer.LastName}</td>
+                                            <td>{customer.Email}</td>
+                                        </tr>
+                                    </template>
+                                </table>
+                                <div class="item-mob-body">
+                                    <template for:each={sharedCustomers} for:item="customer">
+                                        <div key={customer.Id} class="shared-body">
+                                            <div class="shared-title">
+                                                {customer.AccountName}
+                                            </div>
+                                            <div class="shared-title">
+                                                {customer.FirstName} {customer.LastName}
+                                            </div>
+                                            <div class="shared-title">
+                                                {customer.Email}
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+
+                            <!-- Message when no customers are shared -->
+                            <template if:false={hasSharedCustomers}>
+                                <div class="sharedCls">{labels.nocollectionshared}</div>
+                            </template>
+                        </div>
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open"></div>
+            </template>
+
+
+            <!-- Shared Customers Modal -->
+
+            <template if:true={isResourceModalOpen}>
+                <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open" aria-labelledby="sharedCustomerDialogTitle">
+                    <div class="slds-modal__container itemcontainerCls">
+                        <div class="slds-modal__content itemmodelbody">
+                            <div class="headerCls">
+                                <div id="sharedCustomerDialogTitle" class="headingCls">Items</div>
+                                <div role="button" aria-label="Close" class="closeCls" onclick={closeResourceModal} onkeydown={closeResourceModal}>
+                                    <lightning-icon icon-name="utility:close" alternative-text="close"
+                                        size="small"></lightning-icon>
+                                    <span class="slds-assistive-text">{labels.close}</span>
+                                </div>
+                            </div>
+                            <template if:true={hasResources}>
+                                <table class="itemtable">
+                                    <tr>
+                                        <th>{labels.resourceName}</th>
+                                        <th>{labels.jobnumber}</th>
+                                    </tr>
+                                    <template for:each={resources} for:item="resource">
+                                        <tr key={resource.ContentDocumentId}>
+                                            <td class="itemtitlecls">{resource.Title}</td>
+                                            <td>{resource.ResourceCode}</td>
+                                        </tr>
+                                    </template>
+                                </table>
+                                <div class="item-mob-body">
+                                    <template for:each={resources} for:item="resource">
+                                        <div key={resource} class="item-body">
+                                            <div class="item-title">
+                                                {resource.Title}
+                                            </div>
+                                            <div class="item-job">
+                                                <span>{labels.jobnumber}: </span>{resource.ResourceCode}
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+
+                            <template if:false={hasResources}>
+                                <div class="sharedCls">{labels.noresoureaddedtocol}</div>
+                            </template>
+                        </div>
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open"></div>
+            </template>
+
+
+
+
+        <!-- </template> -->
+
+        <div if:true={isPagination}>
+            <c-m-s-d_-c-o-r-e_-h-e-q_-pagination total-records={totalRecords} current-page={currentPage}
+                records-per-page-options={recordsPerPageOptions} records-per-page={recordsPerPage}
+                total-pages={totalPages} onpageoptionchange={handlePageOptionChange} onpagechange={handlePageChange}>
+            </c-m-s-d_-c-o-r-e_-h-e-q_-pagination>
+        </div>
+
+        <template if:false={data}>
+            <div class="no-collection">{labels.noCollectionFound}</div>
+        </template>
+        <template if:true={showSpinner}>
+            <c-m-s-d_-c-o-r-e_-h-e-q_-spinner></c-m-s-d_-c-o-r-e_-h-e-q_-spinner>
+        </template>
+
+        <!-- Delete Collection -->
+        <template if:true={showConfirmationModal}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open" aria-labelledby="deleteCollectionDialogTitle">
+                <div class="slds-modal__container">
+                    <div class="slds-modal__content deletemodel">
+                        <div class="del-modelheader">
+                            <div id="deleteCollectionDialogTitle" class="del-conftxt">{labels.confirmdelete}</div>
+                            <div style="cursor: pointer;" onclick={closeConfirmationModal}><lightning-icon
+                                    icon-name="utility:close" alternative-text="close" size="small" tabindex="0"></lightning-icon>
+                                <span class="slds-assistive-text">{labels.close}</span>
+                            </div>
+                        </div>
+                        <div class="del-modelbody">
+                            <p>{labels.deleteconfirm}</p>
+                            <div>{collectionToDeleteName}</div>
+                        </div>
+                        <div class="del-button">
+                            <button class="slds-button slds-button_neutral"
+                                onclick={closeConfirmationModal}>{labels.cancel}</button>
+                            <button class="slds-button slds-button_brand" onclick={handleDeleteConfirm}>{labels.deletetxt}</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

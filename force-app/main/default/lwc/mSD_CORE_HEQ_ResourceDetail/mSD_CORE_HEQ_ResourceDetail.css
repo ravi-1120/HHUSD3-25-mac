@@ -1,0 +1,795 @@
+* {
+    font-family: 'Invention';
+}
+
+.custom-container {
+    color: black;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 120px;
+    right: 37px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 137px;
+    z-index: 1000;
+    border: 1px solid rgba(0, 0, 0, 0.30);
+    background: #FFF;
+}
+
+.dropdown-item {
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 13px;
+    color: #00857C;
+    font-family: 'Invention';
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown-item:hover {
+    background-color: #f8f8f8;
+}
+
+.confirmModel {
+    min-width: 552px;
+    min-height: 206px;
+    margin: auto;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.confirmModelmbl {
+    min-height: 206px;
+    margin: auto;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+
+.button-cls {
+    font-family: 'Invention';
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 18px;
+    background: #00857C;
+    border: 2px solid #00857C;
+    color: #fff;
+    width: 100%;
+    box-shadow: 0px 2px 0px rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 11px 3px 11px 16px;
+    border-radius: 4px !important;
+    height: 40px;
+    cursor: pointer;
+}
+
+.button-txt {
+    color: #fff;
+    font-family: 'Invention';
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 18px;
+}
+
+.thumbnail-container {
+    width: 200px;
+    height: 250px;
+    border: 1px solid #ccc;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.thumbnail-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 5px;
+}
+
+.thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s;
+    transform-origin: top left;
+}
+
+.zoom-percentage {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+    gap: 6px;
+}
+
+.zoom-button {
+    --slds-c-icon-color-foreground-default: #5450e4;
+    cursor: pointer;
+}
+
+.zoom-button:disabled {
+    --slds-c-icon-color-foreground-default: #9f9f9f;
+    cursor: not-allowed
+}
+
+.thumbnail-container.scroll-enabled::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.thumbnail-container.scroll-enabled::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+}
+
+.thumbnail-container.scroll-enabled::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+/* New Component */
+.preview-container {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 18px 24px 24px 24px;
+    font-family: 'Invention';
+    background: #F4F4F4;
+}
+
+.filter-modal {
+    padding: 3rem 0 3rem 0;
+}
+
+.breadcrumbs {
+    display: flex;
+    gap: 6px;
+}
+
+.breadcrumb1 {
+    color: #ADADAD;
+    font-family: 'Invention';
+    white-space: nowrap !important;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    cursor: pointer;
+}
+
+.breadcrumb2 {
+    color: #070101;
+    font-family: 'Invention';
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px;
+}
+
+.dr-form_btnGroup {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    justify-content: flex-start;
+    align-items: left;
+}
+
+.preview-actions {
+    display: flex;
+    padding: 13px 14px 13px 21px;
+    background: #FFFFFF;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.preview-heading {
+    color: #0B0000;
+    font-family: 'Invention';
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px;
+}
+
+.preview-content {
+    min-height: 991px;
+    padding: 27px 0px 30px 27px;
+    display: flex;
+    gap: 40px;
+    background: #FFFFFF;
+    flex-direction: row;
+    justify-content: flex-start;
+    flex-shrink: 0;
+    font-family: 'Invention';
+}
+
+.Preview-frame {
+    width: 70%;
+    height: 934px;
+}
+
+.Preview-frame-video {
+    width: 70%;
+    height: 500px;
+}
+
+.preview-detail {
+    display: flex;
+    flex-direction: column;
+    color: #000;
+    font-family: 'Invention';
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 2;
+    padding-right: 24px;
+}
+
+.preview-detail-wrapper {
+    width: 30%;
+}
+
+.collectionheadercls {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 37px;
+}
+
+.cnfcollectionheadercls {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 16px;
+}
+
+.collectionheadertxt {
+    font-family: 'Invention';
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 36px;
+    color: #005C56;
+}
+
+.mainmodelcls {
+    /* max-width: 552px; */
+    height: 421px;
+    margin: auto;
+    padding: 32px;
+    padding-bottom: 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.mainmodel-print {
+    max-width: 1098px;
+    min-height: 661px;
+    padding: 32px 31px 48px 33px;
+    padding-bottom: 26px;
+    display: flex;
+    overflow: hidden;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.collectionfootercls {
+    display: flex;
+    justify-content: space-between;
+}
+
+.collectionbuttoncls {
+    display: flex;
+    gap: 10px;
+}
+
+.backgroundCls {
+    background-color: rgb(24 24 24);
+}
+
+.padrightcls1 {
+    padding-right: 28px;
+}
+
+.padlefttcls1 {
+    padding-left: 90px;
+}
+
+.createnewtxt {
+    font-family: 'Invention';
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 18px;
+    color: #00857C;
+    text-decoration: underline;
+    margin: auto 0;
+    cursor: pointer;
+}
+
+.print-bd {
+    font-family: 'Invention';
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    padding-bottom: 14px;
+    color: #333333;
+    border-radius: 5px;
+}
+
+.closeiconclick {
+    cursor: pointer;
+}
+
+.collectionbodytxt {
+    font-family: 'Invention';
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    padding-bottom: 14px;
+    color: #333333;
+}
+
+.closeiconcls {
+    cursor: pointer;
+    padding-right: 8px;
+}
+
+.deletepopup {
+    background: var(--Neutral-White, #FFF);
+    box-shadow: 0px 2px 18px 0px rgba(51, 51, 51, 0.24);
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1001;
+    display: flex;
+    width: var(--Desktop-6-col, 552px);
+    min-height: 201px;
+    padding: 32px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+.deletepopupmob {
+    background: var(--Neutral-White, #FFF);
+    box-shadow: 0px 2px 18px 0px rgba(51, 51, 51, 0.24);
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1001;
+    display: flex;
+    width: var(--Desktop-6-col, 330px);
+    min-height: 201px;
+    padding: 32px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+.header1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.popup-header {
+    color: var(--Primary-Primary-Dark, var(--Merck-Primary-Dark, #005C56));
+    font-family: 'Invention';
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 36px;
+    position: absolute;
+    left: 32px;
+    top: 32px;
+}
+
+.closeicon {
+    position: absolute;
+    right: 32px;
+    top: 32px;
+    cursor: pointer;
+}
+
+.deletelabelcls {
+    padding-top: 30px;
+    color: var(--Neutral-Dark-Text, #333);
+    font-family: 'Invention';
+    font-size: 16px;
+    font-style: normal;
+    line-height: 24px;
+    font-weight: 700;
+
+}
+
+.button {
+    border: 2px solid #00857C;
+    height: var(--Size-Height-controlHeightLG, 40px);
+    font-family: 'Invention';
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 18px;
+    color: #FFFF;
+    background: var(--Primary-Primary, #00857C);
+}
+
+.popup {
+    background: #FFF;
+    box-shadow: 0px 2px 18px 0px rgba(51, 51, 51, 0.24);
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1001;
+    display: flex;
+    width: 552px;
+    height: 201px;
+    padding: 32px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 50px;
+}
+
+.labelgap {
+    padding-top: 0px;
+}
+
+.popup-header {
+    color: var(--Primary-Primary-Dark, var(--Merck-Primary-Dark, #005C56));
+    font-family: 'Invention';
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 36px;
+    position: absolute;
+    left: 32px;
+    top: 32px;
+}
+
+.popup-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+.labelcls {
+    padding-top: 37px;
+    color: var(--Neutral-Dark-Text, #333);
+    font-family: 'Invention';
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+}
+
+.closeexticon {
+    position: absolute;
+    right: 32px;
+    top: 32px;
+    cursor: pointer;
+    padding-top: 5px;
+}
+
+.preview-detail-heading {
+    font-weight: 600;
+    padding-bottom: 21px;
+}
+
+.field {
+    display: flex;
+    justify-content: flex-start;
+    gap: 40px;
+    text-align: left;
+}
+
+.field-name {
+    color: #000;
+    font-family: 'Invention';
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    width: 100%;
+    min-width: 200px;
+}
+
+.field-value {
+    flex-grow: 1;
+    width: 100%;
+    color: #000;
+    font-family: 'Invention';
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.mb-layout-bottom {
+    display: none;
+}
+
+/* New Component End */
+
+/* Smartphones (portrait) */
+@media only screen and (max-width: 480px) {
+    .preview-container {
+        flex-direction: column;
+        padding: 8px 10px 43px 10px;
+        gap: 8px;
+    }
+
+    .preview-content {
+        flex-direction: column;
+        align-items: flex-end;
+        padding: 22px 16px 43px 16px;
+        max-height: 100%;
+        gap: 16px;
+    }
+
+    .mb-layout-bottom {
+        display: flex;
+        width: 94px;
+    }
+
+    .mb-layout {
+        display: none;
+    }
+
+    .Preview-frame {
+        width: 100%;
+        max-height: 420px;
+    }
+
+    .Preview-frame-video {
+        width: 100%;
+        max-height: 420px;
+    }
+
+    .preview-detail-wrapper {
+        width: 100%;
+        padding-top: 27px;
+    }
+
+    .preview-actions {
+        padding: 13px 16px 13px 16px;
+    }
+
+    .filter-modal {
+        margin: 0px;
+        height: 100vh;
+        width: 100vw;
+        padding: 0px;
+        flex-direction: column;
+    }
+
+    .mainmodel-print {
+        min-height: 100vh;
+        padding: 0px;
+    }
+
+    .print-bd {
+        font-size: 14px;
+    }
+
+    .filter-header {
+        padding: 24px;
+    }
+
+    .filter-header-txt {
+        color: #000;
+        font-family: 'Invention';
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 24px;
+    }
+
+    .close-icon {
+        position: absolute;
+        top: 24px;
+        right: 24px;
+    }
+
+    .popup {
+        display: flex;
+        width: 340px;
+        height: auto;
+        padding: 32px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 84px;
+        flex-shrink: 0;
+    }
+
+    .popup-header {
+        max-width: 80%;
+        color: var(--Primary-Primary-Dark, var(--Merck-Primary-Dark, #005C56));
+        font-family: 'Invention';
+        font-size: 24px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 36px;
+        position: absolute;
+        left: 29px;
+        /* top: 54px; */
+    }
+
+    .deletepopup {
+        background: var(--Neutral-White, #FFF);
+        box-shadow: 0px 2px 18px 0px rgba(51, 51, 51, 0.24);
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 1001;
+        display: flex;
+        width: var(--Desktop-6-col, 400px);
+        min-height: 244px;
+        padding: 32px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 44px;
+    }
+
+
+    .labelgap {
+        padding-top: 70px;
+    }
+
+    .toppadcls {
+        padding-top: 6px;
+    }
+
+    .labelcls {
+        padding-top: 8px;
+        color: var(--Neutral-Dark-Text, #333);
+        font-family: 'Invention';
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 24px;
+    }
+
+    .toppadcls {
+        padding-top: 6px;
+    }
+
+    .dropdown-menu {
+        position: absolute;
+        top: 196px;
+        right: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        width: 137px;
+        z-index: 1000;
+        border: 1px solid rgba(0, 0, 0, 0.30);
+        background: #FFF;
+    }
+}
+
+/* Smartphones (landscape) */
+@media only screen and (min-width: 481px) and (max-width: 767px) {
+    .preview-container {
+        flex-direction: column;
+        padding: 8px 10px 43px 10px;
+        gap: 8px;
+    }
+
+    .preview-content {
+        flex-direction: column;
+        align-items: flex-end;
+        padding: 22px 16px 43px 16px;
+        max-height: 100%;
+        gap: 16px;
+    }
+
+    .mb-layout-bottom {
+        display: flex;
+        width: 90px;
+    }
+
+    .mb-layout {
+        display: none;
+    }
+
+    .Preview-frame {
+        width: 100%;
+        max-height: 420px;
+    }
+
+    .Preview-frame-video {
+        width: 100%;
+        max-height: 420px;
+    }
+
+    .preview-detail-wrapper {
+        width: 100%;
+        padding-top: 27px;
+    }
+
+    .preview-actions {
+        padding: 13px 16px 13px 16px;
+    }
+}
+
+/* Tablets (portrait) */
+@media only screen and (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+    .preview-content {
+        flex-direction: column;
+        padding: 29px 24px 34px 24px;
+        max-height: 100%;
+        gap: 36px;
+    }
+
+    .Preview-frame, .Preview-frame-video {
+        width: 100%;
+    }
+
+    .preview-detail-wrapper {
+        width: 100%;
+    }
+}
+
+/* Tablets (landscape) */
+@media only screen and (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {}
+
+
+
+.mobile-class {
+	display: block;
+	width: 100%;
+	height: 382px;
+	flex-shrink: 0;
+	background: #FFF;
+	box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.08);
+	margin-bottom: 50px;
+}
+
+.middle-class {
+	padding: 132px 45px 196px 44px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 20px;
+}
+
+.description-class {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	font-size: 18px;
+	font-family: 'Invention';
+    text-align: center;
+    margin: 40px auto;
+}

@@ -1,0 +1,248 @@
+<template>
+    <template if:true={isAccountExeProfile}>
+
+        <!-- New Materials -->
+        <div if:true={widgets.newMaterialsWidget.isShow} class="iconsCls">
+            <div class="containerCls">
+                <div class="custom-layout">
+                    <div class="header">
+                        <div class="BoldText">{label.New}</div>
+                        <a href="#" class="viewCls" data-title={label.New} data-type="Browse All"
+                            onclick={handleViewAll} style="text-decoration: underline;">{label.ViewAll}</a>
+                    </div>
+                    <template if:true={gridItems}>
+                        <div class="grid-container gapcls">
+                            <template for:each={gridItems} for:item="item">
+                                <c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles key={item.id} item={item} grid-type="grid1"
+                                    menu-options={item.menuOptions} category={label.New} onshowmenu={handleShowMenu}
+                                    onmenuclick={handleMenuClick}>
+                                </c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles>
+                            </template>
+                        </div>
+                    </template>
+                    <template if:false={gridItems}>
+                        <div class="no-records">{label.noResources}</div>
+                    </template>
+                </div>
+            </div>
+
+            <div class="navigation" if:true={gridItems}>
+                <lightning-icon icon-name="utility:back" variant="base" alternative-text="Previous" class="ArrowCls"
+                    onclick={handleBackward}></lightning-icon>
+                <lightning-icon icon-name="utility:forward" variant="base" alternative-text="Next" class="ArrowCls"
+                    onclick={handleForward}></lightning-icon>
+            </div>
+        </div>
+        <!-- New Materials End -->
+
+        <!-- Health Equity -->
+        <div if:true={widgets.heqWidget.isShow} class="iconsCls">
+            <div class="containerCls">
+                <div class="custom-layout">
+                    <div class="header">
+                        <div class="BoldText">{label.healthEquity}</div>
+                        <a href="#" class="viewCls" data-title="Health equity" data-type="Browse All"
+                            onclick={handleViewAll} style="text-decoration: underline;">{label.ViewAll}</a>
+                    </div>
+                    <template if:true={healthEqTop5}>
+                        <div class="grid-container healtheq gapcls" data-id="healtheq">
+                            <template for:each={healthEqTop5} for:item="item">
+                                <c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles key={item.id} item={item} grid-type="grid5"
+                                    menu-options={item.menuOptions} category={label.New} onshowmenu={handleShowMenu}
+                                    onmenuclick={handleMenuClick}>
+                                </c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles>
+                            </template>
+                        </div>
+                    </template>
+                    <template if:false={gridItems}>
+                        <div class="no-records">{label.noResources}</div>
+                    </template>
+                </div>
+            </div>
+
+            <div class="navigation" if:true={healthEqTop5}>
+                <lightning-icon icon-name="utility:back" variant="base" alternative-text="Previous" class="ArrowCls"
+                    onclick={handleHealtheqForwardClick}></lightning-icon>
+                <lightning-icon icon-name="utility:forward" variant="base" alternative-text="Next" class="ArrowCls"
+                    onclick={handleHealtheqBackwardClick}></lightning-icon>
+            </div>
+        </div>
+        <!-- Health Equity End -->
+
+        <!-- Expiring Soon Section -->
+        <div if:true={widgets.expiringSoonWidget.isShow} class="iconsCls">
+            <div class="containerCls">
+                <div class="custom-layout">
+                    <div class="header">
+                        <div class="BoldText">{label.ExpiringSoon}</div>
+                        <a href="#" class="viewCls" data-title="Expiring Soon" data-type="Expiring Soon"
+                            onclick={handleViewAll} style="text-decoration: underline;">{label.ViewAll}</a>
+                    </div>
+                    <template if:true={soonToExpireItems}>
+                        <div class="grid-containers gapcls">
+                            <template for:each={soonToExpireItems} for:item="item">
+                                <c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles key={item.id} item={item} grid-type="grid2"
+                                    menu-options={item.menuOptions} category="Expiring Soon" onshowmenu={handleShowMenu}
+                                    onmenuclick={handleMenuClick}>
+                                </c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles>
+                            </template>
+                        </div>
+                    </template>
+                    <template if:false={soonToExpireItems}>
+                        <div class="no-records">{label.noResources}</div>
+                    </template>
+                </div>
+            </div>
+
+            <div class="navigation" if:true={soonToExpireItems}>
+                <lightning-icon icon-name="utility:back" variant="base" alternative-text="Previous" class="ArrowCls"
+                    onclick={handleBackwardClick}></lightning-icon>
+                <lightning-icon icon-name="utility:forward" variant="base" alternative-text="Next" class="ArrowCls"
+                    onclick={handleForwardClick}></lightning-icon>
+            </div>
+        </div>
+        <!-- Expiring Soon Section End -->
+
+        <!-- Business Review Summary -->
+        <div if:true={widgets.bsrWidget.isShow} class="iconsCls">
+            <div class="containerCls">
+                <div class="custom-layout">
+                    <div class="header">
+                        <div class="BoldText">{label.businessReview}</div>
+                        <a href="#" class="viewCls" data-title="Business review summary"
+                            data-type="Business review summary" onclick={handleViewAll}
+                            style="text-decoration: underline;">{label.ViewAll}</a>
+                    </div>
+                    <template if:true={businessSummaryTop5}>
+                        <div class="grid-containers gapcls" data-id="businessContainer">
+                            <template for:each={businessSummaryTop5} for:item="item">
+                                <c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles key={item.id} item={item} grid-type="grid4"
+                                    menu-options={item.menuOptions} category="Business review summary"
+                                    onshowmenu={handleShowMenu} onmenuclick={handleMenuClick}>
+                                </c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles>
+                            </template>
+                        </div>
+                    </template>
+                    <template if:false={businessSummaryTop5}>
+                        <div class="no-records">{label.noResources}</div>
+                    </template>
+                </div>
+            </div>
+
+            <div class="navigation" if:true={businessSummaryTop5}>
+                <lightning-icon icon-name="utility:back" variant="base" alternative-text="Previous" class="ArrowCls"
+                    onclick={handleBusinessBackwardClick}></lightning-icon>
+                <lightning-icon icon-name="utility:forward" variant="base" alternative-text="Next" class="ArrowCls"
+                    onclick={handleBusinessForwardClick}></lightning-icon>
+            </div>
+        </div>
+        <!-- Business Review Summary End -->
+
+        <!-- Slides -->
+        <div if:true={widgets.slidesWidget.isShow} class="iconsCls">
+            <div class="containerCls">
+                <div class="custom-layout">
+                    <div class="header">
+                        <div class="BoldText">{label.slidesReview}</div>
+                        <a href="#" class="viewCls" data-title="Slides"
+                            data-type="Slides" onclick={handleViewAll}
+                            style="text-decoration: underline;">{label.ViewAll}</a>
+                    </div>
+                    <template if:true={slidesTop5}>
+                        <div class="grid-containers gapcls" data-id="slidesContainer">
+                            <template for:each={slidesTop5} for:item="item">
+                                <c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles key={item.id} item={item} grid-type="grid4"
+                                    menu-options={item.menuOptions} category="Slides"
+                                    onshowmenu={handleShowMenu} onmenuclick={handleMenuClick}>
+                                </c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles>
+                            </template>
+                        </div>
+                    </template>
+                    <template if:false={slidesTop5}>
+                        <div class="no-records">{label.noResources}</div>
+                    </template>
+                </div>
+            </div>
+
+            <div class="navigation" if:true={slidesTop5}>
+                <lightning-icon icon-name="utility:back" variant="base" alternative-text="Previous" class="ArrowCls"
+                    onclick={handleSlidesBackwardClick}></lightning-icon>
+                <lightning-icon icon-name="utility:forward" variant="base" alternative-text="Next" class="ArrowCls"
+                    onclick={handleSlidesForwardClick}></lightning-icon>
+            </div>
+        </div>
+        <!-- Slides End -->
+
+        <!-- NIA Report -->
+        <div if:true={widgets.niaReportWidget.isShow} class="iconsCls">
+            <div class="containerCls">
+                <div class="custom-layout">
+                    <div class="header">
+                        <div class="BoldText">{label.niaReport}</div>
+                        <a href="#" class="viewCls" data-title="NIA Report"
+                            data-type="NIA Report" onclick={handleViewAll}
+                            style="text-decoration: underline;">{label.ViewAll}</a>
+                    </div>
+                    <template if:true={niaReportTop5}>
+                        <div class="grid-containers gapcls" data-id="niaReportContainer">
+                            <template for:each={niaReportTop5} for:item="item">
+                                <c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles key={item.id} item={item} grid-type="grid4"
+                                    menu-options={item.menuOptions} category="NIAReport"
+                                    onshowmenu={handleShowMenu} onmenuclick={handleMenuClick}>
+                                </c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles>
+                            </template>
+                        </div>
+                    </template>
+                    <template if:false={niaReportTop5}>
+                        <div class="no-records">{label.noResources}</div>
+                    </template>
+                </div>
+            </div>
+
+            <div class="navigation" if:true={niaReportTop5}>
+                <lightning-icon icon-name="utility:back" variant="base" alternative-text="Previous" class="ArrowCls"
+                    onclick={handleNIAReportBackwardClick}></lightning-icon>
+                <lightning-icon icon-name="utility:forward" variant="base" alternative-text="Next" class="ArrowCls"
+                    onclick={handleNIAReportForwardClick}></lightning-icon>
+            </div>
+        </div>
+        <!-- NIA Report End -->
+    </template>
+
+    <template if:true={isHEQCustomerProfile}>
+        <div class="containerCls">
+            <div class="custom-layout">
+                <div class="header">
+                    <div class="BoldText">{label.collections}</div>
+                    <a href="javascript:void(0)" class="viewCls" data-title="Collections" data-type="Collections"
+                        onclick={handleCollectionViewAll} style="text-decoration: underline;">{label.ViewAll}</a>
+                </div>
+                <div class="grid-containers gapcls" data-id="scroll-grid">
+                    
+                <template if:false={showCustomerSpinner}>
+                    <template for:each={collectionItems} for:item="item">
+                        <c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles key={item.id} item={item} grid-type="grid3"
+                            menu-options={collectionOptions} category="Collections" onshowmenu={handleShowMenu}
+                            onmenuclick={handleMenuClick}>
+                        </c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles>
+                    </template>
+                </template>
+                <div if:true={showCustomerSpinner}>
+                    <c-m-s-d_-c-o-r-e_-h-e-q_-spinner></c-m-s-d_-c-o-r-e_-h-e-q_-spinner>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation" if:true={collectionItems}>
+            <lightning-icon icon-name="utility:back" variant="base" alternative-text="Previous" class="ArrowCls"
+                onclick={handleBackSelection}></lightning-icon>
+            <lightning-icon icon-name="utility:forward" variant="base" alternative-text="Next" class="ArrowCls"
+                onclick={handleForwardSelection}></lightning-icon>
+        </div>
+    </template>
+
+    <div if:true={showSpinner}>
+        <c-m-s-d_-c-o-r-e_-h-e-q_-spinner></c-m-s-d_-c-o-r-e_-h-e-q_-spinner>
+    </div>
+</template>

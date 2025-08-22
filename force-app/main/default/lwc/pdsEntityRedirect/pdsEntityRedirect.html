@@ -1,0 +1,519 @@
+<template>
+    <template if:false={isAuthorisedUser}>
+        <lightning-spinner alternative-text="Loading" size="medium" style="position:fixed;"></lightning-spinner>
+    </template>
+    <template if:true={isAuthorisedUser}>
+        <template if:true={successScreen}>
+            <div class="success-container">
+                <div class="success-screen">
+                    <lightning-icon size="large" icon-name="utility:send" class="upload-icon"></lightning-icon>
+                   <h4 class="success-header">{successMessage}</h4>
+                </div>
+            </div>
+        </template>
+        <template if:false={successScreen}>
+            <div class="dr-form_container">
+                <div class="dr-form_section">
+                    <h2 class="dr-form_heading">{labels.osisHeader}</h2>
+                        <b style="font-family:InventionRg;font-size: 14px;">{labels.pleaseNote}</b> 
+                        <div style="padding-left: 20px;margin-bottom:12px;">
+                        <ul style="list-style-type: disc;font-family:InventionRg;font-size: 14px;">
+                        <li><b>{labels.noteforUser}</b></li>
+                        <li> {labels.responibility}
+                        </li>
+                        </ul>
+                        </div>
+                	<a href={labels.contributionURL} style="color: #00857C;font-family: 'InventionRg';text-decoration:none;font-size: 14px;">{labels.clickReview}</a>
+                    <span>
+                        <!-- <a href={labels.contentCentral} style="color: #00857C;font-family: 'InventionRg';text-decoration:none;font-size: 14px;">{labels.clickHere} </a> -->
+                        <!-- <span>Click here to review Sub Corporate Policy </span><a href="https://examplefile.com/document/pdf/1-mb-pdf">19.1</a> and <a href="https://examplefile.com/document/pdf/1-mb-pdf">19.1.2</a>. -->
+                    <span class="policy" lwc:dom="manual" style="font-family:InventionRg;font-size: 14px;"></span><span style="font-family:InventionRg;font-size: 14px;">{labels.conInfo}</span>
+                    </span>
+                     
+                    <!-- <span class="policy-text" lwc:dom="manual"></span> -->
+       <div style="display:ruby;">
+       <lightning-input type="checkbox" label={labels.pdsAttestation} class="checkbox-input attestation-check" name="attestation" onchange={handleInput} required message-when-value-missing={labels.pleaseSpecify} title=""></lightning-input>
+        </div>
+                    <div style="padding-left: 20px;margin-bottom:12px;">
+                    <ul style="list-style-type: disc;font-family:InventionRg;font-size: 14px;">
+                    <li>{labels.pdsHumanitarian}</li>
+                    <li>{labels.pdsCivic}</li>
+                    <li>{labels.pdsDonGrant}</li>
+                    <li>{labels.medicalMissions}</li>
+                    <li>{labels.finishedProds}</li>
+                    <li>{labels.doneeOrgs} {labels.internalRevenue}</li>
+                    <li>{labels.donorDemonstrate}</li>
+                    <li>{labels.donorTrack}</li>
+                    <li>{labels.anyQns}</li>
+                    </ul>  
+                    </div>             
+                    <div class="dr-form">
+                        <lightning-layout multiple-rows>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                                large-device-size="6" class="slds-p-right_large inputField-mb">
+                                <lightning-input type="text" label={labels.sponsorDept}
+                                    placeholder={labels.sponsorDeptPlaceHolder} title=""
+                                    field-level-help={labels.sponsorDeptFLH}
+                                    name="department" message-when-value-missing={labels.pleaseSpecify} max-length="100"
+                                    onchange={handleInput} required>
+                                </lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                                large-device-size="6">
+                                <lightning-input type="text" label={labels.conName} title="" max-length="100"
+                                    placeholder={labels.conPlaceholder}
+                                    field-level-help={labels.conflh}
+                                    name="contactPerson" message-when-value-missing={labels.pleaseSpecify}
+                                    onchange={handleInput} required>
+                                </lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                                large-device-size="6" class="slds-p-right_large inputField-mb">
+                                <lightning-input type="email" label={labels.contactplaceholder} title=""
+                                    name="contactPersonEmail" pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$" message-when-pattern-mismatch="Please enter a valid email"
+                                    placeholder={labels.conEmail}
+                                    field-level-help={labels.conEmailFLH}
+                                    message-when-value-missing={labels.pleaseSpecify} onchange={handleInput} required>
+                                </lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                                large-device-size="6">
+                                <lightning-input type="text" label={labels.donationRecepient} title=""
+                                    placeholder={labels.donationRecepientplaceholder} name="donationRecepient" max-length="100"
+                                    field-level-help={labels.donationflh}
+                                    message-when-value-missing={labels.pleaseSpecify} onchange={handleInput} required>
+                                </lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="8"
+                                large-device-size="6" class="slds-p-right_large inputField-mb">
+                                <lightning-combobox label={labels.orgType} name="orgType" placeholder={labels.orgTypePlaceholder}
+                                    field-level-help={labels.orgTypeflh} 
+                                    message-when-value-missing={labels.pleaseSpecify} options={orgnizationOptions}
+                                    onchange={handleOrgChange} required>
+                                </lightning-combobox>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="8"
+                                large-device-size="6">
+                                <lightning-combobox label={labels.country} message-when-value-missing={labels.pleaseSpecify}
+                                    options={countryOptions} name="country" placeholder={labels.selectCountry} onchange={handleInput} required>
+                                </lightning-combobox>
+                            </lightning-layout-item>
+                            <template if:true={isOtherOrg}>
+                                <lightning-layout-item size="12" small-device-size="12" medium-device-size="8"
+                                    large-device-size="6" class="slds-p-right_large inputField-mb">
+                                    <lightning-input type="text" label={labels.otherOrg} placeholder={labels.otherOrgplaceholder} onchange={handleInput}
+                                        name="otherOrg" title="" max-length="100">
+                                    </lightning-input>
+                                </lightning-layout-item>
+                            </template>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="8"
+                                large-device-size="6">
+                                <lightning-combobox label={labels.region} message-when-value-missing={labels.pleaseSpecify}
+                                    options={regionOptions} name="region" onchange={handleInput} required>
+                                </lightning-combobox>
+                            </lightning-layout-item>
+                            <template if:false={isOtherOrg}>
+                                <lightning-layout-item size="12" small-device-size="12" medium-device-size="8"
+                                    large-device-size="6" class="slds-p-right_large inputField-mb" title="">
+                                </lightning-layout-item>
+                            </template>
+                                <lightning-layout-item size="12" small-device-size="12" medium-device-size="8"
+                                    large-device-size="6" class="slds-p-right_large">
+                                <h3 class="prod-infoheader">Product Information</h3>
+                                </lightning-layout-item>                            
+                            <template for:each={products} for:item="product">
+                                <lightning-layout-item size="12" key={products.Id} small-device-size="12"
+                                    medium-device-size="12" large-device-size="12">
+                                    <lightning-layout multiple-rows class="prod-cls">
+                                        <lightning-layout-item size="12">
+                                            <div style="display:flex;justify-content:end;">
+                                                <lightning-button-icon icon-name="utility:close"
+                                                    alternative-text="Remove Product" class="remove-product-button"
+                                                    onclick={removeProduct} data-id={product.id}>
+                                                </lightning-button-icon>
+                                            </div>
+                                            <div class="prods-cls">
+                                                <lightning-layout-item size="12" small-device-size="12"
+                                                    medium-device-size="8" large-device-size="8" padding="around-small">
+                                                    <lightning-input label={labels.prodName} title=""
+                                                        data-id={product.id} name="name"
+                                                        message-when-value-missing={labels.pleaseSpecify} max-length="250"
+                                                        value={product.name} onchange={handleprodChange} required>
+                                                    </lightning-input>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item size="12" padding="around-small"
+                                                    small-device-size="12" medium-device-size="4" large-device-size="4">
+                                                    <lightning-input label={labels.size} data-id={product.id} title="" max-length="250" message-when-value-missing={labels.pleaseSpecify}
+                                                        value={product.size} onchange={handleprodChange} name="size" required>
+                                                    </lightning-input>
+                                                </lightning-layout-item>
+                                            </div>
+                                            <div class="prods-cls">
+                                                <lightning-layout-item size="12" padding="around-small"
+                                                    small-device-size="12" medium-device-size="4" large-device-size="4">
+                                                    <!-- <p class="title-cls"><abbr title="required" class="required-symbol">*</abbr>{labels.marketValue}</p>
+                                                    <p class="title-cls" style="font-style:Italic;font-size:10px;">
+                                                        
+                                                    </p> -->
+                                                    <lightning-input label={labels.marketValue} name="marketValue" title="" max-length="10" type="text"
+                                                        value={product.marketValue} data-id={product.id} placeholder={labels.convertCurrency}
+                                                        onchange={handleprodChange} class="market-placeholder" pattern="^\d+(\.\d{1,3})?$" message-when-pattern-mismatch="Please enter a valid number"
+                                                        message-when-value-missing={labels.pleaseSpecify} required>
+                                                    </lightning-input>
+                                                    <p class="cost-cls">{labels.wholesaleCost}</p>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item size="12" padding="around-small"
+                                                    small-device-size="12" medium-device-size="4" large-device-size="4">
+                                                    <lightning-input label={labels.quantity} name="quantity" title="" max-length="10" type="number"
+                                                        data-id={product.id} onchange={handleprodChange}
+                                                        value={product.quantity}
+                                                        message-when-value-missing={labels.pleaseSpecify} required>
+                                                    </lightning-input>
+                                                </lightning-layout-item>
+                                                <lightning-layout-item size="12" padding="around-small"
+                                                    small-device-size="12" medium-device-size="4" large-device-size="4">
+                                                    <lightning-input type="date" label={labels.expDate} message-when-value-missing={labels.pleaseSpecify}
+                                                        data-id={product.id} name="expirationDate"
+                                                        value={product.expirationDate} onchange={handleprodChange} required>
+                                                    </lightning-input>
+                                                </lightning-layout-item>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </lightning-layout-item>
+                            </template>
+
+                            <lightning-layout-item size="12" style="margin-bottom:24px;">
+                                <div class="add-country" onclick={addProduct} role="button">
+                                    <lightning-icon size="xx-small" icon-name="utility:add" variant="inverse"
+                                        class="add-icon">
+                                    </lightning-icon> <span>{labels.addProduct}</span>
+                                </div>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                                large-device-size="12">
+                                <p class="title-cls"><abbr title="required" class="required-symbol">*</abbr>{labels.purpose}</p>
+                                <p class="title-cls" style="font-style:Italic;">
+                                    {labels.purposePflh}
+                                </p>
+                                <lightning-textarea title="" max-length="512" class="prod-handling-cls"
+                                    placeholder={labels.purposeP} message-when-value-missing={labels.pleaseSpecify}
+                                    name="purpose" onchange={handleInput} required>
+                                </lightning-textarea>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                                large-device-size="12">
+                                <p class="title-cls" title=""><abbr title="required" class="required-symbol">*</abbr>
+                                    {labels.influence}</p>
+                                <p class="title-cls" style="font-style:Italic;">
+                                    {labels.influenceflh}
+                                </p>
+                                <lightning-input type="checkbox" class="checkbox-input" name="influenceCheck"
+                                    onchange={handleInput} label={labels.acknowledge} message-when-value-missing={labels.pleaseSpecify} required>
+                                </lightning-input>
+                               <lightning-textarea title="" max-length="512" class="prod-handling-cls" label=""
+                                    placeholder={labels.addComments} message-when-value-missing={labels.pleaseSpecify}
+                                    name="prodHandling" onchange={handleInput}>
+                                </lightning-textarea>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                                large-device-size="12">
+                                <p class="title-cls" title=""><abbr title="required" class="required-symbol">*</abbr>
+                                    {labels.producthandling}</p>
+                                <p class="title-cls" style="font-style:Italic;">{labels.producthandlingflh}
+                                </p>
+                                <lightning-input type="checkbox" class="checkbox-input"
+                                    name="sponsoringDivisionCheckbox" label={labels.acknowledge}
+                                    message-when-value-missing={labels.pleaseSpecify} onchange={handleInput} required>
+                                </lightning-input>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                                large-device-size="12">
+                                <div class="form-radio-group">
+                                    <div class="label-with-help">
+                                        <label class="title-cls"><abbr title="required" class="required-symbol">*</abbr>{labels.pharmacovigilance}</label>
+                                        <p class="title-cls" style="font-style:Italic;"> {labels.pharmacovigilanceFlh}</p>
+                                    </div>
+                                    <lightning-radio-group class="form-radio radioBtn" options={prodOptions}
+                                        onchange={handleChange} data-name="pharmaco" value={selectedValue}
+                                        message-when-value-missing={labels.pleaseSpecify} required>
+                                    </lightning-radio-group>
+                                </div>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                                large-device-size="12">
+                                <p class="title-cls" title=""><abbr title="required" class="required-symbol">*</abbr>
+                                    {labels.dueDiligence}</p>
+                                <p class="title-cls" style="font-style:Italic;">{labels.dueFLH}
+                                </p>
+                                <lightning-input type="checkbox" class="checkbox-input" name="dueDiligence"
+                                    label={labels.acknowledge} message-when-value-missing={labels.pleaseSpecify}
+                                    onchange={handleInput} required>
+                                </lightning-input>
+
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                                large-device-size="12">
+                                <div class="form-radio-group">
+                                    <div class="label-with-help">
+                                        <label class="title-cls"><abbr title="required" class="required-symbol">*</abbr>{labels.md}</label>
+                                        <p class="title-cls" style="font-style:Italic;">{labels.mdFlh}</p>
+                                    </div>
+                                    <lightning-radio-group class="form-radio-md radioBtn mdradio" options={taxOptions}
+                                        onchange={handleChange} data-name="mdApp" value={selectedValue}
+                                        message-when-value-missing={labels.pleaseSpecify} required>
+                                    </lightning-radio-group>
+                                </div>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                                large-device-size="12" if:true={mdFilesection} class="fileSectioncls" style="margin-bottom:12px;">
+                                <lightning-input type="text" label={labels.mdApproverName} name="mdApprover" max-length="100"
+                                    onchange={handleInput} message-when-value-missing={labels.pleaseSpecify} required>
+                                </lightning-input>
+                                <div class="slds-form-element">
+                                    <div class="downloadBtn">
+                                        <span class="slds-form-element__label"><abbr title="required" class="required-symbol">*</abbr>{labels.uploadMD}</span>
+                                    </div>
+                                    <div class="slds-form-element__control">
+                                        <div class="slds-file-selector slds-file-selector_images"
+                                            style="background: #00000005;">
+                                            <div class="slds-file-selector__dropzone file-proposal">
+                                                <input type="file" class="slds-file-selector__input slds-assistive-text"
+											 id="file-upload-input-120" aria-labelledby="file-selector-primary-label-117 file-selector-secondary-label120"
+											 name="mdFile" onchange={handleFileInput} required/>
+                                                <label class="slds-file-selector__body " for="file-upload-input-120" id="file-selector-secondary-label120">
+											<lightning-icon class="upload-icon" icon-name="utility:upload" size="x-large" alternative-text="Upload" title="Upload">
+											</lightning-icon>
+											<span class="slds-file-selector__text">Click on this area to upload File</span>
+                                            <span if:true={mdFileConfirmation} class="file_sub"
+                                            style="color: rgba(219, 30, 40, 1)">{labels.uploadNewFile}</span>
+											</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="file-invalid mdFile" if:true={mdFileConfirmation}>
+                                        <b style="text-decoration:underline;font-family:'InventionRg';font-size:14px;">File Uploaded : </b>
+                                        {mdMsg}</p>
+                                    </div>
+                                    <div if:false={mdFileConfirmation}>
+                                        <p class="no-file">{mdMsg}</p>
+                                    </div>
+                                </div>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                                large-device-size="12">
+                                <div class="label-with-help">
+                                    <label class="title-cls"><abbr title="required" class="required-symbol">*</abbr>{labels.legalApprover}</label>
+                                    <p class="title-cls" style="font-style:Italic;">{labels.legalFLH}</p>
+                                </div>
+                                <lightning-radio-group class="form-radio-legal radioBtn" options={taxOptions}
+                                    onchange={handleChange} data-name="legalApp"
+                                    message-when-value-missing={labels.pleaseSpecify} required>
+                                </lightning-radio-group>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                                large-device-size="12" if:true={approverFilesection} class="fileSectioncls" style="margin-bottom:12px;">
+                                <lightning-input type="text" label={labels.legalApproverName} name="legalApprover" max-length="100"
+                                    onchange={handleInput} message-when-value-missing={labels.pleaseSpecify} required>
+                                </lightning-input>
+                                <div class="slds-form-element">
+                                    <div class="downloadBtn">
+                                        <span class="slds-form-element__label"><abbr title="required" class="required-symbol">*</abbr>{labels.legalUpload}</span>
+                                    </div>
+                                    <div class="slds-form-element__control">
+                                        <div class="slds-file-selector slds-file-selector_images"
+                                            style="background: #00000005;">
+                                            <div class="slds-file-selector__dropzone file-proposal">
+                                                <input type="file" class="slds-file-selector__input slds-assistive-text"
+											 id="file-upload-input-121" aria-labelledby="file-selector-primary-label-117 file-selector-secondary-label121"
+											 name="uploadLegal" onchange={handleFileInput} required/>
+                                                <label class="slds-file-selector__body " for="file-upload-input-121" id="file-selector-secondary-label121">
+											<lightning-icon class="upload-icon" icon-name="utility:upload" size="x-large" alternative-text="Upload" title="Upload">
+											</lightning-icon>
+                                            <!-- <span class="slds-text-color_error file-error-message" style="display: none;">Please upload a file.</span> -->
+											<span class="slds-file-selector__text">{labels.fileArea}</span>
+                                            <span if:true={legalConfirmation} class="file_sub"
+                                            style="color: rgba(219, 30, 40, 1)">{labels.uploadNewFile}</span>
+											</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- <span class="slds-text-color_error file-error-message" style="display: none;font-family:'InventionRg';font-size:14px;" if:false={legalConfirmation} >Please upload to continue.</span> -->
+                                    <div class="file-invalid uploadLegal" if:true={legalConfirmation}>
+                                        <b style="text-decoration:underline;font-family:'InventionRg';font-size:14px;">File Uploaded:</b>
+                                        {legalUploadMsg}
+                                    </div>
+                                    <div if:false={legalConfirmation}>
+                                        <p class="no-file">{legalUploadMsg}</p>
+                                    </div>
+                                </div>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                                large-device-size="12">
+                                <div class="label-with-help">
+                                    <label class="title-cls"><abbr title="required" class="required-symbol">*</abbr>{labels.compliance}</label>
+                                    <p class="title-cls" style="font-style:Italic;">{labels.complianceFlh}</p>
+                                </div>
+                                <lightning-radio-group class="form-radio-comp radioBtn" options={taxOptions}
+                                    onchange={handleChange} value={selectedValue}
+                                    data-name="comApp" message-when-value-missing={labels.pleaseSpecify} required>
+                                </lightning-radio-group>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                                large-device-size="12" if:true={comFilesection} class="fileSectioncls" style="margin-bottom:12px;">
+                                <lightning-input type="text" label={labels.complianceName} name="compliance"  max-length="100"
+                                    message-when-value-missing={labels.pleaseSpecify} onchange={handleInput} required>
+                                </lightning-input>
+                                <div class="slds-form-element">
+                                    <div class="downloadBtn">
+                                        <span class="slds-form-element__label"><abbr title="required" class="required-symbol">*</abbr>{labels.complianceUpload}</span>
+                                    </div>
+                                    <div class="slds-form-element__control">
+                                        <div class="slds-file-selector slds-file-selector_images"
+                                            style="background: #00000005;">
+                                            <div class="slds-file-selector__dropzone file-proposal">
+                                                <input type="file" class="slds-file-selector__input slds-assistive-text"
+											 id="file-upload-input-122" aria-labelledby="file-selector-primary-label-117 file-selector-secondary-label122"
+											 name="uploadCompliance" onchange={handleFileInput} required/>
+                                                <label class="slds-file-selector__body " for="file-upload-input-122" id="file-selector-secondary-label122">
+											<lightning-icon class="upload-icon" icon-name="utility:upload" size="x-large" alternative-text="Upload" title="Upload">
+											</lightning-icon>
+											<span class="slds-file-selector__text">{labels.fileArea}</span>
+                                            <span if:true={complianceConfirmation} class="file_sub"
+                                            style="color: rgba(219, 30, 40, 1)">{labels.uploadNewFile}</span>
+											</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="slds-text-color_error file-error-message" style="display: none;font-family:'InventionRg';font-size:14px;" if:false={complianceConfirmation} >Please upload a file.</span>
+                                    <div class="file-invalid uploadCompliance" if:true={complianceConfirmation}>
+                                        <b style="text-decoration:underline;font-family:'InventionRg';font-size:14px;">File Uploaded:</b>
+                                        {complianceMsg}
+                                    </div>
+                                    <div if:false={complianceConfirmation}>
+                                        <p class="no-file">{complianceMsg}</p>
+                                    </div>
+                                </div>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                                large-device-size="12">
+                                <lightning-radio-group class="form-radio-approver" data-name="allApprovers"
+                                    label={labels.confirm}
+                                    options={taxOptions} message-when-value-missing={labels.pleaseSpecify}
+                                    onchange={handleChange} required>
+                                </lightning-radio-group>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                                large-device-size="12">
+                                <div class="slds-form-element">
+                                    <div class="downloadBtn">
+                                        <span class="slds-form-element__label">{labels.otherUpload}</span>
+                                    </div>
+                                    <div class="slds-form-element__control">
+                                        <div class="slds-file-selector slds-file-selector_images"
+                                            style="background: #00000005;">
+                                            <div class="slds-file-selector__dropzone file-proposal">
+                                                <input type="file" class="slds-file-selector__input slds-assistive-text"
+											 id="file-upload-input-119" aria-labelledby="file-selector-primary-label-117 file-selector-secondary-label118"
+											 name="uploadOtherFile" onchange={handleFileInput} required/>
+                                                <label class="slds-file-selector__body " for="file-upload-input-119" id="file-selector-secondary-label118">
+											<lightning-icon class="upload-icon" icon-name="utility:upload" size="x-large" alternative-text="Upload" title="Upload">
+											</lightning-icon>
+											<span class="slds-file-selector__text">{labels.fileArea}</span>
+                                            <span if:true={otherFileConfirmation} class="file_sub"
+                                            style="color: rgba(219, 30, 40, 1)">{labels.uploadNewFile}</span>
+											</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="file-invalid uploadOtherFile">
+                                        <b style="text-decoration:underline;font-family:'InventionRg';font-size:14px;">File Uploaded: </b>{otherFileMsg}
+                                    </div>
+                                </div>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                                large-device-size="12">
+                                <lightning-textarea label={labels.comments} name="comments" onchange={handleInput}  max-length="512">
+                                </lightning-textarea>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                    <div class="dr-form_btnGroup" style="margin-top:32px;">
+                        <lightning-button role="button" class="lt-button" variant="base" label={labels.sendReq}
+                            title="Send Request" onclick={handleSubmit}>
+                        </lightning-button>
+                        <lightning-button role="button" class="lt-button cancel" variant="base" label={labels.cancel}
+                            title="Cancel">
+                        </lightning-button>
+                    </div>
+                </div>
+            </div>
+
+            <div if:true={showSpinner}>
+                <c-pds-spinner></c-pds-spinner>
+            </div>
+            <div if:true={mDshowSection}>
+                <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01">
+                    <div class="slds-modal slds-fade-in-open slds-align_absolute-center modalcss">
+                        <div class="cancel-popup">
+                            <p class="title-cls" style="font-weight:700">{labels.popupHeader}</p>
+                            <p class="comm-content">{labels.mdpopup}</p>
+                            <div class="pop-btns">
+                                <lightning-button role="button" class="lt-button" variant="base" label="Okay"
+                                    data-name="mdsection" title="Okay" onclick={onOkclick}></lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+            </div>
+            <div if:true={legalshowSection}>
+                <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01">
+                    <div class="slds-modal slds-fade-in-open slds-align_absolute-center modalcss">
+                        <div class="cancel-popup">
+                            <p class="title-cls" style="font-weight:700">{labels.popupHeader}</p>
+                            <p class="comm-content">{labels.legalpopup}</p>
+                            <div class="pop-btns">
+                                <lightning-button role="button" class="lt-button" variant="base" label="Okay"
+                                    title="Okay" onclick={onOkclick} data-name="legalsection"></lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+            </div>
+            <div if:true={compshowSection}>
+                <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01">
+                    <div class="slds-modal slds-fade-in-open slds-align_absolute-center modalcss">
+                        <div class="cancel-popup">
+                            <p class="title-cls" style="font-weight:700">{labels.popupHeader}</p>
+                        <p class="comm-content">{labels.compliancepopup}</p>
+                            <div class="pop-btns">
+                                <lightning-button role="button" class="lt-button" variant="base" label="Okay"
+                                    title="Okay" onclick={onOkclick} data-name="comsection"></lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+            </div>
+            <div if:true={confirmSection}>
+                <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01">
+                    <div class="slds-modal slds-fade-in-open slds-align_absolute-center modalcss">
+                        <div class="cancel-popup">
+                            <p class="title-cls" style="font-weight:700">{labels.allApproversPopHeader}</p>
+                            <p class="comm-content">{labels.allApproversPop}</p>
+                            <div class="pop-btns">
+                                <lightning-button role="button" class="lt-button" variant="base" label="Okay"
+                                    title="Okay" onclick={onOkclick} data-name="onConfirmSection"></lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+            </div>
+        </template>
+        <div if:true={showSpinner}>
+            <c-pds-spinner></c-pds-spinner>
+        </div>
+    </template>

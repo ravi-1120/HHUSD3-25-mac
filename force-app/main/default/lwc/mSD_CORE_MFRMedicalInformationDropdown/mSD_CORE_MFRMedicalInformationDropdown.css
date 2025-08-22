@@ -1,0 +1,1697 @@
+* {
+    font-family: Invention !important;
+}
+
+.maincontainer {
+    background-color: #F3F3F3;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 90vh;
+    font-family: Invention;
+}
+
+.removeCursor {
+    cursor: pointer;
+    pointer-events: none;
+    text-decoration: none !important;
+}
+
+.bannercls {
+    position: relative;
+    width: 100%;
+    background-color: #5450E4;
+    height: 141px;
+    font-family: Invention;
+}
+
+.label-cls {
+    /* color: var(--text-secondary, rgba(0, 0, 0, 0.6)); */
+    text-align: left;
+    font-family: Invention;
+    font-size: 12px;
+    line-height: 12px;
+    letter-spacing: 0.15px;
+    font-weight: 400;
+    background: #fff;
+    position: absolute;
+    margin-left: 12px;
+    margin-top: -4px;
+    padding: 0 5px;
+    /*transition: color 0.3s;*/
+}
+
+.label-cls-purple {
+    color: var(--Secondary-Neutral-Dark-Text, var(--Gray-Scale-text-dark, #333)) !important;
+
+}
+
+.bannercls img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    font-family: Invention;
+}
+
+.container {
+    padding: 0 16px;
+    width: 100%;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    height: auto;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin-top: -104px;
+    font-family: Invention;
+    margin-bottom: 80px !important;
+}
+
+.boxshadow_cls {
+    background: #FFFFFF;
+    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.09), 0px 3px 14px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 1128px;
+    height: auto;
+    min-height: 885px;
+    top: 104px;
+    left: 156px;
+    padding: 40px 24px;
+    gap: 40px;
+    border-radius: 10px;
+    opacity: 1;
+    font-family: Invention;
+}
+
+.breadcrumbs {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 16px;
+    font-family: Invention;
+}
+
+.breadcrumbs a {
+    color: #5450E4;
+    text-decoration: underline;
+    /*margin-right: 2px;*/
+}
+
+.information {
+    width: 100%;
+    /* max-width: 85%; */
+    gap: 16px;
+    opacity: 0px;
+    font-family: Invention;
+}
+
+.title-section {
+    width: 100%;
+    height: auto;
+}
+
+.title-section a {
+    /*color: #5450E4;*/
+    color: #4E4BD3;
+    font-size: 16px;
+    font-weight: 700 !important;
+    font-family: Invention;
+}
+
+.breadcrumbs span {
+    color: #5450E4;
+    margin: 0 8px;
+}
+
+.defaultOption {
+    color: #CCC !important;
+}
+
+.title-section h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 9px;
+    font-family: 'Invention';
+}
+
+.title-section h2 {
+    color: #000 !important;
+    font-family: 'Invention';
+    font-size: 24px !important;
+    font-style: normal !important;
+    font-weight: 700 !important;
+    margin-bottom: 8px;
+    line-height: 36px;
+}
+
+.contact-info a {
+    color: #5450E4;
+    text-decoration: underline;
+    font-family: Invention;
+}
+
+.title-section p {
+    margin-bottom: 16px;
+    font-size: 16px;
+    font-family: Invention;
+}
+
+.title-section p a {
+    text-decoration: underline !important;
+    font-weight: 700 !important;
+}
+
+.notice {
+    background-color: #EDEDFC;
+    padding: 16px;
+    margin-bottom: 16px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 939px;
+    height: auto;
+    font-family: Invention;
+}
+
+.notice p {
+    color: #000000 !important;
+}
+
+.notice .icon {
+    min-width: 24px;
+    height: 24px;
+    border: 3px solid #5450E4;
+    border-radius: 50%;
+    color: #5450E4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 16px;
+    font-family: Invention;
+}
+
+.notice .icon::before {
+    content: '!';
+    font-size: 16px;
+    font-weight: bold;
+    color: #5450E4;
+    margin-top: 4px;
+}
+
+.company-info {
+    font-size: 14px;
+    width: 100%;
+    max-width: 939px;
+    font-family: Invention;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #EAEAEA;
+    line-height: normal !important;
+    font-weight: 400 !important;
+}
+
+.ci-link {
+    text-decoration: underline !important;
+    color: #5450E4 !important;
+    font-weight: 700;
+}
+
+.company-info p {
+    margin-bottom: 0;
+    color: #333333 !important;
+}
+
+.contact-info {
+    font-family: Invention;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    margin-bottom: 16px;
+    width: 100%;
+    max-width: 772px;
+    color: #333333 !important;
+}
+
+.search-section {
+    padding-top: 40px;
+    width: 100%;
+    height: auto;
+    gap: 16px;
+    opacity: 0px;
+    line-height: 24px;
+    font-family: Invention;
+    color: #333333 !important;
+}
+
+
+.search-fields {
+    display: flex;
+    gap: 24px;
+    margin-top: 16px;
+    font-family: Invention;
+    width: 100%;
+}
+
+.search-fields label {
+    font-size: 12px;
+    margin-bottom: 8px;
+    font-family: Invention;
+}
+
+.search-fields .form-field {
+    width: 100%;
+    max-width: 458px;
+}
+
+option {
+    width: 100% !important;
+}
+
+.search-product select:hover,
+.search-keywords input:hover,
+.slds-form-element input:hover,
+.question-request textarea:hover {
+    border: 1px solid #5450B4 !important;
+}
+
+.search-product select,
+.search-keywords input {
+    padding: 16px 12px;
+    border: 1px solid #CCC;
+    width: 100%;
+    border-radius: 4px;
+    height: 56px;
+    gap: 0px;
+    opacity: 0px;
+    font-family: Invention;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: 0.15000000596046448px;
+    text-align: left;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+}
+
+.search-product input:focus,
+.search-product input:focus-visible,
+.question-request textarea:focus,
+.question-request textarea:focus-visible {
+    border: 2px solid #5450E4 !important;
+    outline: none;
+}
+
+.slds-combobox__input:focus {
+    --slds-c-input-shadow: none !important;
+    box-shadow: none !important;
+}
+
+.slds-form-element input:focus,
+.slds-form-element input:focus-visible {
+    border: 2px solid #5450E4 !important;
+}
+
+.search-product select:focus-visible {
+    border: 2px solid #5450E4 !important;
+    outline: none;
+}
+
+.search-product {
+    position: relative;
+}
+
+.icon_down {
+    position: absolute;
+    top: 20px;
+    right: 10px;
+}
+
+.search-keywords input:focus {
+    border: 2px solid #5450E4 !important;
+    outline: none;
+}
+
+.hr {
+    border: 1px solid #EAEAEA
+}
+
+.product-input {
+    height: 56px;
+    padding: 16px 12px 16px 12px;
+    border-radius: 5px;
+    width: 100%;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    color: var(--text-primary, rgba(0, 0, 0, 0.87));
+    font-family: Invention;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    /* 150% */
+    letter-spacing: 0.15px;
+}
+
+.keyword-input {
+    height: 56px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    box-sizing: border-box;
+    font-family: Invention;
+}
+
+.dropdown {
+    max-height: 367px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-top: 5px;
+    background-color: white;
+    position: absolute;
+    z-index: 10;
+    font-family: Invention;
+    width: 100%;
+}
+
+.modal .dropdown {
+    width: 50% !important;
+}
+
+.dropdown-item {
+    padding: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-family: Invention;
+}
+
+.dropdown-item:hover {
+    background-color: #f0f0f0;
+    font-family: Invention;
+}
+
+.search-button button {
+    background-color: #5450E4;
+    color: var(--Neutral-White, #FFF);
+    border: none;
+    cursor: pointer;
+    width: 117px;
+    height: 56px;
+    padding: 16px;
+    gap: 20px;
+    border-radius: 5px;
+    font-family: Invention;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 0.862px;
+}
+
+.search-button button:hover {
+    background-color: #4945C7;
+    border-radius: 5px;
+}
+
+.spacer-line {
+    height: 1px;
+    width: 100%;
+    border-bottom: 1px solid #D8D8D8;
+    margin: 24px 0;
+}
+
+.results-section {
+    background-color: #f7f7f7;
+    margin-top: 16px;
+    width: 100%;
+    padding: 24px;
+    gap: 24px;
+    border-radius: 10px;
+    font-family: Invention;
+}
+
+.results .results-block a {
+    color: #5450E4;
+    font-size: 14px;
+    font-family: Invention;
+}
+
+.results-section h2 {
+    font-family: Invention;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 27px;
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.results h3 {
+    font-family: Invention;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 30px;
+    text-align: left;
+}
+
+.results-section .links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+}
+
+.results-section .links a {
+    align-items: center;
+    gap: 4px;
+    display: inline-flex;
+    text-decoration: underline;
+    font-weight: 400;
+    line-height: 21px;
+    text-align: left;
+    color: #5450E4;
+    font-size: 14px;
+}
+
+.line {
+    margin-top: 15%;
+}
+
+
+.productresult {
+    width: 100%;
+    padding: 16px 0;
+    gap: 16px;
+    border-radius: 4px 0px 0px 0px;
+    opacity: 0px;
+}
+
+/* Specific styles for 'Prescribing information' link */
+
+
+/* Icon size for both links */
+.doc-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.error-message {
+    color: #D32F2F;
+    font-size: 12px;
+    margin-top: 4px;
+    font-family: Invention;
+    font-weight: 400;
+    line-height: 19.92px;
+    letter-spacing: 0.4000000059604645px;
+    text-align: left;
+    margin-left: 1rem;
+}
+
+.results-list {
+    width: 100%;
+    max-width: 100%;
+    margin: 24px auto;
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 24px;
+    gap: 24px;
+    background-color: #FFFFFF;
+    margin-bottom: 16px;
+}
+
+.openbtn {
+    padding: 16px 0px;
+}
+
+.result-item p {
+    font-family: Invention;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24px;
+    margin: 0;
+}
+
+.open-button {
+    width: 70px;
+    height: 32px;
+    padding: 7px 16px;
+    gap: 16px;
+    border: none;
+    border-radius: 5px 5px 5px 5px;
+    background-color: #5450E4;
+    line-height: 18px;
+    letter-spacing: 0.86px;
+    align-content: center;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    opacity: 1;
+}
+
+.separator {
+    border: none;
+    height: 14px;
+    background-color: #f0f0f0;
+    margin: 0;
+}
+
+.results {
+    width: 100%;
+    gap: 24px;
+}
+
+.results-block {
+    width: 100%;
+    gap: 8px;
+}
+
+.results-section .links a:hover {
+    text-decoration: underline;
+}
+
+.links {
+    gap: 8px;
+}
+
+.results-section .no-results {
+    margin-top: 20px;
+}
+
+/* .results-section .results .results-block h3 {
+    font-family: Invention;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 30px; 
+    margin-bottom: 8px;
+} */
+.heading {
+    font-family: Invention;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 30px;
+    margin-bottom: 8px;
+}
+
+.sub-heading {
+    font-family: Invention;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    margin-bottom: 8px;
+}
+
+.para {
+    font-family: Invention;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 21px;
+    margin-bottom: 24px;
+}
+
+.results-section .no-results ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    color: #666;
+}
+
+.results-section .no-results ul li {
+    margin-bottom: 10px;
+}
+
+/* Modal Background */
+.modal {
+    display: block;
+    /* Visible when showModal is true */
+    position: absolute;
+    z-index: 1;
+    right: 17%;
+    /*Set to 224px from the left */
+    /* bottom: 9%; Set to 89px from the top */
+    top: 0%;
+    width: 66%;
+    /* Fixed width of 993px */
+    height: auto%;
+    /* Hug height */
+    background-color: rgba(255, 255, 255, 1);
+    /* White background */
+    border-radius: 4px 0px 0px 0px;
+    /* Border radius */
+    border: 1px solid #eaeaea;
+    /* 1px border on the top */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    opacity: 1;
+    padding: 40px 40px 24px 40px;
+    overflow: hidden;
+}
+
+
+/* Modal Header: Title and Close Button */
+.modal-content {
+    width: 100%;
+    /* Fill width */
+    height: auto;
+    /* Hug height */
+    gap: 24px;
+    /* Gap between elements */
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 64px;
+}
+
+/* Disable scrolling when modal is open */
+.no-scroll {
+    overflow: hidden;
+}
+
+.icon_down_modal {
+    position: absolute;
+    bottom: 20px;
+    right: 53%;
+}
+
+.modal-content h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 4px;
+}
+
+.modal-content p {
+    font-size: 16px;
+    color: #666;
+    padding-top: 16px;
+}
+
+.modal-content p.error-message {
+    color: #D32F2F !important;
+    font-size: 12px;
+    margin-top: 3px;
+    font-family: Invention;
+    font-weight: 400;
+    letter-spacing: 0.4000000059604645px;
+    text-align: left;
+    padding-top: 0;
+    margin-left: 14px;
+}
+
+.close {
+    color: #5450E4;
+    cursor: pointer;
+    align-self: flex-end;
+    border: 2px solid #5450E4;
+    padding: 9px;
+    border-radius: 5px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+}
+
+.close:hover {
+    color: #000;
+}
+
+.close_icon {
+    max-width: 16px;
+    height: 16px;
+}
+
+/* Product Input Field and Text Area */
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    /* Gap between form fields */
+    width: 100%;
+    /* Fill width */
+    height: auto;
+    /* Hug height */
+    padding-top: 24px;
+}
+
+.modal-form select,
+.modal-form textarea,
+.modal-form input[type="text"] {
+    width: 50%;
+    /* Fill width */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+/* Textarea Specific Styling */
+textarea {
+    height: 226px;
+    /* Fixed height for textarea */
+    resize: none;
+}
+
+.modal-footer {
+    margin-top: -2px;
+}
+
+/* Privacy Text */
+.privacy-text {
+    font-size: 0.875rem;
+    color: #666;
+}
+
+.question-request textarea {
+    width: 100%;
+    margin-bottom: -8px;
+}
+
+.privacy-text a {
+    color: #5450E4;
+    font-weight: 900;
+    text-decoration: underline;
+}
+
+/* Submit Button */
+.submit-button {
+    padding: 11px 16px;
+    background-color: #fff;
+    color: #5450E4;
+    border: 2px solid #5450E4;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: Invention;
+    font-size: 14px;
+    font-style: normal;
+    text-align: center;
+    font-feature-settings: 'liga'off, 'clig'off;
+    font-weight: 700;
+    line-height: 18px;
+    /* 128.571% */
+    letter-spacing: 0.862px;
+}
+
+.submit-button:hover {
+    background-color: rgb(227, 227, 227) !important;
+}
+
+.buttonClass {
+    display: flex;
+    justify-content: end;
+    padding: 24px 40px;
+    background-color: #FFFFFF;
+    border-top: 1px solid #D8D8D8;
+}
+
+/* Error Border for Inputs */
+.error-border {
+    border: 2px solid #D32F2F !important;
+}
+
+.noresultsList {
+    list-style: unset !important;
+    padding: 0px 1.5rem;
+    font-family: Invention;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 21px;
+}
+
+.slds-combobox__input:focus,
+.slds-input:focus {
+    background-color: var(--input-color-background-focus);
+}
+
+.slds-input-has-icon_right .slds-input_faux {
+    --slds-c-input-spacing-horizontal-end: 2rem;
+}
+
+.slds-form-element input {
+    background: unset !important;
+}
+
+input:-internal-autofill-selected {
+    background: none !important;
+}
+
+input:webkit-autofill,
+input:moz-autofill {
+    background: none !important;
+}
+
+.slds-input_faux:not(.slds-combobox__input-value) {
+    color: unset !important;
+}
+
+.slds-icon_container {
+    z-index: 0;
+}
+
+.slds-input-has-icon .slds-input__icon {
+    width: 1.5rem !important;
+    height: 1.5rem !important;
+    top: 40% !important;
+}
+
+.slds-icon_x-small {
+    position: absolute;
+    top: 5px;
+    right: 4px;
+}
+
+/* .slds-dropdown{
+    position: absolute;
+    display: block;
+} */
+.slds-dropdown_length-5 {
+    -webkit-overflow-scrolling: touch;
+    max-height: 320px !important;
+    overflow-y: auto;
+    background: #fff !important;
+    z-index: 1 !important;
+    position: absolute !important;
+}
+
+.slds-dropdown_length-5::-webkit-scrollbar {
+    width: 8px !important;
+}
+
+.slds-dropdown_length-5::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 10px;
+}
+
+.modal-form .modaldropdown {
+    width: 50%;
+    position: absolute;
+    left: 25%;
+}
+
+/* Pagination CSS */
+.pagination {
+    display: flex;
+    flex-direction: row;
+    gap: 32px;
+    align-items: flex-start;
+    justify-content: center;
+    align-self: stretch;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.pagination-button {
+    border-radius: 4px;
+    display: flex;
+    flex-direction: row;
+    gap: 0px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    cursor: pointer;
+}
+
+.buttton-master2 {
+    background: #fff;
+    /* var(--secondary-gray, #f7f7f7); */
+    border-radius: 5px;
+    padding: 11px 16px 11px 16px;
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    width: 127px;
+    height: 40px;
+}
+
+.left-icon {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.icon6 {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    position: relative;
+    overflow: visible;
+}
+
+.button-text2 {
+    color: var(--neutral-dark-text, #333333);
+    text-align: center;
+    font-family: "Invention";
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: 0.86px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.numbers {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.pagination-button2 {
+    background: var(--primary-atlernative-primary, #5450e4);
+    border-radius: 4px;
+    padding: 11px 16px 11px 16px;
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    position: relative;
+    cursor: pointer;
+}
+
+.button-text3 {
+    color: var(--neutral-white, #ffffff);
+    text-align: center;
+    font-family: Invention !important;
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: 0.86px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pagination-button3 {
+    background: #fff;
+    /* var(--secondary-gray, #f7f7f7); */
+    border-radius: 4px;
+    padding: 11px 16px 11px 16px;
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    position: relative;
+    cursor: pointer;
+}
+
+.pagination-button4 {
+    background: #fff;
+    /* var(--secondary-gray, #f7f7f7); */
+    border-radius: 4px;
+    padding: 11px 16px 11px 16px;
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    cursor: pointer;
+    width: 99px;
+    height: 40px;
+}
+
+.custom_modal_content {
+    padding: 64px 132px 64px 133px;
+}
+
+.right-icon {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.icon7 {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    position: relative;
+    overflow: visible;
+}
+
+.slds-modal__content {
+    width: 740px;
+    height: 269px;
+    overflow: hidden;
+}
+
+/* .mirModal{
+padding: 40px;
+} */
+.slds-modal-header {
+    position: sticky;
+    top: 0;
+    background-color: #ffffff;
+    padding: 40px 40px 0px 40px;
+}
+
+.slds-mirModal-content {
+    padding: 0px 40px 40px 40px;
+}
+
+.displaydocName {
+    margin-top: 3px;
+}
+
+.genericName {
+    font-weight: 100;
+}
+
+.resultdescription {
+    margin: 8px auto;
+}
+
+.text-info {
+    font-size: 14px;
+}
+
+/* Pagination CSS */
+.mirModalLink {
+    color: #5450E4 !important;
+    text-decoration: underline !important;
+}
+
+.custom-slds-modal {
+    position: absolute;
+    top: 0%;
+    right: 15%;
+    left: 15%;
+    z-index: 9001;
+    background-color: white;
+    height: 697px;
+    overflow-y: auto;
+    border-radius: 2px;
+}
+
+.custom-slds-modal::-webkit-scrollbar {
+    width: 10px;
+}
+
+.success-modal {
+    position: fixed !important;
+    top: 15% !important;
+    background-color: unset;
+}
+
+.removeBg {
+    background-color: unset;
+}
+
+.custom-modal {
+    width: 100%;
+    max-width: 740px;
+    height: auto;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.custom-modal-header {
+    background-color: #1a3755;
+    height: auto;
+    position: relative;
+    border-radius: 8px 8px 0 0;
+}
+
+/* .custom-modal-header img {
+       width: 100%;
+    height: auto;
+} */
+.SuccessImg {
+    width: 740px;
+    height: 320px;
+}
+
+.custom-close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    color: white;
+    z-index: 999;
+    width: 38px;
+    height: 38px;
+}
+
+.custom-button {
+    min-width: 120px;
+    padding: 9px 16px;
+}
+
+.title {
+    font-family: Invention;
+    font-size: 36px;
+    line-height: 45px;
+    font-weight: 700;
+    color: #333333;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.caption {
+    font-family: Invention;
+    font-size: 16px;
+    line-height: 24px;
+    color: #333333;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.dashboard_btn {
+    background-color: #5450E4;
+    width: 110px;
+    height: 40px;
+    padding: 7px 16px;
+    text-align: center;
+    font-family: Invention;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0.862px;
+}
+
+.close_btn {
+    border-color: #5450E4;
+    color: #5450E4;
+    width: 110px;
+    height: 40px;
+    padding: 11px 16px;
+    text-align: center;
+    font-family: Invention;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0.862px;
+}
+
+.close_btn:hover {
+    background-color: rgb(227, 227, 227) !important;
+}
+
+.action_btns {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: 12px;
+    row-gap: 16px;
+}
+
+/*text area*/
+/* Container to position the label */
+.question-request {
+    position: relative;
+    display: inline-block;
+}
+
+/* Styling for the textarea */
+/* textarea {
+    padding: 12px;
+    width: 300px;
+    height: 100px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+} */
+
+/* Initially hide the label */
+.placeholder-label {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    color: #aaa;
+    font-size: 16px;
+    transition: 0.2s ease;
+    pointer-events: none;
+}
+
+/* Move label up when focused or there is text in the textarea */
+textarea:focus+.placeholder-label,
+textarea:not(:placeholder-shown)+.placeholder-label {
+    top: -7px;
+    left: 8px;
+    font-size: 12px;
+    color: #333;
+    background-color: #fff;
+}
+
+/*text area*/
+
+.slds-listbox_vertical .slds-listbox__option_plain {
+    padding: 6px 16px !important;
+}
+
+.slds-truncate {
+    overflow: unset !important;
+    text-overflow: unset !important;
+    white-space: unset !important;
+    word-wrap: break-word !important;
+    color: #333333;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    align-self: stretch;
+}
+
+@media only screen and (max-width:991px) {
+    .custom-modal {
+        width: auto;
+    }
+}
+
+@media only screen and (max-width:768px) {
+    .search-fields {
+        flex-wrap: wrap;
+        max-width: 100%;
+        gap: 16px;
+    }
+
+    .slds-modal-header {
+        padding: 24px 16px 0px 16px;
+    }
+
+    .slds-mirModal-content {
+        padding: 0px 16px 24px 16px;
+    }
+
+    .custom_modal_content {
+        padding: 24px;
+    }
+
+    .search-fields .form-field {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .search-button {
+        margin-top: 8px;
+    }
+
+    .results-section {
+        padding: 16px 24px;
+    }
+
+    .search-fields .search-button,
+    .search-fields .search-button button {
+        width: 100%;
+    }
+
+    .notice {
+        padding: 16px;
+        margin-bottom: 24px;
+    }
+
+    .links {
+        align-items: flex-start !important;
+        flex-direction: column;
+    }
+
+    .spacer-line {
+        margin: 16px 0;
+    }
+
+    .result-item {
+        padding: 16px 24px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .result-item .open-button {
+        width: 100%;
+    }
+
+    .title-section p,
+    .contact-info {
+        margin-bottom: 24px;
+    }
+
+    .company-info {
+        padding-bottom: 24px;
+    }
+
+    .contact-info a {
+        word-break: break-all;
+    }
+
+    .search-section {
+        padding-top: 24px;
+    }
+
+    .submit-button {
+        padding: 11px 16px;
+        background-color: #fff;
+        color: #5450E4;
+        border: 2px solid #5450E4;
+        border-radius: 5px;
+        width: 100%;
+        cursor: pointer;
+        font-family: Invention;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 700;
+    }
+
+    .search-button button:hover {
+        background-color: #4945C7;
+        border-radius: 5px;
+    }
+
+    .modal_product_DropDown {
+        width: 100% !important;
+    }
+
+    .custom-slds-modal {
+        overflow-y: auto;
+    }
+
+    .modal-content h2 {
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-content p {
+        font-size: 14px;
+    }
+
+    .close {
+        margin-bottom: 18px;
+    }
+
+    .buttonClass {
+        padding: 16px;
+    }
+
+    .results-section .results .results-block p {
+        margin-bottom: 16px;
+    }
+
+    .modal-content {
+        margin-bottom: 0px;
+    }
+
+    .modal-form {
+        padding-top: 16px;
+        gap: 16px;
+    }
+
+    .breadcrumbs {
+        margin: 0px 8px 8px 8px;
+    }
+
+    .openbtn {
+        padding: 0px;
+        width: 100%;
+    }
+
+    .modal-form .modaldropdown {
+        width: 100% !important;
+        left: 50% !important;
+    }
+
+    .action_btns {
+        display: grid;
+        justify-content: flex-start;
+    }
+
+    .dashboard_btn {
+        width: 295px;
+        height: 40px;
+        padding: 7px 16px;
+    }
+
+    .close_btn {
+        width: 295px;
+        height: 40px;
+        padding: 7px 16px;
+    }
+
+    .slds-modal__container {
+        width: 343px !important;
+        margin: 0 auto;
+    }
+
+    .SuccessImg {
+        width: 343px;
+        height: 286px !important;
+    }
+
+    .custom-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        color: white;
+        z-index: 999;
+        width: 38px;
+        height: 38px;
+    }
+
+    .title {
+        width: 128px;
+        height: 43px;
+        font-family: Invention;
+        font-size: 32px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: normal;
+    }
+
+    .caption {
+        font-family: Invention;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 21px;
+        text-align: left;
+        width: 295px;
+        height: 42px;
+    }
+
+    .slds-modal__content {
+        width: 343px;
+        height: 253px;
+    }
+
+    .slds-button+.slds-button {
+        margin-left: 0px;
+    }
+
+    .container {
+        margin-bottom: 64px !important;
+    }
+
+    .results-list {
+        margin: 16px auto !important;
+    }
+
+    .custom-slds-modal {
+        right: 10%;
+        left: 10%
+    }
+}
+
+@media(max-width : 485px) {
+    .submit-button {
+        padding: 11px 16px;
+        background-color: #fff;
+        color: #5450E4;
+        border: 2px solid #5450E4;
+        border-radius: 5px;
+        font-size: 14px;
+        width: 100%;
+        cursor: pointer;
+        font-weight: 700;
+        /*line-height: 1px; /* 128.571% */
+        letter-spacing: 0.862px;
+    }
+
+    .contact-info a {
+        word-break: break-all;
+    }
+}
+
+@media only screen and (max-width:480px) {
+    .custom_modal_content {
+        padding: 24px;
+    }
+
+    .action_btns {
+        flex-direction: column;
+    }
+
+    .action_btns {
+        display: grid;
+        justify-content: flex-start;
+    }
+
+    .dashboard_btn {
+        width: 295px;
+        height: 40px;
+        padding: 7px 16px;
+    }
+
+    .close_btn {
+        width: 295px;
+        height: 40px;
+        padding: 7px 16px;
+    }
+
+    .slds-modal__container {
+        width: 343px !important;
+        margin: 0 auto;
+    }
+
+    .contact-info a {
+        word-break: break-all;
+    }
+}
+
+@media(max-width : 458px) {
+    .boxshadow_cls {
+        padding: 24px 16px 32px 16px !important;
+    }
+
+    .contact-info a {
+        word-break: break-all;
+    }
+}
+
+@media(max-width: 425px) {
+    .slds-modal-header {
+        padding: 24px 16px 0px 16px;
+    }
+
+    .slds-mirModal-content {
+        padding: 0px 16px 24px 16px;
+    }
+
+    .results-section .results .results-block p {
+        margin-bottom: 16px;
+    }
+
+    .modal-content {
+        margin-bottom: 0px;
+    }
+
+    .modal-form {
+        padding-top: 16px;
+        gap: 16px;
+    }
+
+    .caption {
+        font-family: Invention;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 21px;
+        text-align: left;
+        width: 295px;
+        height: 42px;
+    }
+
+    .slds-modal__container {
+        width: 343px !important;
+    }
+
+    .SuccessImg {
+        width: 343px;
+        height: 286px !important;
+    }
+
+    .custom-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        color: white;
+        z-index: 999;
+        width: 38px;
+        height: 38px;
+    }
+
+    .title {
+        width: 128px;
+        height: 43px;
+        font-family: Invention;
+        font-size: 32px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: normal;
+    }
+
+    .action_btns {
+        display: grid;
+        justify-content: flex-start;
+    }
+
+    .dashboard_btn {
+        width: 295px;
+        height: 40px;
+        padding: 7px 16px;
+    }
+
+    .close_btn {
+        width: 295px;
+        height: 40px;
+        padding: 7px 16px;
+    }
+
+    .custom-slds-modal {
+        right: 4%;
+        left: 4%
+    }
+
+    .contact-info a {
+        word-break: break-all;
+    }
+}
+
+@media(max-width : 343px) {
+    .title-section h3 {
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 30px;
+        color: var(--Neutral-Black, #000) !important;
+        margin-bottom: 8px;
+    }
+
+    .custom-slds-modal {
+        padding: 24px;
+    }
+
+    .contact-info a {
+        word-break: break-all;
+    }
+
+}

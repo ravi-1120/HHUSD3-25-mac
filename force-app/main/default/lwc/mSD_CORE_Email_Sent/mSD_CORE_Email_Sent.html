@@ -1,0 +1,46 @@
+<template>
+    <div>
+        <div class="pbanner">
+            <template if:false={mheescreen}>
+                <img class="pbanner_img" src={bannerLogo}>
+            </template>
+            
+            <template if:true={mheescreen}>
+                <img class="pbanner_img" src={PurpleBanner}>
+            </template>
+        </div>
+        
+        <div class="container">
+            <div class="left-panel">
+                <div class="img-container logo">
+                    <img class="imgcls" src={SignupSubmit_Logo} />
+                </div>
+
+                <div class="img-container logo1">
+                    <img class="imgcls" src={SignupSubmit_Logo1} />
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="emaildivcls">
+                    <p class="welcls">
+                        Email sent!
+                    </p>
+                    <p class="welclsmatr">
+                        An email has been sent to <u>{emailrecvd}</u> to reset your password.
+                    </p>
+                    
+                    <button class={homebtncls} data-name="loginbtn" onclick={loginclick} >
+                        Log in
+                    </button>
+                    <p if:false={mheescreen} class={welclslink}>
+                        <a class={welcls}  onclick={userResetPassword}>Didn’t receive an email</a>?
+                    </p>
+                    <p if:true={mheescreen} class={welclslink}>
+                        <a class={welcls}  onclick={userResetPassword}>Didn’t receive a password</a>?
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

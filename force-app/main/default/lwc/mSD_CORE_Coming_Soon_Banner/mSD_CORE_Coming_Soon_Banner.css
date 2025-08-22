@@ -1,0 +1,255 @@
+.image {
+	/*width: 1047px;*/
+	height: 256px;
+	align-self: stretch;
+	display: flex;
+	position: relative;
+	border-radius: 6px;
+}
+
+.imgradius {
+	border-radius: 6px;
+}
+
+.descriptiontext {
+	width: auto;
+	height: auto;
+}
+
+.container {
+	/*padding: 0px 40px;*/
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+	align-self: stretch;
+	max-width: 1047px;
+	height: 256px;
+	margin-left: 40px;
+	margin-right: 40px;
+	/* padding-left: 40px;
+    padding-right: 40px;
+	padding-bottom: 40px; */
+	/*margin-top: 1028px;*/
+}
+
+.overlay-container {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+.sub-div {
+	color: #FFF;
+	text-align: center;
+	font-feature-settings: 'liga' off, 'clig' off;
+	font-family: Invention;
+	font-size: 36px;
+	font-style: normal;
+	font-weight: 700;
+	line-height: 45px;
+	margin: 8px 0px 16px 0px;
+	max-width: max-content;
+}
+
+.innerdiv {
+	padding: 16px 24px;
+	height: auto;
+	max-width: 750px;
+}
+
+.first-div {
+	margin: auto;
+	width:auto;
+}
+
+.second-div {
+	color: var(--Neutral-White, #FFF);
+	text-align: center;
+	font-feature-settings: 'liga' off, 'clig' off;
+	font-family: Invention;
+	font-size: 16px;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 27px;
+	max-width: max-content;
+}
+
+.innertext {
+	margin-bottom: 8px;
+	letter-spacing: 0.862px;
+}
+
+.third-div {
+	width: 276px;
+	height: 32px;
+	padding: 7px 16px;
+	margin: auto;
+	border-radius: 5px;
+	background: var(--Gray-Scale-white, #FFF);
+	color: var(--Primary-Atlernative-Primary, #5450E4);
+	text-align: center;
+	font-feature-settings: 'liga' off, 'clig' off;
+
+	/* Button/Button */
+	font-family: Invention;
+	font-size: 14px;
+	margin-top: 16px;
+	font-style: normal;
+	font-weight: 700;
+	line-height: 18px;
+	/* 128.571% */
+	letter-spacing: 0.862px;
+}
+
+.button {
+	display: contents;
+}
+
+.mirbuttontext {
+	width: 212px;
+	height: 18px;
+	color: var(--Primary-Atlernative-Primary, #5450E4);
+	text-align: center;
+	font-feature-settings: 'liga' off, 'clig' off;
+
+	/* Button/Button */
+	font-family: Invention;
+	font-size: 14px;
+	font-style: normal;
+	font-weight: 700;
+	line-height: 18px;
+	/* 128.571% */
+	letter-spacing: 0.862px;
+}
+
+.arrow {
+	margin-left: 16px;
+}
+
+.containerbottom {
+	position: relative;
+}
+
+/* Responsive Design */
+@media only screen and (min-width: 1300px) and (max-width: 1366px) {
+	.slds-modal__content {
+		overflow-y: auto;
+		max-height: unset;
+		scroll-behavior: auto;
+		height: 30rem !important;
+	}
+}
+
+@media only screen and (min-width: 1024px) and (max-width: 1300px) {
+	.slds-modal__content {
+		overflow-y: auto;
+		max-height: unset;
+		scroll-behavior: auto;
+		height: 26rem !important;
+	}
+}
+
+@media only screen and (max-width: 389px) {
+	.third-div {
+		padding: 7px 10px;
+	}
+}
+
+@media only screen and (max-width: 767px) {
+	.container {
+		height: auto;
+		margin-left: 24px;
+		margin-right: 24px;
+	}
+
+	.image {
+		width: auto;
+		height: auto;
+		position: relative;
+		align-self: stretch;
+		display: flex;
+		padding: 16px;
+		/* margin-left: -56px; */
+		background-size: cover !important;
+	}
+
+	.imgradius {
+		width: auto;
+		height: auto;
+		min-height: 325px;
+		object-fit: cover;
+	}
+
+	.sub-div {
+		text-align: center;
+		font-feature-settings: 'liga' off, 'clig' off;
+		font-style: normal;
+		/* margin: 8px 16px;  */
+		width: 100%;
+		font-family: Invention;
+	}
+
+	.first-div {
+		width: auto;
+		font-size: 24px;
+		line-height: 36px;
+	}
+
+	.second-div {
+		text-align: center;
+		font-size: 14px;
+		font-weight: 400;
+		line-height: 21px;
+		width: auto;
+		/* height: 165px; */
+		margin: 8px 16px 8px 16px;
+	}
+
+	.third-div {
+		color: var(--Primary-Atlernative-Primary, #5450E4);
+		text-align: center;
+		font-feature-settings: 'liga' off, 'clig' off;
+		font-family: Invention;
+		font-size: 14px;
+		font-style: normal;
+		font-weight: 700;
+		line-height: 18px;
+		letter-spacing: 0.862px;
+		/* width: 276px; */
+		/* height: 32px; */
+		/* margin-top: 15px; */
+		/* margin: 16px 16px 16px 16px; */
+	}
+
+	.innertext {
+		margin-bottom: 16px;
+		color: var(--Neutral-White, #FFF);
+		text-align: center;
+		font-feature-settings: 'liga' off, 'clig' off;
+		font-family: Invention;
+		font-size: 14px;
+		font-style: normal;
+		font-weight: 400;
+		line-height: 21px;
+
+	}
+
+	.innerdiv {
+		height: auto;
+		width: 100%;
+		padding: 0px;
+	}
+
+	.overlay-container {
+		width: 100%;
+		display: block;
+	}
+
+	.containerbottom {
+		position: relative;
+		margin-top: 24px;
+	}
+}

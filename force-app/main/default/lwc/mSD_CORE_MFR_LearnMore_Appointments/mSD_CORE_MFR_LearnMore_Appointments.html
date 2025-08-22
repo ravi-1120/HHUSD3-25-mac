@@ -1,0 +1,209 @@
+<template>
+    <div class="container">
+        <div class="leftcotactPanel webdiv">
+            <!-- My contacts at Merck  -->
+            <div class="card slds-m-bottom_medium mycontactdiv-desk margstyle">
+                <div class="cbox slds-grid slds-wrap slds-grid_align-spread">
+                    <div class="slds-grid slds-wrap">
+                        <!-- <img class="act-image" src={cntuser}> -->
+                        <h3 class="cursorcls">Contacts</h3>
+                    </div>
+                </div>
+
+                <div class="flex_div slds-p-vertical_medium primarycon">
+                    <template if:true={showPrimaryExecutive} for:each={primaryExecutive} for:item="executive"
+                        for:index="indexx">
+                        <template if:true={executive.isPicturePresent}>
+                            <img class="contact-image" key={executive.id} src={executive.MediumPhotoUrl}   />
+                        </template>
+                        <template if:false={executive.isPicturePresent}>
+                            <img class="cntone" key={executive.id} src={noprofile}   />
+                        </template>
+                        <!-- Mukesh -->
+                        <div class="slds-p-left_medium con_div" key={executive.id}>
+                            <h5 class="cbox primary cursorcls primaryname">
+                                {executive.FirstName} {executive.LastName} </h5></a>
+                            <p class="primarydesg cursorcls">{executive.Title}</p>
+                            <div class="flex_div slds-p-top_medium primarycontact cursorcls">
+                                <div class="primaryinfophone cursorcls " data-name="phone" onclick={phoneclick}> <img src={phoneicon} class="phoneimg">
+                                    <template if:true={executive.isPhoneAvailable}>
+                                        <a class="hyplink hylinktop" href={executive.formatNumber}>{executive.Phone}</a>
+                                    </template>
+                                    <template if:false={executive.isPhoneAvailable}>
+                                        {executive.Phone}
+                                    </template>
+                                </div>
+                                <div class="cursorcls primaryinfoemail " data-name="email" onclick={emailclick}> <img src={messageicon}
+                      class="emailimg hylinktop">
+                                    <template if:true={executive.isEmailAvailable}>
+                                        <a class="hyplink hylinktop" href={executive.formatEmail}>{primaryemail}</a>
+                                    </template>
+                                    <template if:false={executive.isEmailAvailable}>
+                                        {primaryemail}
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+        <div class="rightcontactPanel">
+            
+            <div class="appoinmentscls">
+                <div class="apphead">
+                    Appointments
+                </div>
+                <div if:false={isNoPendingMeetingData} class="pendcls">
+                    Pending
+                </div>
+                <template for:each={meetingWrappers} for:item="meeting">
+                    <div class="tabcls" key={meeting.meetingRequestId}>
+                        <div class="datecls">
+                            <div class="monthcls">
+                                {meeting.month}
+                            </div>
+                            <div class="datesubcls">
+                                {meeting.day}
+                            </div>
+                            <div class="monthcls">
+                                {meeting.timeSlot}
+                            </div>
+                        </div>
+                        <div class="topiccls">
+                            <div class="topichead">
+                                {meeting.topicDisplayText}
+                            </div>
+                            <div class="topicmatr">
+                                With {meeting.assigneeName}
+                            </div>
+                        </div>
+                        <div>
+                            <div class="editcls" data-id={meeting.meetingRequestId} onclick={ediAppointmentClick}>
+                                <div>
+                                    <img class="icncls" src={MSD_CORE_Editlogo}>
+                                </div>
+                                <div class="editsubcls">
+                                    Edit
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- <div class="editcls" data-id={meeting.meetingRequestId} onclick={cancelAppointmentClick}>
+                    <div>
+                        <img class="icncls" src={cancel_appointment}>
+                    </div>
+                    <div class="editsubcls">
+                        {cancel_button}
+                    </div>
+                </div> -->
+                    </div>
+                </template>
+                <div if:false={isNoApprovedMeetingData} class="pendclsapp">
+                    Scheduled
+                </div>
+                <template for:each={ScheduledmeetingWrappers} for:item="meeting">
+                    <div class="tabcls" key={meeting.meetingRequestId}>
+                        <div class="datecls">
+                            <div class="monthcls">
+                                {meeting.month}
+                            </div>
+                            <div class="datesubcls">
+                                {meeting.day}
+                            </div>
+                            <div class="monthcls">
+                                {meeting.timeSlot}
+                            </div>
+                        </div>
+                        <div class="topiccls">
+                            <div class="topichead">
+                                {meeting.topicDisplayText}
+                            </div>
+                            <div class="topicmatr">
+                                With {meeting.assigneeName}
+                            </div>
+                        </div>
+
+                        <div class="editcls" data-id={meeting.meetingRequestId} onclick={cancelAppointmentClick}>
+                            <div>
+                                <img class="icncls" src={cancel_appointment}>
+                            </div>
+                            <div class="editsubcls">
+                                {cancel_button}
+                            </div>
+                        </div>
+
+                    </div>
+                </template>
+                <template if:true={areBothNoMeetingData}>
+                    <div class="noappcls">
+                        You don’t have any appointments right now.
+                    </div>
+                </template>
+                <template if:true={isCancelAppointment}>
+                    <c-m-s-d_-c-o-r-e_-m-f-r_-c-f-s_-cancel_-appointments selectedmeetingtetails={selectedmeeting}
+                        onclosepopup={handlePopupClose}>
+                    </c-m-s-d_-c-o-r-e_-m-f-r_-c-f-s_-cancel_-appointments>
+
+                </template>
+                <template if:true={isEditAppointment}>
+                    <c-m-s-d_-c-o-r-e_-m-f-r_-c-f-s_-create_-edit_-popup selectedmeetingrequestid={selectedmeetingid}
+                        selectedmeetingdetails={selectedmeeting} onclosepopup={handlePopupClose} onclosesuccess={handleSuccess}>
+                    </c-m-s-d_-c-o-r-e_-m-f-r_-c-f-s_-create_-edit_-popup>
+                </template>
+                <template if:true={isSuccess}>
+                    <c-m-s-d_-c-o-r-e_-m-f-r_-c-f-s_-success-popup cancelmeetingid={cancelMeetingRequestId} meetingid={meetingRequestId} onclosepopup={handleCreatePopupClose}>
+                    </c-m-s-d_-c-o-r-e_-m-f-r_-c-f-s_-success-popup>
+                </template>
+            </div>
+        </div>
+        <div class="leftcotactPanel mobdiv">
+            <!-- My contacts at Merck  -->
+            <div class="card slds-m-bottom_medium mycontactdiv-desk margstyle">
+                <div class="cbox slds-grid slds-wrap slds-grid_align-spread">
+                    <div class="slds-grid slds-wrap">
+                        <!-- <img class="act-image" src={cntuser}> -->
+                        <h3 class="cursorcls">Contacts</h3>
+                    </div>
+                </div>
+
+                <div class="flex_div slds-p-vertical_medium primarycon">
+                    <template if:true={showPrimaryExecutive} for:each={primaryExecutive} for:item="executive"
+                        for:index="indexx">
+                        <template if:true={executive.isPicturePresent}>
+                            <img class="contact-image" key={executive.id} src={executive.MediumPhotoUrl}   />
+                        </template>
+                        <template if:false={executive.isPicturePresent}>
+                            <img class="cntone" key={executive.id} src={noprofile}   />
+                        </template>
+                        <!-- Mukesh -->
+                        <div class="slds-p-left_medium con_div" key={executive.id}>
+                            <h5 class="cbox primary cursorcls primaryname">
+                                {executive.FirstName} {executive.LastName} </h5></a>
+                            <p class="primarydesg cursorcls">{executive.Title}</p>
+                            <div class="flex_div slds-p-top_medium primarycontact cursorcls">
+                                <div class="primaryinfophone cursorcls " data-name="phone"> <img src={phoneicon} class="phoneimg">
+                                    <template if:true={executive.isPhoneAvailable}>
+                                        <a class="hyplink hylinktop" href={executive.formatNumber}>{executive.Phone}</a>
+                                    </template>
+                                    <template if:false={executive.isPhoneAvailable}>
+                                        {executive.Phone}
+                                    </template>
+                                </div>
+                                <div class="cursorcls primaryinfoemail " data-name="email"> <img src={messageicon}
+                      class="emailimg hylinktop">
+                                    <template if:true={executive.isEmailAvailable}>
+                                        <a class="hyplink hylinktop" href={executive.formatEmail}>{primaryemail}</a>
+                                    </template>
+                                    <template if:false={executive.isEmailAvailable}>
+                                        {primaryemail}
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

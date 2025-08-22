@@ -1,0 +1,159 @@
+<template>
+        <lightning-layout multiple-rows="true">
+            <lightning-layout-item flexibility="auto" class="slds-p-left_medium padding-right" size="12"
+                small-device-size="8" medium-device-size="6" large-device-size="6">
+                <div class="product slds-form-element">
+                    <label for="inputField">{label.Product} &nbsp;
+                    <lightning-helptext content={label.infoProduct}></lightning-helptext>
+                    <span class="slds-required">*</span>
+                    </label>
+                    <lightning-input
+                        name="Product"
+                        max-length="100"
+                        variant="label-hidden"
+                        class="requiredField"
+                        onchange={handleInput}
+                        onblur={handleBlur}
+                        type="search"
+                        onfocus={handleFocus}
+                        value={searchTerm}
+                        required="true"
+                        onkeydown={handleKeydown}
+                        autocomplete="off"
+                        style="margin-bottom: 0px"
+                        
+                    ></lightning-input>
+                    <div lwc:if={searchResults}
+                        class="dropdown slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid" role="listbox">
+                        <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                            <template for:each={searchResults} for:item="searchResult">
+                                <li key={searchResult.value} data-value={searchResult.value} role="presentation" aria-selected="false"
+                                    tabindex="0" onmousedown={handleSelectSearch} class="slds-listbox__item">
+                                    <div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small"
+                                        role="option" style="padding: 0.5rem;">
+                                        <span class="slds-media__body">
+                                            <span class="slds-truncate" title={searchResult.label}>
+                                                {searchResult.label}
+                                            </span>
+                                        </span>
+                                    </div>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+                </div>
+            </lightning-layout-item>
+            <template if:true={ProductCatalog}>
+                <lightning-layout-item flexibility="auto" class="slds-p-left_medium padding-right" size="12"
+                 small-device-size="8" medium-device-size="6" large-device-size="6">
+                    <div class="product slds-form-element">
+                        <label for="inputField">Product Indication &nbsp;
+                        <lightning-helptext content={label.infoProductCatalog}></lightning-helptext>
+                        <span class="slds-required">*</span></label>
+                        <lightning-input
+                            name="ProductCatalog"
+                            max-length="100"
+                            class="requiredField"
+                            variant="label-hidden"
+                            onchange={handleInput}
+                            onblur={handleBlur}
+                            onfocus={handleFocus}
+                            value={inputValues.ProductCatalog}
+                            required={ProductCatalog}
+                            type="search"
+                            autocomplete="off"
+                            style="margin-bottom: 0px"
+                        ></lightning-input>
+                        <div lwc:if={hasCatalogResults}
+                            class="dropdown slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid" role="listbox">
+                            <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                <template for:each={CatalogResults} for:item="productCatalog">
+                                    <li key={productCatalog.Id} data-id={productCatalog.Id} role="presentation" aria-selected="false"
+                                        tabindex="0" onmousedown={handleSelectProductCatalog}
+                                        class="slds-listbox__item">
+                                        <div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small"
+                                            role="option" style="padding: 0.5rem;">
+                                            <span class="slds-media__body">
+                                                <span class="slds-truncate" title={productCatalog.label}>
+                                                    {productCatalog.label}
+                                                </span>
+                                            </span>
+                                        </div>
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+                    </div>
+                </lightning-layout-item>               
+            </template>
+        </lightning-layout>
+        <lightning-layout multiple-rows="true">
+            <lightning-layout-item flexibility="auto" class="slds-p-left_medium padding-right" size="12"
+            small-device-size="8" medium-device-size="6" large-device-size="6">
+            <div class="product slds-form-element">
+                <label for="inputField">{label.CompetitiveSource}<span class="slds-required">*</span></label>
+                <lightning-combobox
+                    name="CompetitiveSource"
+                    class="product requiredField"
+                    variant="label-hidden"
+                    dropdown-alignment="auto" 
+                    role="option"
+                    options={competitiveSourceOptions}
+                    value={inputValues.CompetitiveSource}
+                    onchange={handleInput}
+                    required = "true"
+                ></lightning-combobox>
+            </div>
+        </lightning-layout-item>
+        <template if:true={showOtherDetails}>
+            <lightning-layout-item flexibility="auto" class="slds-p-left_medium padding-right" size="12"
+                small-device-size="8" medium-device-size="6" large-device-size="6">
+            <div class="product slds-form-element">
+                <label for="inputField">{label.OtherDetails}<span class="slds-required">*</span></label>
+                <lightning-input
+                    name="OtherDetails"
+                    class="product"
+                    variant="label-hidden"
+                    value={inputValues.OtherDetails}
+                    onchange={handleInput}
+                    required = {showOtherDetails}
+                ></lightning-input>
+            </div>
+            </lightning-layout-item> 
+        </template>
+        </lightning-layout>
+        <template if:true={showPolicyStatement}>
+                <div class="custom-card">
+                    <p class="policy-text">
+                        {label.PolicyStatement}
+                    </p>
+                    <lightning-input
+                        type="checkbox"
+                        name="acknowledgePolicy"
+                        class="product policy-text requiredField"
+                        label={label.AcknowledgePolicy}
+                        checked={inputValues.acknowledgePolicy}
+                        onchange={handleInput}
+                        required={showPolicyStatement}
+                    ></lightning-input>
+                </div>
+            </template>
+            <lightning-layout multiple-rows="true" class="slds-grid_align-end">
+                <lightning-layout class="slds-grid slds-grid_align-end slds-p-around_small">
+                    <lightning-layout-item class="slds-grid_align-end">
+                        <button
+                            class="slds-button nextPrevBtn slds-button_outline-brand btnCancelHover slds-m-right_small"
+                            onclick={handlePrevNext} name="Previous">
+                            {label.Previous}
+                        </button>
+                    </lightning-layout-item>
+                        <lightning-layout-item class="slds-grid_align-end">
+                            <button class="slds-button nextPrevBtn slds-button_brand btnHover " onclick={handlePrevNext}
+                                name="Next">
+                                {label.Next}
+                            </button>
+                        </lightning-layout-item>
+                </lightning-layout>
+            </lightning-layout>
+            <br>
+</template>

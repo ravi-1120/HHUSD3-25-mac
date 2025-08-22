@@ -1,0 +1,255 @@
+<template>
+
+
+    <div class="component-container">
+        <div>
+            <div class="breadcrumbs">
+                <div>
+                    <span class="breadcrumb1" onclick={redirectToHome}>{labels.home} ></span>
+                    <span class="breadcrumb2">{labels.MyProfile}</span>
+                </div>
+            </div>
+            <div class="header-container">
+                <h1 class="title">{labels.MyProfile}</h1>
+                <template if:true={isCustomer}>
+                    <div class="dr-form_btnGroup_bottom1 slds-float_right addmore">
+                        <lightning-button role="button" class="lt-button cancel"
+                            variant="base" label="Edit profile" title="Edit profile" onclick={handleEditProfile}>
+                        </lightning-button>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <template if:true={user}>
+            <div class="profile-info-AE">
+                <template if:true={isHEQProfile}>
+                    <div class="profile-icon-AE" tabindex="0" role="img" aria-label="Profile">
+                        <div if:false={isHEQProfile} class="profile-icon-container-AE">
+                            {userChar}
+                        </div>
+                        <div if:true={isHEQProfile}>
+                            <img if:true={userprofilephoto} src={userVar.FullPhotoUrl} class="profile-image"/>
+                            <div if:false={userprofilephoto} class="profile-icon-container-AE">
+                                {userChar}
+                            </div>
+                        </div>
+
+                        <span class="username-AE">
+                        <template if:true={userVar}>
+                            {userVar.FirstName} {userVar.LastName} 
+                        </template>
+                    </span>
+                    </div>
+                    <div class="infoweb">
+                        <div>
+                            <div class="profile-row">
+                                <div class="profile-label">{labels.EmailId}</div>
+                                <div class="profile-value">{user.Email}</div>
+                            </div>
+
+                            <div class="profile-row">
+                                <div class="profile-label">{labels.Phone}</div>
+                                <div class="profile-value">{user.Phone}</div>
+                            </div>
+                        </div>
+                        <div class="profilecls">
+                            <div class="profile-row">
+                                <div class="profile-label">{labels.ID}</div>
+                                <div class="profile-value">{user.Username}</div>
+                            </div>
+
+
+                            <div class="profile-row">
+                                <div class="profile-label">{labels.Roles}</div>
+                                <div class="profile-value">{userRoleName}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ipad -->
+                    <div class="profile-icon-tab-AE" tabindex="0" aria-label="Profile">
+                        <div if:false={isHEQProfile} class="profile-icon-container-tab">
+                            {userChar}
+                        </div>
+                        <div if:true={isHEQProfile}>
+                            <img if:true={userprofilephoto} src={userVar.FullPhotoUrl} class="profile-image"/>
+                            <div if:false={userprofilephoto} class="profile-icon-container-tab">
+                                {userChar}
+                            </div>
+                        </div>
+                        <span class="username">
+                        <template if:true={userVar}>
+                            {userVar.FirstName} {userVar.LastName} 
+                        </template>
+                    </span>
+                    </div>
+                    <div class="contact-information">
+                        <div class="grid-container">
+                            <div class="profile-ipad">
+                                <div class="profile-label">{labels.EmailId}</div>
+                                <div class="profile-value">{user.Email}</div>
+                            </div>
+
+                            <div class="profile-ipad">
+                                <div class="profile-label">{labels.ID}</div>
+                                <div class="profile-value">{user.Username}</div>
+                            </div>
+
+                            <div class="profile-ipad">
+                                <div class="profile-label">{labels.Phone}</div>
+                                <div class="profile-value">{userPhone}</div>
+                            </div>
+
+                            <div class="profile-ipad">
+                                <div class="profile-label">{labels.Roles}</div>
+                                <div class="profile-value">{userRoleName}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ipad ends -->
+                </template>
+                <template if:false={isHEQProfile}>
+                    <div class="profile-icon" tabindex="0" aria-label="Profile">
+                        <div if:false={isHEQProfile} class="profile-icon-container">
+                            {userChar}
+                        </div>
+                        <div if:true={isHEQProfile}>
+                            <img if:true={userprofilephoto} src={userVar.FullPhotoUrl} class="profile-image"/>
+                            <div if:false={userprofilephoto} class="profile-icon-container">
+                                {userChar}
+                            </div>
+                        </div>
+                        <span class="username">
+                        <template if:true={userVar}>
+                            {userVar.FirstName} {userVar.LastName} 
+                        </template>
+                    </span>
+                    </div>
+                    <lightning-layout class="profile-customer">
+                        <div>
+                            <lightning-layout-item class="profile-item">
+                                <div class="profile-label">{labels.EmailId}</div>
+                                <div class="profile-value">{profileData.email}</div>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="profile-item">
+                                <div class="profile-label">{labels.Roles}</div>
+                                <div class="profile-value">{userRoleName}</div>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="profile-item">
+                                <div class="profile-label">{labels.ID}</div>
+                                <div class="profile-value">{user.Username}</div>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="profile-item">
+                                <div class="profile-label">{labels.Phone}</div>
+                                <div class="profile-value">{phone}</div>
+                            </lightning-layout-item>
+                        </div>
+                        <div>
+                            <lightning-layout-item class="profile-item">
+                                <div class="profile-label">{labels.Designation}</div>
+                                <div class="profile-value">{designation}</div>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="profile-item">
+                                <div class="profile-label">{labels.Specialty}</div>
+                                <div class="profile-value">{profileData.mainSpecialty}</div>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="profile-item">
+                                <div class="profile-label">{labels.LicenseType}</div>
+                                <div class="profile-value">{licenseType}</div>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="profile-item">
+                                <div class="profile-label">{labels.LicenseNumber}</div>
+                                <div class="profile-value">{licenseNumber}</div>
+                            </lightning-layout-item>
+                        </div>
+                        <div>
+                            <lightning-layout-item class="profile-item">
+                                <div class="profile-label">{labels.Address}</div>
+                                <div class="profile-value">
+                                    <template if:true={profileData.address.addressLine1}>
+                                        {profileData.address.addressLine1}<br>
+                                    </template>
+                                    <template if:true={profileData.address.addressLine2}>
+                                        {profileData.address.addressLine2}<br>
+                                    </template>
+                                    <template if:true={profileData.address.city}>
+                                        {profileData.address.city}, {profileData.address.state}
+                                        {profileData.address.postalCode}
+                                    </template>
+                                </div>
+                            </lightning-layout-item>
+                        </div>
+
+                    </lightning-layout>
+
+                    <!-- ipad -->
+                    <div class="profile-icon-tab" tabindex="0" aria-label="Profile">
+                        <div if:false={isHEQProfile} class="profile-icon-container-tab">
+                            {userChar}
+                        </div>
+                        <div if:true={isHEQProfile}>
+                            <img if:true={userprofilephoto} src={userVar.FullPhotoUrl} class="profile-image"/>
+                            <div if:false={userprofilephoto} class="profile-icon-container-tab">
+                                {userChar}
+                            </div>
+                        </div>
+                        <span class="username">
+                        <template if:true={userVar}>
+                            {userVar.FirstName} {userVar.LastName} 
+                        </template>
+                    </span>
+                    </div>
+                    <lightning-layout class="profile-customer-ipad">
+                        <div>
+                            <lightning-layout-item class="profile-item">
+                                <div class="profile-label">{labels.EmailId}</div>
+                                <div class="profile-value">{profileData.email}</div>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="profile-item">
+                                <div class="profile-label">{labels.ID}</div>
+                                <div class="profile-value">{user.Username}</div>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="profile-item">
+                                <div class="profile-label">{labels.Designation}</div>
+                                <div class="profile-value">{designation}</div>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="profile-item">
+                                <div class="profile-label">{labels.Specialty}</div>
+                                <div class="profile-value">{profileData.mainSpecialty}</div>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="profile-item">
+                                <div class="profile-label">{labels.Address}</div>
+                                <div class="profile-value">{profileData.address.addressLine1} <br> {profileData.address.addressLine2}
+                                    <br>{profileData.address.city},
+                                {profileData.address.state} {profileData.address.postalCode}
+                                </div>
+                            </lightning-layout-item>
+                        </div>
+                        <div>
+                            <lightning-layout-item class="profile-item">
+                                <div class="profile-label">{labels.Roles}</div>
+                                <div class="profile-value">{userRoleName}</div>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="profile-item">
+                                <div class="profile-label">{labels.Phone}</div>
+                                <div class="profile-value">{phone}</div>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="profile-item">
+                                <div class="profile-label">{labels.LicenseType}</div>
+                                <div class="profile-value">{licenseType}</div>
+                            </lightning-layout-item>
+                            <lightning-layout-item class="profile-item">
+                                <div class="profile-label">{labels.LicenseNumber}</div>
+                                <div class="profile-value">{licenseNumber}</div>
+                            </lightning-layout-item>
+                        </div>
+                    </lightning-layout>
+                    <!-- ipad end -->
+                </template>
+            </div>
+        </template>
+    </div>
+    <div if:true={showSpinner}>
+        <c-m-s-d_-c-o-r-e_-h-e-q_-spinner></c-m-s-d_-c-o-r-e_-h-e-q_-spinner>
+    </div>
+</template>

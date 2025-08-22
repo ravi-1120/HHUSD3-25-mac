@@ -1,0 +1,278 @@
+.slds-modal__container {
+    max-width: 76rem;
+    width: 100%;
+}
+.containerPopup {
+    width: 1216px;
+    height: 621px;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0px 3px 14px rgba(0, 0, 0, 0.25);
+    border-radius: 10px;
+    margin: auto;
+    background: #FFFFFF;
+    display: flex;
+    margin-bottom: 24px;
+    transition: all 0.3s ease-in-out;
+}
+.left-panel-popup {
+    width: 50%;
+    height: 621px;
+    transition: all 0.3s ease-in-out;
+    display: flex;
+    padding: 40px 0px 40px 40px;
+    flex-direction: column;
+    align-items: center;
+	justify-content: center;
+    /*gap: 16px;*/
+    flex: 1 0 0;
+    border-radius: 10px 0px 0px 10px;
+    background: #FFF;
+    box-shadow: 0px 32px 32px 10px rgba(0, 0, 0, 0.20);
+}
+.slds-fade-in-open{
+    background-color: rgba(0, 0, 0, 0.5) !important;
+}
+.right-panel-popup {
+    width: 50%;
+    height: 621px;
+    position: relative;
+    transition: all 0.3s ease-in-out;
+    border-radius: 0px 10px 10px 0px;
+    flex: 1 0 0;
+    align-self: stretch;
+}
+.welcls_popup {
+    width: auto;
+    color: #000;
+    font-feature-settings: 'liga'off, 'clig'off;
+
+    /* Heading/H2/Bold */
+    font-family: Invention;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 36px;
+    /* 150% */
+    margin-bottom: 8px;
+    height: 36px;
+}
+.welclsmatr-popup {
+    color: var(--Neutral-Dark-Text, #333);
+    font-feature-settings: 'liga'off, 'clig'off;
+    /* Body/Medium/Regular */
+    font-family: Invention;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    /* 150% */
+    margin-bottom: 16px;
+    /* width: 90%; */
+    height: 48px;
+}
+.btnsContainer {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+}
+.learnmorebtn {
+    display: flex;
+    height: 50px;
+    padding: 16px;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    color: var(--Neutral-White, #FFF);
+    text-align: center;
+    /*font-feature-settings: 'liga'off, 'clig'off;*/
+    font-family: Invention;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 0.862px;
+    border-radius: 5px;
+    background: var(--Primary-Green, #00857C);
+    border: 2px solid var(--Primary-Green, #00857C);
+}
+.requestreviewbtn {
+    display: flex;
+    height: 50px;
+    padding: 16px;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    color: var(--Primary-Green, #00857C);
+    text-align: center;
+    /*font-feature-settings: 'liga'off, 'clig'off;*/
+    font-family: Invention;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 0.862px;
+    border-radius: 5px;
+    border: 2px solid var(--Primary-Green, #00857C);
+    background-color: #FFF;
+    width: 162px;
+}
+.img-container {
+    width: 100%;
+    height: 100%;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.img-container .imgclslm {
+    width: 100% !important;
+    height: 100% !important;
+}
+.img-container .img-height-cls {
+    height: 246px;
+}
+.collapse-expand-icons {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    cursor: pointer;
+    z-index: 2;
+}
+.righticoncls{
+	margin: 20px;
+}
+
+
+@media only screen and (max-width: 767px) {
+	.slds-modal__container {
+        margin: 16px;
+        width: auto;
+    }
+	.containerPopup {
+        display: flex;
+        flex-direction: column;
+        /* Stack panels vertically */
+        align-items: center;
+        width: 100%;
+        margin: auto;
+        padding: 0;
+        box-shadow: 0px 3px 14px rgba(0, 0, 0, 0.25);
+        border-radius: 10px;
+        height: auto;
+
+        justify-content: center;
+        background: #FFFFFF;
+        margin-bottom: 24px;
+        transition: all 0.3s ease-in-out;
+    }
+	.left-panel-popup {
+        order: 2;
+        width: 100%;
+        height: 100%;
+        background: #F1F9F9;
+        display: flex;
+        padding: 24px;
+        flex-direction: column;
+        align-items: center;
+        /*gap: 16px;*/
+        align-self: stretch;
+
+        flex: 1 0 0;
+        border-radius: 10px 0px 10px 10px;
+        background: #FFFFFF;
+        box-shadow: 0px 3px 14px 0px rgba(0, 0, 0, 0.25);
+        transition: all 0.3s ease-in-out;
+        /* overflow: scroll; */
+    }
+
+    .right-panel-popup {
+        order: 1;
+        width: 100%;
+        height: 200px;
+        position: relative;
+        transition: all 0.3s ease-in-out;
+        border-radius: 10px 10px 0px 0px;
+        background: url(<path-to-image>) lightgray 50% / cover no-repeat;
+        flex: 1 0 0;
+        align-self: stretch;
+    }
+	
+    .welcls_popup {
+        width: auto;
+        margin-bottom: 8px;
+        height: 54px;
+        color: #000;
+        font-feature-settings: 'liga'off, 'clig'off;
+        /* Mobile/H3/Bold */
+        font-family: Invention;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 27px;
+    }
+	.welclsmatr-popup {
+		color: var(--Neutral-Dark-Text, #333);
+		font-feature-settings: 'liga'off, 'clig'off;
+		/* Body/Medium/Regular */
+		font-family: Invention;
+		font-size: 16px;
+		font-style: normal;
+		font-weight: 400;
+		line-height: 24px;
+		/* 150% */
+		margin-bottom: 16px;
+		/* width: 90%; */
+		height: 48px;
+	}
+	.btnsContainer {
+        /*margin-top: 16px;*/
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+    }
+	
+    .learnmorebtn {
+        color: var(--Neutral-White, #FFF);
+        text-align: center;
+        /*font-feature-settings: 'liga'off, 'clig'off;*/
+        font-family: Invention;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 18px;
+        letter-spacing: 0.862px;
+        height: 50px;
+        padding: 16px;
+        width: 100%;
+    }
+	
+    .requestreviewbtn {
+        color: var(--Primary-Green, #00857C);
+        text-align: center;
+        /*font-feature-settings: 'liga'off, 'clig'off;*/
+        font-family: Invention;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 18px;
+        letter-spacing: 0.862px;
+        width: 100%;
+        height: 50px;
+        padding: 16px;
+    }
+	  .img-container {
+        width: 100%;
+        height: 100%;
+        border-radius: 10px 10px 0 0;
+        /* Match right panel radius */
+    }
+	 .img-container .img-height-cls {
+        height: 100%;
+    }
+	.collapse-expand-icons {
+		cursor: pointer;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+	}
+
+}

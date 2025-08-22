@@ -1,0 +1,69 @@
+<template>
+    <div key={childCategory.id}>
+        <div class="folder-subitem">
+            <div class="categorycls">
+                <template if:false={childCategory.isPartial}>
+                    <div role="checkbox" class="checkcls" if:false={childCategory.isChecked} data-checked="true"
+                        data-id={childCategory.id} onclick={handleCheck} onkeydown={handleCheck} aria-label="Not Selected" aria-checked="true" tabindex="0">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M11.52 0H0.48C0.2145 0 0 0.2145 0 0.48V11.52C0 11.7855 0.2145 12 0.48 12H11.52C11.7855 12 12 11.7855 12 11.52V0.48C12 0.2145 11.7855 0 11.52 0ZM10.92 10.92H1.08V1.08H10.92V10.92Z"
+                                fill="black" fill-opacity="0.45" />
+                        </svg>
+                    </div>
+                    <div role="checkbox" class="checkcls" if:true={childCategory.isChecked} data-checked="false" aria-checked="false"
+                        data-id={childCategory.id} onclick={handleCheck} onkeydown={handleCheck} aria-label="Selected" tabindex="0">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M11.519 0H0.479023C0.213523 0 -0.000976562 0.2145 -0.000976562 0.48V11.52C-0.000976562 11.7855 0.213523 12 0.479023 12H11.519C11.7845 12 11.999 11.7855 11.999 11.52V0.48C11.999 0.2145 11.7845 0 11.519 0ZM8.75152 3.8055L5.59252 8.1855C5.54837 8.24712 5.49017 8.29734 5.42273 8.33198C5.3553 8.36662 5.28058 8.38469 5.20477 8.38469C5.12896 8.38469 5.05425 8.36662 4.98681 8.33198C4.91938 8.29734 4.86118 8.24712 4.81702 8.1855L2.94652 5.5935C2.88952 5.514 2.94652 5.403 3.04402 5.403H3.74752C3.90052 5.403 4.04602 5.4765 4.13602 5.6025L5.20402 7.0845L7.56202 3.8145C7.65202 3.69 7.79602 3.615 7.95052 3.615H8.65402C8.75152 3.615 8.80852 3.726 8.75152 3.8055Z"
+                                fill="black" fill-opacity="0.45" />
+                        </svg>
+                    </div>
+                </template>
+                <div role="checkbox" class="checkcls" aria-label="Partial" aria-checked="mixed" tabindex="0" if:true={childCategory.isPartial}>
+                    <svg width="13" height="12" viewBox="0 0 13 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g clip-path="url(#clip0_3183_61620)">
+                            <path
+                                d="M10.9886 12C11.7039 12 12.2839 11.4244 12.2839 10.7143V1.28571C12.2839 0.575631 11.7039 0 10.9886 0H1.48964C0.774262 0 0.194336 0.575631 0.194336 1.28571V10.7143C0.194336 11.4244 0.774262 12 1.48964 12H10.9886Z"
+                                fill="#8C8C8C" />
+                        </g>
+                        <rect x="2.20898" y="5" width="8.0597" height="2" rx="1" fill="white" />
+                        <defs>
+                            <clipPath id="clip0_3183_61620">
+                                <rect width="12.0895" height="12" fill="white" transform="translate(0.194336)" />
+                            </clipPath>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="categoryname category-clr">{childCategory.name} 
+                    <template if:true={isDotsSpinner}>
+                        <span class="spinner">
+                            <div class="bounce1"></div>
+                            <div class="bounce2"></div>
+                            <div class="bounce3"></div>
+                        </span>
+                    </template>
+                    <template if:false={isDotsSpinner}>
+                        <span class="countcls" if:true={childCategory.childCategories}>{childCategory.totalContentDocumentCount}</span>
+                        <span class="countcls" if:false={childCategory.childCategories}>{childCategory.contentDocumentCount}</span>
+                    </template>
+                </span>
+            </div>
+            <div class="iconToggle" data-id={childCategory.id} onclick={toggleSection}
+                if:true={childCategory.isIconVisible}>
+                <lightning-icon icon-name={childCategory.iconName} alternative-text="Toggle" size="x-small">
+                </lightning-icon>
+            </div>
+        </div>
+        <template if:true={childCategory.isOpen}>
+            <div class="subchildcategorypadding">
+                <template for:each={childCategory.childCategories} for:item="grandChildCategory">
+                    <div key={grandChildCategory.id} class="folder-sub-subitem">
+                        <c-m-s-d_-c-o-r-e_-h-e-q_-child-category category={grandChildCategory} is-dots-spinner={isDotsSpinner}>
+                        </c-m-s-d_-c-o-r-e_-h-e-q_-child-category>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>

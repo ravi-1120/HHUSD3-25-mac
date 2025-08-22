@@ -1,0 +1,54 @@
+<!-- <template>
+	<div class="success-container">
+		<div class="success-screen">
+			<template if:true={approved}> <lightning-icon size="large" icon-name="utility:success" class="upload-icon">
+				</lightning-icon></template>
+			<template if:true={rejected}> <lightning-icon size="medium" icon-name="action:reject" class="reject-icon">
+				</lightning-icon></template>
+			<h2 class="success-header">{message}</h2>
+		</div>
+	</div>
+</template> -->
+<template>
+<div class="success-container">
+	<!-- <div class="success-screen"> -->
+    <template if:true={showModal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01">
+            <div class="slds-modal slds-fade-in-open slds-align_absolute-center modalcss">
+                <div class="cancel-popup">
+
+                    <!-- Status Icon -->
+                    <template if:true={approved}>
+                        <lightning-icon size="large" icon-name="utility:success" class="upload-icon"></lightning-icon>
+                    </template>
+                    <template if:true={rejected}>
+                        <lightning-icon size="medium" icon-name="action:reject" class="reject-icon"></lightning-icon>
+                    </template>
+
+                    <!-- Message -->
+                    <h2 class="success-header">{message}</h2>
+
+                    <!-- Comments Box (Only if request is not processed yet) -->
+                    <template if:true={showCommentBox}>
+                        <lightning-textarea
+                            label="Comments"
+                            max-length="1000"
+                            value={comments}
+                            onchange={handleCommentChange} class="text-areacls">
+                        </lightning-textarea>
+                    </template>
+
+                    <!-- Buttons -->
+                    <div class="pop-btns">
+                        <template if:true={showCommentBox}>
+                            <button class="cancel-btn" onclick={submitApproval}>Submit</button>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+	<!-- </div> -->
+</div>
+</template>

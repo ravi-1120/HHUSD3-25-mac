@@ -1,0 +1,159 @@
+.pndappcls {
+	color: var(--Neutral-Dark-Text, #333);
+	font-feature-settings: 'liga'off, 'clig'off;
+	/* Mobile/H5/Bold */
+	font-family: Invention;
+	font-size: 14px;
+	font-style: normal;
+	font-weight: 700;
+	line-height: 21px;
+	/* 150% */
+}
+
+.pndmaincls {
+	display: flex;
+	padding: 16px;
+	align-items: center;
+	gap: 16px;
+	align-self: stretch;
+	border-radius: 10px;
+	background: rgba(216, 216, 216, 0.20);
+	margin-bottom: 8px;
+}
+
+.pndtopicls {
+	color: var(--Gray-Scale-black, #000);
+	font-feature-settings: 'liga'off, 'clig'off;
+
+	/* Heading/H5/Regular */
+	font-family: Invention;
+	font-size: 16px;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 24px;
+	/* 150% */
+	position: relative;
+	top: 2px;
+	min-width: 204px;
+}
+
+.pndtopiclsdate {
+	color: var(--Gray-Scale-black, #000);
+	font-feature-settings: 'liga'off, 'clig'off;
+
+	/* Heading/H5/Regular */
+	font-family: Invention;
+	font-size: 16px;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 24px;
+	/* 150% */
+	position: relative;
+	top: 2px;
+	min-width: 85px;
+}
+
+.pndtopiclstime {
+	color: var(--Gray-Scale-black, #000);
+	font-feature-settings: 'liga'off, 'clig'off;
+
+	/* Heading/H5/Regular */
+	font-family: Invention;
+	font-size: 16px;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 24px;
+	/* 150% */
+	position: relative;
+	top: 2px;
+}
+.mobdiv{
+	display: none;
+}
+
+@media only screen and (max-width: 767px) {
+	.webdiv{
+		display: none;
+	}
+	.mobdiv{
+		display: block;
+		min-width: 73%;
+	}
+	.pndappcls {
+		color: var(--Neutral-Dark-Text, #333);
+		font-feature-settings: 'liga'off, 'clig'off;
+		/* Mobile/H5/Bold */
+		font-family: Invention;
+		font-size: 14px;
+		font-style: normal;
+		font-weight: 700;
+		line-height: 21px;
+		/* 150% */
+	}
+
+	.pndmaincls {
+		display: flex;
+		padding: 16px;
+		align-items: flex-start;
+		gap: 16px;
+		width: 100%;
+		align-self: stretch;
+		border-radius: 10px;
+		background: rgba(216, 216, 216, 0.20);
+		margin-bottom: 8px;
+	}
+
+	.pndtopicls {
+		color: var(--Gray-Scale-black, #000);
+		font-feature-settings: 'liga'off, 'clig'off;
+
+		/* Heading/H5/Regular */
+		font-family: Invention;
+		font-size: 14px;
+		font-style: normal;
+		font-weight: 400;
+		line-height: 21px;
+		/* 150% */
+		position: relative;
+		top: 2px;
+		width: auto;
+		/* min-width: 0px; */
+	}
+
+	.pndtopiclsdate {
+		color: var(--Gray-Scale-black, #000);
+		font-feature-settings: 'liga'off, 'clig'off;
+
+		/* Heading/H5/Regular */
+		font-family: Invention;
+		font-size: 14px;
+		font-style: normal;
+		font-weight: 400;
+		line-height: 21px;
+		/* 150% */
+		position: relative;
+		top: 2px;
+		width: auto;
+		min-width: 55%;
+	}
+
+	.pndtopiclstime {
+		color: var(--Gray-Scale-black, #000);
+		font-feature-settings: 'liga'off, 'clig'off;
+
+		/* Heading/H5/Regular */
+		font-family: Invention;
+		font-size: 14px;
+		font-style: normal;
+		font-weight: 400;
+		line-height: 21px;
+		/* 150% */
+		position: relative;
+		top: 2px;
+		min-width: 45%;
+	}
+	.mobdatetime{
+		display: flex;
+		justify-content: center;
+	}
+}

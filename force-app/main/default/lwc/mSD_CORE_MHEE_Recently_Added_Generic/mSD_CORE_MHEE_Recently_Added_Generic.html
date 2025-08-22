@@ -1,0 +1,21 @@
+<template>
+    <div class="headcls">
+        <div class="tabcls">
+            <template for:each={mydiseasedata} for:item="item">
+                <div key={item.title} class="tabsubcls">
+                    <div class="titlecls">
+                        {item.title}
+                    </div>
+                    <template if:true={item.theraputicarea}>
+                        <div class="contentcls" style={item.style}>
+                            <p class="topmarg">{item.theraputicarea}</p>
+                        </div>
+                    </template>
+                    <div class="btnwdth">
+                        <button class="buttoncls" data-link={item.navigationlink} onclick={onbtnclick}> <p class="buttontext">{item.buttonlabel} </p> </button>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

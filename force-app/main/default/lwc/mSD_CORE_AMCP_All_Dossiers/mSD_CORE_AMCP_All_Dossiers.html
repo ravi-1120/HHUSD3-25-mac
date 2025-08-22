@@ -1,0 +1,233 @@
+<template>
+    <!--<template if:false={allResourcePage}>
+        <div class="search-for-a-product product-title">{mheeDossiersSearchProductLabel}</div>
+        <div class="subhdcls">
+            {HEADER_DESCRIPTION}
+        </div>
+        <div class="infocls">
+            <div class="subhdclsbluicn">
+                <img class="icon" src={MHEEDossiersInfoicon} />
+            </div>
+            <div class="subhdclsblu">
+                {MHEEDossiersInfomatr}
+            </div>
+        </div>
+        <div class="info-expanded">
+            <span class="span">
+                {MHEEDossiersAdditionalInfo} <span class="number">{MHEEDossiersContactNumber}</span>
+            </span>
+        </div>
+    </template>-->
+    <template if:false={allResourcePage}>
+        <div class="search-for-a-product">{mheeDossiersSearchProductLabel}</div>
+    </template>
+
+    <template if:true={allResourcePage}>
+        <div class="search-for-a-product">{mheeDossiersSearchProductLabel}</div>
+    </template>
+    
+    <p if:true={allResourcePage} class="header-desc">
+        <!-- {amcpheaderdescription} -->
+        {HEADER_DESCRIPTION}
+    </p>
+
+    <div  if:true={allResourcePage} class="pipeline-expanded">
+        <div class="icon-wrapper">
+            <img class="icon" src={dossiersInfoImg} />
+        </div>
+        <div class="frame-154">
+            <div class="dossiers-are-being-provided-in-response-to-an-unsolicited-request-this-formulary-submission-dossier-contains-up-to-date-information-as-of-the-date-included-in-the-dossier">
+                {mheeDossiersInfo}
+            </div>
+        </div>
+    </div>
+
+    <div if:true={allResourcePage} class="info-expanded1">
+        <span class="span">
+            <!-- {mheeDossiersAdditionalInfo} <span class="number">{mheeDossiersContactNumber}</span> <a href="tel:{mheeDossiersContactNumber}" class="number">{mheeDossiersContactNumber}</a> -->
+            {mheeDossiersAdditionalInfo}  <a href="tel:{mheeDossiersContactNumber}" class="number">{mheeDossiersContactNumber}</a>
+        </span>
+    </div>
+
+    <div class="searchtitle" if:true={allResourcePage}>
+        Search for a product to view which AMCP dossiers are available.
+    </div>
+
+    <div class="search-container">
+        <div class="pipelinesearch">
+            <div class="search-container">
+                <div class="search-header">
+                    <div class="search-icon"></div>
+                </div>
+                <div class="slds-form-elemen search-details combobox">
+                    <div class="slds-form-element__contro pipelineVal">
+                        <label class="field-label" if:true={showSearchLabel}>Search</label>
+                        <input value={searchKey}
+                            type="text" 
+                            placeholder={placeholderText} 
+                            class="slds-input searchval input" 
+                            onkeydown={handleKeyDown} 
+                            onchange={handleSearch} 
+                            onkeypress={handleSearch} 
+                            onpaste={handleSearch} 
+                            oninput={handleSearch}
+                            onclick={searchclick}
+                            
+                        />
+                    </div>
+                    <div if:true={showList} class="slds-dropdow slds-dropdown_length-5 slds-dropdown_fluid" role="listbox" tabindex="0" aria-busy="false">
+                        <ul if:false={showNoResult} class="slds-listbox slds-listbox_vertical" role="presentation">
+                            <template for:each={products} for:item="dossier">
+                                <li key={dossier} role="presentation" class="slds-listbox__ite" data-id={dossier.Product_Name__c} value={dossier.Product_Name__c} onclick={handleDossier}>
+                                    <div key={dossier} class="slds-media slds-listbox__optin slds-listbox__option_plain slds-media_small" role="option">
+                                        <span class="slds-media__body">
+                                            <span class="slds-truncate">{dossier.Product_Name__c} {dossier.Generic_Name__c}</span>
+                                        </span>
+                                    </div>
+                                </li>
+                            </template>
+                        </ul>
+                        <ul if:true={showNoResult} class="slds-listbox slds-listbox_vertical" role="presentation">
+                            <li role="presentation" class="slds-listbox__item">
+                                <div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small" role="option">
+                                    <span class="slds-media__body value">
+                                        <span class="slds-truncate">No results</span>
+                                    </span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!--<div class="select3">
+                <div class="select2">
+                    <select onchange={handleSort} value="" placeholder="Sort by" class="cbox input">
+                        <option value="">{sortBy}</option>
+                        <template for:each={sortoptions} for:item="option">
+                            <option key={option.value} value={option.value}>{option.label}</option>
+                        </template>
+                    </select>
+
+                    <img src={mheeSelectArrow} class="selecticon"/>
+                </div>
+            </div>-->
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="dossiers-parent" if:true={showData}>
+            <template if:false={showNoResultDossier}>
+                <div if:true={resultscount} class="title">{resultCount} results</div>
+                <div if:false={resultscount} class="title">{resultCount} result</div>
+            </template>
+            
+            <template if:true={pageItems}>
+                <template for:each={pageItems} for:item="dossier">
+                    <div key={dossier.Id} class="dossier-item">
+                        <!--<div class="dossier-image">
+                            <img class="dossier-image" src={dossier.MSD_CORE_Dosaries_Image_URL__c} />
+                        </div>-->
+                        <div class="dossier-content" if:true={isDesktop}>
+                            <div class="dossier-title">{dossier.MSD_CORE_Resource_Title__c}</div>
+                            <!--<div class="dossier-tags">
+                                <div class="dossier-tag" style={dossier.style}>{dossier.MSD_CORE_Medical_Therapeutic_Area__r.Name}</div>
+                            </div>-->
+                        </div>
+                        <div class="dossier-content" if:true={isMobile}>
+                            <div class="dossier-header">
+                                <div class="dossier-title">{dossier.MSD_CORE_Resource_Title__c}</div>
+                                <!--<div class="bookmark-icon">
+                                    <img class="bookmark-image" src={mheebookmark} />
+                                </div>-->
+                            </div>
+                        </div>
+                        <div class="bookmark-container" if:true={isDesktop}>
+                            <!--<div class="bookmark-image-container">
+                                <img class="bookmark-image" src={mheebookmark} />
+                            </div>-->
+                            <div class="tag-expiration-cta">
+                                <div class="primary-button" data-link={dossier.Id} data-name= {dossier.MSD_CORE_Resource_Title__c} onclick={openResource}>
+                                    <div class="buttton-master">
+                                        <div class="button-text">{openButton}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="margin-container" if:true={isMobile}>
+                            <div class="tag-expiration-cta">
+                                <div class="primary-button" data-link={dossier.Id} data-name= {dossier.MSD_CORE_Resource_Title__c} data-id={dossier.MSD_CORE_View_Resource_URL__c} onclick={openResource}>
+                                    <div class="buttton-master">
+                                        <div class="button-text">{openButton}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div key={dossier.Id} class="line"></div>
+                </template>
+            </template>
+
+            <template if:true={showNoResultDossier}>
+                <div class="frame-153">
+                    <div class="matching-results">No results found.</div>
+                    <div class="card-1">
+                        <div class="frame-4254">
+                            <img class="search" src={mheeDossiersSearchIcon}/>
+                        </div>
+                        <div class="content">
+                            <div class="title-descriptiom">
+                                <div class="title">Search help</div>
+                                <div class="authors">
+                                    <span>
+                                        <ul class="authors-span">
+                                            <li>Try simplifying your search.</li>
+                                        </ul>
+                                        <ul class="authors-span2">
+                                            <li>Check your search for typos or use a different search term.</li>
+                                        </ul>
+                                        <ul class="authors-span3">
+                                            <li>The resource you are looking for may not be available.</li>
+                                        </ul>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <div class={paginationcls} if:true={showPagination}>
+                <div class="pagination-button" onclick={goToPreviousPage} if:false={firstPage}>
+                    <div class="buttton-master2">
+                        <div class="left-icon">
+                            <img class="icon6" src={leftarrowicon}/>
+                        </div>
+                        <div class="button-text2">Previous</div>
+                    </div>
+                </div>
+                <div class="numbers">
+                    <template for:each={pageArray} for:item="page">
+                        <div class={page.css} key={page.number} data-pagenumber={page.number} onclick={goToPage}>
+                            <div class={page.text}>{page.number}</div>
+                        </div>
+                    </template>
+                </div>
+                <div class="pagination-button4" onclick={goToNextPage} if:false={lastpage}>
+                    <div class="button-text2">Next</div>
+                    <div class="right-icon">
+                        <img class="icon7" src={rightarrowicon}/>
+                    </div>
+                </div>
+            </div>
+
+            <template if:true={errorMessage}>
+                <p class="error-message">{errorMessage}</p>
+            </template>
+        </div>
+        <!--<div class="comingsoon">
+            <c-m-s-d_-c-o-r-e_-coming_-soon_-banner></c-m-s-d_-c-o-r-e_-coming_-soon_-banner>
+        </div>-->
+        <div class="cantfind-parent">
+        </div>
+    </div>
+</template>

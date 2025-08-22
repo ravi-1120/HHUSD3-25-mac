@@ -1,0 +1,432 @@
+@font-face {
+    font-family: 'Invention';
+    src: url('resource/AMO_Fonts/fonts/Invention_W_Rg.woff') format('woff');
+}
+
+* {
+    font-family: Invention !important;
+}
+
+.webkithyphensnone {
+    -webkit-hyphens: none !important;
+}
+
+.bannercls {
+    position: relative;
+}
+
+.bannercls img {
+    width: 100%;
+    height: 141px;
+    mix-blend-mode: multiply;
+}
+
+.banner-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.banner-background {
+    width: 1440px;
+    height: 141px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: #5450E4;
+}
+
+.banner-image {
+    width: 1910px;
+    height: 552.33px;
+    position: absolute;
+    top: -185px;
+    left: -235px;
+    mix-blend-mode: multiply;
+}
+
+.dashboard-underline {
+    color: #5450E4 !important;
+    font-size: 14px;
+    font-family: Invention;
+    font-weight: 400;
+    text-decoration: underline !important;
+    line-height: 21px;
+    word-wrap: break-word;
+    height: 21px;
+}
+
+.dashboard-underline-prop {
+    width: 69px;
+}
+
+.cursorcls {
+    color: #5450E4;
+}
+.dashboard-allresources {
+    color: #5450E4;
+    font-size: 14px;
+    font-family: Invention;
+    font-weight: 400;
+    line-height: 21px;
+    word-wrap: break-word;
+}
+
+.header-title {
+    color: #333333;
+    font-feature-settings: 'liga' off, 'clig' off;
+    font-size: 24px;
+    font-family: Invention;
+    font-weight: 700;
+    line-height: 36px;
+    max-width: 1048px;
+    margin-bottom: 8px;
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+.container {
+    max-width: 1128px;
+    padding-right: 40px;
+    padding-left: 40px;
+    height: auto;
+    margin-bottom: 40px;
+    padding-bottom: 16px;
+    padding-top: 56px;
+}
+
+.position_cls {
+    position: relative;
+    z-index: 1;
+    margin: -101px auto 0;
+    padding: 0 16px;
+}
+
+.containe {
+    padding: 0px;
+}
+
+.boxshadow_cls {
+    background: #FFFFFF;
+    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.09), 0px 3px 14px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    max-width: 1128px;
+    height: auto;
+    margin: 0 auto;
+    min-height: 800px;
+    margin-bottom: 80px;
+}
+.conclsdiv{
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    margin-bottom: 8px;
+}
+.navigationlink {   
+    margin-bottom: 16px !important;
+    max-width: 1048px;
+    height: 21px;
+}
+
+.header-desc {
+    max-width: 1048px;
+    font-size: 16px;
+    font-family: Invention;
+    font-weight: 400;
+    line-height: 24px;
+    word-wrap: break-word;
+    font-style: normal;
+    padding-left: 40px;
+    padding-right: 40px;
+    margin-bottom: 16px;
+    color: #333333;
+}
+
+.breadcrumb-container {
+    padding-left: 40px;
+    padding-right: 40px;
+    margin-bottom: 16px;
+    padding-top: 40px;
+}
+
+.breadcrumbs-content {
+    display: flex;
+    align-items: center;
+}
+
+.breadcrumb-separator {
+    display: flex;
+    align-items: center;
+    margin: 0 8px;
+    height: 12px;
+    width: 6px;
+    color: #5450E4;
+}
+
+.cursorcls {
+    color: #5450E4;
+    font-size: 14px;
+    font-family: Invention;
+}
+
+.dashboard-allresources {
+    color: #5450E4;
+    font-size: 14px;
+    font-family: Invention;
+    font-weight: 400;
+    line-height: 21px;
+    word-wrap: break-word;
+}
+
+.dashboard-allresources-prop {
+    width: 108px;
+    display: contents;
+}
+
+.resource-catalog-prop {
+    width: 108px;
+}
+
+.dashboard-amcp-prop {
+    width: auto;
+}
+
+.pipeline-expanded,
+.pipeline-expanded * {
+  box-sizing: border-box;
+}
+
+.pipeline-expanded {
+    background: var(--system-neutral-light, #ededfc);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    align-items: center;
+    justify-content: flex-start;
+    align-self: stretch;
+    flex-shrink: 0;
+    position: relative;
+    margin: 0 40px 16px;
+}
+
+.icon-wrapper {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    position: relative;
+    overflow: visible;
+}
+
+.frame-153 {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+    justify-content: center;
+    flex: 1;
+    position: relative;
+}
+
+.dossiers-are-being-provided-in-response-to-an-unsolicited-request-this-formulary-submission-dossier-contains-up-to-date-information-as-of-the-date-included-in-the-dossier {
+    color: #333333;
+    text-align: left;
+    font-family: "Invention-Regular", sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+    position: relative;
+    align-self: stretch;
+}
+
+.info-expanded {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    align-items: center;
+    justify-content: flex-start;
+    align-self: stretch;
+    flex-shrink: 0;
+    position: relative;
+    margin: 0 40px 16px;
+}
+
+.info-expanded .span {
+    color: #333333; 
+    font-size: 16px; 
+    font-family: Invention; 
+    font-weight: 400; 
+    line-height: 24px; 
+    word-wrap: break-word;
+}
+
+.info-expanded .number {
+    color: #5450E4; 
+    font-size: 16px; 
+    font-family: Invention; 
+    font-weight: 400; 
+    text-decoration: underline; 
+    line-height: 24px; 
+    word-wrap: break-word;
+}
+
+.line-7,
+.line-7 * {
+    box-sizing: border-box;
+}
+
+.line-7 {
+    margin-top: -1px;
+    border-style: solid;
+    border-color: #eaeaea;
+    border-width: 1px 0 0 0;
+    align-self: stretch;
+    flex-shrink: 0;
+    height: 0px;
+    position: relative;
+    margin: 40px;
+}
+
+/* Responsive Design */
+@media only screen and (min-width: 1300px) and (max-width: 1366px) {
+    .slds-modal__content {
+        overflow-y: auto;
+        max-height: unset;
+        scroll-behavior: auto;
+        height: 30rem !important;
+    }
+}
+
+@media only screen and (min-width: 1024px) and (max-width: 1300px) {
+    .slds-modal__content {
+        overflow-y: auto;
+        max-height: unset;
+        scroll-behavior: auto;
+        height: 26rem !important;
+    }
+}
+
+.resource-catalog-pro {
+    display: none;
+}
+
+@media only screen and (max-width: 450px) {
+    .resource-catalog-prop {
+        display: none;
+    }
+    .resource-catalog-pro {
+        display: block;
+    }
+}
+
+@media only screen and (max-width: 767px) {
+    .bannercls img {
+        height: 182px;
+        width: 100%;
+    }
+
+    .containe {
+        padding: 0px;
+    }
+
+    .position_cls {
+        margin-top: -189px !important;
+    }
+
+    .mobDiv, .header-desc {
+        width: auto;
+    }
+
+    .container {
+        padding-top: 32px;
+        margin-bottom: 0px;
+        height: auto;
+    }
+
+    .header-title {
+		margin-bottom: 16px;
+		color: #333333;
+		font-feature-settings: 'liga' off, 'clig' off;
+		font-family: Invention;
+		font-size: 20px;
+		font-style: normal;
+		font-weight: 700;
+		line-height: 30px;
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+
+    .header-desc {
+		padding-left: 24px;
+        padding-right: 24px;
+        color: #333333;
+        font-size: 14px;
+        font-family: Invention;
+        font-weight: 400;
+        line-height: 21px;
+        word-wrap: break-word;
+        margin-bottom: 24px;
+    }
+
+    .boxshadow_cls {
+        display: block;  
+    }
+
+    .container {
+        width: auto;
+        height: auto;
+        padding: 32px 16px 0;
+    }
+
+    .boxshadow_cls {
+        background: #FFFFFF;
+        box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.09), 0px 3px 14px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+        width: auto;
+        height: auto;
+        margin-top: 0;
+    }
+
+    .breadcrumb-container {
+        display: flex;
+        align-items: center;
+        padding: 32px 24px 0px 24px;
+        margin-bottom: 8px;    
+    }
+
+    .header-title {
+        width: auto;
+        height: 30px;
+        margin-bottom: 8px;
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .pipeline-expanded {
+        margin: 0px 24px 16px;
+    }
+
+    .line-7 {
+        margin: 24px;
+    }
+
+    .info-expanded {
+        margin: 0 24px 16px;
+    }
+
+    .icon-wrapper {
+        align-self:start;
+    }
+}

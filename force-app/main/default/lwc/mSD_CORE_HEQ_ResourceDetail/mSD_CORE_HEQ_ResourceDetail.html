@@ -1,0 +1,327 @@
+<template>
+<main>
+    <c-custom-toast auto-close-time="3000"></c-custom-toast>
+    <div class="preview-container">
+        <div class="breadcrumbs">
+            <span class="breadcrumb1" onclick={redirectToHome} onmousedown={redirectToHome} tabindex="0"> {label.home} ></span>
+            <span class="breadcrumb1" onclick={redirectToHome} onmousedown={redirectToHome} tabindex="0">{browseLabel} ></span>
+            <template if:true={isSavedItems}>
+                <span class="breadcrumb1" tabindex="0">{label.customizedTemplates} ></span>
+            </template>
+            <span class="breadcrumb2" tabindex="0">{resourceName}</span>
+        </div>
+        <div class="preview-actions">
+            <div class="preview-heading">{resourceName}</div>
+            <div>
+                <div class="dr-form_btnGroup slds-float_right">
+                    <lightning-button role="button" class="lt-button cancel" variant="base" label="Back"
+                        title="Back" onclick={redirectToHome}>
+                    </lightning-button>
+                    <div class="button-cls mb-layout" title="More" onclick={handleShowMenu} tabindex="0" onkeydown={handleShowMenuclick}>
+                        <div> {label.more} &nbsp; </div>
+                        <div>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" role="presentation">
+                                <path
+                                    d="M12 20C11.45 20 10.9792 19.8042 10.5875 19.4125C10.1958 19.0208 10 18.55 10 18C10 17.45 10.1958 16.9792 10.5875 16.5875C10.9792 16.1958 11.45 16 12 16C12.55 16 13.0208 16.1958 13.4125 16.5875C13.8042 16.9792 14 17.45 14 18C14 18.55 13.8042 19.0208 13.4125 19.4125C13.0208 19.8042 12.55 20 12 20ZM12 14C11.45 14 10.9792 13.8042 10.5875 13.4125C10.1958 13.0208 10 12.55 10 12C10 11.45 10.1958 10.9792 10.5875 10.5875C10.9792 10.1958 11.45 10 12 10C12.55 10 13.0208 10.1958 13.4125 10.5875C13.8042 10.9792 14 11.45 14 12C14 12.55 13.8042 13.0208 13.4125 13.4125C13.0208 13.8042 12.55 14 12 14ZM12 8C11.45 8 10.9792 7.80417 10.5875 7.4125C10.1958 7.02083 10 6.55 10 6C10 5.45 10.1958 4.97917 10.5875 4.5875C10.9792 4.19583 11.45 4 12 4C12.55 4 13.0208 4.19583 13.4125 4.5875C13.8042 4.97917 14 5.45 14 6C14 6.55 13.8042 7.02083 13.4125 7.4125C13.0208 7.80417 12.55 8 12 8Z"
+                                    fill="white" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Dropdown menu -->
+                    <template if:true={isMenuVisible}>
+                        <div class="dropdown-menu" tabindex="0">
+                            <template for:each={returnedoptions} for:item="option">
+                                <div key={option.action} class="dropdown-item" onclick={handleMenuItemClick}
+                                    data-action={option.action} onkeydown={handleMenuItemEnterClick}>
+                                    {option.label}
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+        </div>
+        <div class="preview-content">
+            <template if:false={hideDownload}>
+                <!-- <lightning-button role="button" class="lt-button mb-layout-bottom" variant="base" label="Download"
+                    title="Download" onclick={handleDownload}>
+                </lightning-button> -->
+
+                <div class="button-cls mb-layout-bottom" title="More" onclick={handleShowMenu} tabindex="0">
+                        <div> {label.more} &nbsp; </div>
+                        <div>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" role="presentation">
+                                <path
+                                    d="M12 20C11.45 20 10.9792 19.8042 10.5875 19.4125C10.1958 19.0208 10 18.55 10 18C10 17.45 10.1958 16.9792 10.5875 16.5875C10.9792 16.1958 11.45 16 12 16C12.55 16 13.0208 16.1958 13.4125 16.5875C13.8042 16.9792 14 17.45 14 18C14 18.55 13.8042 19.0208 13.4125 19.4125C13.0208 19.8042 12.55 20 12 20ZM12 14C11.45 14 10.9792 13.8042 10.5875 13.4125C10.1958 13.0208 10 12.55 10 12C10 11.45 10.1958 10.9792 10.5875 10.5875C10.9792 10.1958 11.45 10 12 10C12.55 10 13.0208 10.1958 13.4125 10.5875C13.8042 10.9792 14 11.45 14 12C14 12.55 13.8042 13.0208 13.4125 13.4125C13.0208 13.8042 12.55 14 12 14ZM12 8C11.45 8 10.9792 7.80417 10.5875 7.4125C10.1958 7.02083 10 6.55 10 6C10 5.45 10.1958 4.97917 10.5875 4.5875C10.9792 4.19583 11.45 4 12 4C12.55 4 13.0208 4.19583 13.4125 4.5875C13.8042 4.97917 14 5.45 14 6C14 6.55 13.8042 7.02083 13.4125 7.4125C13.0208 7.80417 12.55 8 12 8Z"
+                                    fill="white" />
+                            </svg>
+                        </div>
+                    </div>
+            </template> 
+            <!-- <div id="document-title" class="Preview-title"></div> -->
+            <template lwc:if={formfactorvalMob}>
+            <!-- <div if:false={isVideoFile} class="description-class"> -->
+                <div class="description-class">
+                <div class="information-class">View not available in mobile </div>
+            </div>
+            <!-- <template if:true={isVideoFile}>
+                <iframe src={iframeurl} class="Preview-frame" frameborder="0" role="presentation" title="Document preview"
+                        aria-label="Preview of the selected document" aria-hidden="true"></iframe>
+            </template> -->
+        </template>
+            <template lwc:else>
+                <template if:false={isVideoResource}>
+                    <iframe src={iframeurl} class="Preview-frame" frameborder="0" role="presentation" title="Document preview"
+                            aria-label="Preview of the selected document" aria-hidden="true"></iframe>
+                </template>
+                <template if:true={isVideoResource}>
+                    <template if:true={iframeurl}>
+                        <video width="60%" height="500px" controls disablepictureinpicture controlslist="nodownload noremoteplayback noplaybackrate" class="Preview-frame-video" frameborder="0" role="presentation"
+                            title="Resource preview" aria-label="Preview of the selected resource" aria-hidden="true">
+                            <source src={iframeurl} type="video/mp4">
+                        </video>
+                    </template>
+                </template>
+            </template>
+            
+            <div class="preview-detail-wrapper">
+                <div class="preview-detail-heading">{label.details}</div>
+                <div class="preview-detail">
+                    <template for:each={displayedFields} for:item="fields">
+                        <div class="field" key={fields.key}>
+                            <span class="field-name">{fields.key}:</span>
+                            <span class="field-value">{fields.value}</span>
+                        </div>
+                    </template>
+                </div>
+            </div>
+            <template if:false={displayedFields}>
+                <p>{label.nodetails}</p>
+            </template>
+        </div>
+
+        <template if:true={showuser}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+                class="slds-modal slds-fade-in-open slds-modal_medium">
+                <div class="slds-modal__container filter-modal">
+                    <div class="slds-modal__content mainmodel-print">
+                        <div>
+                            <div class="print-bd">
+                                <c-m-s-d_-c-o-r-e_-h-e-q_-customer main-header="" footerbtnname="Send"
+                                    customertype="allcustomers" feature="edeliver" is-footerbutton=true
+                                    onclosemodel={closeEmailModal} onsharecustomerdata={getSelectedCustomer}>
+                                </c-m-s-d_-c-o-r-e_-h-e-q_-customer>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+
+        <template class="slds-backdrop slds-backdrop_open slds-modal slds-fade-in-open slds-modal_medium"
+            if:true={showPopup}>
+            <template if:true={formfactorvalMob}>
+                <!-- Mobile Dialog Box -->
+                <div class="slds-backdrop slds-backdrop_open backgroundCls">
+                    <section role="dialog" tabindex="-1" class="deletepopupmob">
+
+                        <div class="header1">
+                            <div class="popup-header">{popupMessage}</div>
+                            <lightning-icon class="closeicon" icon-name="utility:close" alternative-text="close"
+                                title={label.Close} onclick={closePopup} size="small"></lightning-icon>
+                            <span class="slds-assistive-text">{label.Close}</span>
+                        </div>
+                        <br/>
+                        <br/>
+                        <div class="deletepopup-actions">
+                            <button class="slds-button slds-button_neutral button"
+                            onclick={closePopup}>Ok</button>
+                        </div>
+
+                    </section>
+                </div>
+            </template>
+            <template if:false={formfactorvalMob}>
+                <!-- Desktop Dialog Box -->
+                <div class="slds-backdrop slds-backdrop_open backgroundCls">
+                    <section role="dialog" tabindex="-1" class="deletepopup">
+
+                        <div class="header1">
+                            <div class="popup-header">{popupMessage}</div>
+                            <lightning-icon class="closeicon" icon-name="utility:close" alternative-text="close"
+                                title={label.Close} onclick={closePopup} size="small"></lightning-icon>
+                            <span class="slds-assistive-text">{label.Close}</span>
+                        </div>
+                        <br/>
+                        <br/>
+                        <div class="deletepopup-actions">
+                            <button class="slds-button slds-button_neutral button"
+                            onclick={closePopup}>Ok</button>
+                        </div>
+                    </section>
+                </div>
+            </template>
+        </template>
+
+            <!-- Collection Model -->
+<template if:true={isCollectionModel}>
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+        class="slds-modal slds-fade-in-open slds-modal_medium">
+        <div class="slds-modal__container">
+            <div class="slds-modal__content mainmodelcls">
+                <div>
+                    <div class="collectionheadercls">
+                        <div class="collectionheadertxt">{label.addtocollection}</div>
+                        <div class="toppadcls">
+                            <lightning-icon icon-name="utility:close" size="small" alternative-text="close"
+                                class="closeiconclick" title="close" onclick={handleCloseCollectionModel}>
+                            </lightning-icon>
+                        </div>
+                    </div>
+                    <div class="collectionbodytxt">
+                        {label.collectionbody}
+                    </div>
+                    <div>
+                        <lightning-combobox class="collectionlistcls" name="Collections" value=""
+                            placeholder="My collection" options={collectionList} data-id="collectioncombo"
+                            onchange={handleCollectionChange}
+                            message-when-value-missing="Please pick from the drop-down or create new" required
+                            variant="label-hidden">
+                        </lightning-combobox>
+                    </div>
+                </div>
+                <div if:false={formfactorvalMob} class="collectionfootercls">
+                    <div class="createnewtxt" data-id={itemId} onclick={handleCreateNew}>
+                        <span>{label.createNew}</span>
+                    </div>
+
+                    <div class="collectionbuttoncls">
+                        <button class="slds-button slds-button_neutral"
+                            onclick={handleCloseCollectionModel}>{label.cancel}</button>
+                            
+                        <button class="slds-button slds-button_brand" onclick={handlecollectionsubmit}>{label.submit}</button>
+                        
+                    </div>
+                    
+                </div>
+                <!-- Added By RD for UI changes -->
+                <div if:true={formfactorvalMob}>
+                    <div class="padrightcls1">
+                        <lightning-layout>
+                            <lightning-layout-item size="4"></lightning-layout-item>
+                            <lightning-layout-item size="3">
+                                <button class="slds-button slds-button_neutral"
+                                    onclick={handleCloseCollectionModel} tabindex="0">{label.cancel}</button>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="2"></lightning-layout-item>
+                            <lightning-layout-item size="3">
+                                <button class="slds-button slds-button_brand" onclick={handlecollectionsubmit} tabindex="0">{label.submit}</button>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                    <br/><br/>
+                    <div class="padlefttcls1">
+                        <lightning-layout>
+                            <lightning-layout-item size="6"></lightning-layout-item>
+                            <lightning-layout-item size="6">
+                                <div class="createnewtxt" data-id={itemId} onclick={handleCreateNew}>
+                                    <span>{label.createNew}</span>
+                                </div>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+</template>
+<!-- Confirm Model -->
+<template if:true={isConfirmModel}>
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+        class="slds-modal slds-fade-in-open slds-modal_medium">
+        <div class="slds-modal__container">
+            <div if:false={formfactorvalMob}>
+                <div class="slds-modal__content confirmModel">
+                    <div>
+                        <div class="cnfcollectionheadercls">
+                            <div class="cnfcollectionheadertxt">{label.addedto} {selectedCollectionName}</div>
+                            <div class="toppadcls">
+                                <lightning-icon icon-name="utility:close" size="small" alternative-text="close"
+                                    class="closeiconclick" title="close" onclick={handleCloseConfirmModel}>
+                                </lightning-icon>
+                            </div>
+                        </div>
+                        <div class="cnfcollectionbodytxt">
+                            {selectedResourceName}
+                        </div>
+                    </div>
+                    <div class="collectionfootercls">
+                        <div class="collectionbuttoncls">
+                            <button class="slds-button slds-button_brand" onclick={handleCloseConfirmModel}>Ok</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div if:true={formfactorvalMob}>
+                <div class="slds-modal__content confirmModelmbl">
+                    <div>
+                        <div class="cnfcollectionheadercls">
+                            <div class="cnfcollectionheadertxt">{label.addedto} {selectedCollectionName}</div>
+                            <div class="toppadcls">
+                                <lightning-icon icon-name="utility:close" size="small" alternative-text="close"
+                                    class="closeiconclick" title="close" onclick={handleCloseConfirmModel}>
+                                </lightning-icon>
+                            </div>
+                        </div>
+                        <div class="cnfcollectionbodytxt">
+                            {selectedResourceName}
+                        </div>
+                    </div>
+                    <div class="collectionfootercls">
+                        <div class="collectionbuttoncls">
+                            <button class="slds-button slds-button_brand" onclick={handleCloseConfirmModel}>Ok</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+</template>
+
+        <!-- Customer List -->
+        <template if:true={showPrintUser}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+                class="slds-modal slds-fade-in-open slds-modal_medium">
+                <div class="slds-modal__container filter-modal">
+                    <div class="slds-modal__content mainmodel-print">
+                        <div>
+                            <div class="print-bd">
+                                <c-m-s-d_-c-o-r-e_-h-e-q_-customer main-header="" footerbtnname="Add to cart"
+                                    customertype="registered" feature="print" is-footerbutton=true
+                                    onclosemodel={closeModal} onsharecustomerdata={getSelectedCustomer}>
+                                </c-m-s-d_-c-o-r-e_-h-e-q_-customer>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+        <!-- Customer List End-->
+
+    </div>
+</main>
+<div if:true={showSpinner}>
+    <c-m-s-d_-c-o-r-e_-h-e-q_-spinner></c-m-s-d_-c-o-r-e_-h-e-q_-spinner>
+</div>
+</template>
