@@ -58,6 +58,7 @@ export default class MSD_CORE_HEQ_MyCollection extends NavigationMixin(Lightning
 
     @track data;
     @track displayedData = [];
+    @track allRecords = [];
     @track columns = [];
     @track showConfirmationModal = false;
     @track collectionToDelete = null;
@@ -171,10 +172,10 @@ export default class MSD_CORE_HEQ_MyCollection extends NavigationMixin(Lightning
         this.getUserData();
         this.sortBy = 'createdDate';
         this.sortDateDirection = 'desc';
-        this.sortItemsDirection = 'desc';
+        // this.sortItemsDirection = 'desc';
         this.sortSharedByDirection = 'desc';
         this.recordsPerPageOptions = recordperpageoption.split(',').map(option => parseInt(option.trim()));
-        this.createdDateSortIcon = 'utility:arrowup';
+        this.createdDateSortIcon = 'utility:arrowdown';
         this.itemsSortIcon = 'utility:arrowup';
         this.nameSortIcon = 'utility:arrowup';
         this.collectionNameIcon = 'utility:arrowup';
@@ -224,46 +225,6 @@ export default class MSD_CORE_HEQ_MyCollection extends NavigationMixin(Lightning
             }
         });
     }
-
-    // getCollections() {
-    //     getCollectionsRecords()
-    //         .then(result => {
-    //             console.log('result of getcollection >>', result);
-    //             if (result.length > 0) {
-    //                 let updatedURL = this.getThumbnailURL('THUMB');
-    //                 this.data = result.map(item => {
-    //                     let thumbnailId;
-    //                     thumbnailId = item.latestFileId ? `${updatedURL}${item.latestFileId}` : noImage;
-    //                     return {
-    //                         ...item,
-    //                         ThumbnailUrl: thumbnailId
-    //                     };
-    //                 });
-
-    //                 this.allRecords = this.data;
-    //                 this.totalRecords = this.allRecords.length;
-    //                 if (this.totalRecords > 0) {
-    //                     this.isPagination = true;
-    //                 }
-    //                 this.totalPages = Math.ceil(this.allRecords.length / parseInt(this.recordsPerPage));
-    //                 this.handlesorting('createdDate');
-    //                 this.updatePagination();
-    //                 this.columns = Object.keys(this.data[0]).filter(key => key !== 'ThumbnailUrl');
-    //             } else {
-    //                 this.data = undefined;
-    //                 this.totalPages = 1;
-    //                 this.displayedData = undefined;
-    //             }
-    //             this.showSpinner = false;
-    //         })
-    //         .catch(error => {
-    //             this.showSpinner = false;
-    //             console.error('Error loading getCollectionsRecords:', error);
-    //         });
-    // }
-
-    // Pagination
-    
     
     getCollections() {
         this.isDotsSpinner = true;
@@ -289,8 +250,8 @@ export default class MSD_CORE_HEQ_MyCollection extends NavigationMixin(Lightning
                     this.totalPages = Math.ceil(this.totalRecords / parseInt(this.recordsPerPage));
                     this.isPagination = this.totalRecords > 0;
     
-                    this.handlesorting('createdDate');
-                    this.updatePagination();
+                    // this.handlesorting('createdDate');
+                    // this.updatePagination();
                     this.columns = Object.keys(this.data[0]).filter(key => key !== 'ThumbnailUrl');
                     this.showSpinner = false;
                     const collectionIds = this.data.map(col => col.id);
@@ -311,8 +272,13 @@ export default class MSD_CORE_HEQ_MyCollection extends NavigationMixin(Lightning
                             resourceCount: resourceCountMap[item.id] || 0
                         };
                     });
-    
-                    this.updatePagination();
+
+                    this.allRecords = this.data;
+                    this.totalRecords = this.allRecords.length;
+                    this.totalPages = Math.ceil(this.totalRecords / parseInt(this.recordsPerPage));
+                    this.isPagination = this.totalRecords > 0;
+                    this.handlesorting('createdDate');
+                    // this.updatePagination();
                 }
                 this.isDotsSpinner = false;                
             })
@@ -376,14 +342,11 @@ export default class MSD_CORE_HEQ_MyCollection extends NavigationMixin(Lightning
             this.sortDateDirection = (this.sortDateDirection == 'asc') ? 'dsc' : 'asc';
             sortorder = this.sortDateDirection;
         } else if (field == 'sharedby') {
-            // Ensure descending order is the default
             this.sortSharedByDirection = (this.sortSharedByDirection == 'dsc') ? 'asc' : 'dsc';
             sortorder = this.sortSharedByDirection;
-            console.log('sortorderSharedby----->' + JSON.stringify(sortorder));
         } else if (field == 'name') {
             this.sortNameDirection = (this.sortNameDirection == 'asc') ? 'dsc' : 'asc';
             sortorder = this.sortNameDirection;
-            console.log('sortordername----->' + JSON.stringify(sortorder));
         }
         this.sortRecords(field, sortorder);
         this.getSortIcon(field, sortorder);
@@ -438,11 +401,11 @@ export default class MSD_CORE_HEQ_MyCollection extends NavigationMixin(Lightning
 
     getSortIcon(field, order) {
         if (field == 'createdDate') {
-            this.createdDateSortIcon = order === 'asc' ? 'utility:arrowup' : 'utility:arrowdown';
+            this.createdDateSortIcon = order === 'asc' ? 'utility:arrowdown' : 'utility:arrowup';
         } else if (field == 'Items') {
-            this.itemsSortIcon = order === 'asc' ? 'utility:arrowup' : 'utility:arrowdown';
+            this.itemsSortIcon = order === 'asc' ? 'utility:arrowdown' : 'utility:arrowup';
         } else if (field == 'sharedby') {
-            this.nameSortIcon = order === 'asc' ? 'utility:arrowup' : 'utility:arrowdown'; // Ensure consistency
+            this.nameSortIcon = order === 'asc' ? 'utility:arrowup' : 'utility:arrowdown';
         } else if (field == 'name') {
             this.collectionNameIcon = order === 'asc' ? 'utility:arrowup' : 'utility:arrowdown';
         }

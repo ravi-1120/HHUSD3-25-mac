@@ -1210,7 +1210,6 @@ export default class MSD_CORE_HEQ_Customer extends NavigationMixin(LightningElem
         const sorted = [...this.filteredCustomers].sort((a, b) => {
             let valueA = '';
             let valueB = '';
-
             switch (field) {
                 case 'accountName':
                     valueA = a.AccountName || '';
@@ -1229,8 +1228,8 @@ export default class MSD_CORE_HEQ_Customer extends NavigationMixin(LightningElem
                     valueB = b.Email || '';
                     return this.compareStrings(valueA, valueB, order);
                 case 'lastLoginDate':
-                    valueA = this.parseDateString(a.CreatedDate);
-                    valueB = this.parseDateString(b.CreatedDate);
+                    valueA = this.parseDateString(a.LastLoginDate);
+                    valueB = this.parseDateString(b.LastLoginDate);
                     return this.compareDates(valueA, valueB, order);
                 default:
                     return 0;
@@ -1243,33 +1242,28 @@ export default class MSD_CORE_HEQ_Customer extends NavigationMixin(LightningElem
     parseDateString(str) {
         if (!str || str.trim() === '') return null;
     
-        try {
-            const [datePart, timePart, meridiem] = str.split(/\s+/);
-            const [month, day, year] = datePart.split('/');
-            let [hour, minute] = timePart.split(':');
-    
-            hour = parseInt(hour, 10);
-            minute = parseInt(minute, 10);
-    
-            if (meridiem === 'PM' && hour !== 12) hour += 12;
-            if (meridiem === 'AM' && hour === 12) hour = 0;
-    
-            return new Date(year, month - 1, day, hour, minute);
-        } catch (e) {
-            console.warn('Invalid date string:', str);
-            return null;
-        }
+        const [datePart, timePart, meridiem] = str.split(/\s+/);
+        const [month, day, year] = datePart.split('/');
+        let [hour, minute] = timePart.split(':');
+
+        hour = parseInt(hour, 10);
+        minute = parseInt(minute, 10);
+
+        if (meridiem === 'PM' && hour !== 12) hour += 12;
+        if (meridiem === 'AM' && hour === 12) hour = 0;
+
+        return new Date(year, month - 1, day, hour, minute);
     }
 
     compareStrings(a, b, order) {
         const isANull = !a || a.trim() === '';
         const isBNull = !b || b.trim() === '';
-    
+
         if (isANull && isBNull) return 0;
-    
+
         if (isANull) return order === 'asc' ? -1 : 1;
         if (isBNull) return order === 'asc' ? 1 : -1;
-    
+
         if (order === 'asc') {
             return a.toLowerCase().localeCompare(b.toLowerCase());
         } else {
@@ -1286,7 +1280,7 @@ export default class MSD_CORE_HEQ_Customer extends NavigationMixin(LightningElem
     }
 
     setSortIcon(field, order) {
-        const icon = order === 'desc' ? 'utility:arrowup' : 'utility:arrowdown';
+        const icon = order === 'desc' ? 'utility:arrowdown' : 'utility:arrowup';
 
         const iconFields = {
             accountName: 'accNameSortIcon',

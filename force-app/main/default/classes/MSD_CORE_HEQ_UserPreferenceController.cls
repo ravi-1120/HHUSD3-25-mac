@@ -102,10 +102,14 @@ public without sharing class MSD_CORE_HEQ_UserPreferenceController {
             if (emailTemplate == null) {
                 return 'Email template not found.';
             }
+
+            List<MSD_CORE_HEQ_UserPreference__c> userpref = [SELECT Id, Name, MSD_CORE_User__c, MSD_CORE_Invited_By__c, MSD_CORE_Invited_By__r.FirstName, MSD_CORE_Invited_By__r.LastName  FROM MSD_CORE_HEQ_UserPreference__c WHERE MSD_CORE_User__c = :UserInfo.getUserId() LIMIT 1];
+            String invitedBy = (userpref.size() > 0 && userpref[0].MSD_CORE_Invited_By__c != null) ? userpref[0].MSD_CORE_Invited_By__r.FirstName  + ' ' +userpref[0].MSD_CORE_Invited_By__r.LastName : '';
             
             // Customize the Email Body
             String emailBody = emailTemplate.HtmlValue
-                .replace('{privacyLink}', '<a href="' + System.Label.MSD_CORE_HEQ_PrivacyLink + '">Merck Privacy Statement.</a>');
+                .replace('{privacyLink}', '<a href="' + System.Label.MSD_CORE_HEQ_PrivacyLink + '">Merck Privacy Statement.</a>')
+                .replace('{aeName}', invitedBy);
             
             String formattedSubject = emailTemplate.Subject;
             

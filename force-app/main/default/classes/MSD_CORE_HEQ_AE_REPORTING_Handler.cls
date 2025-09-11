@@ -149,7 +149,7 @@ public class MSD_CORE_HEQ_AE_REPORTING_Handler {
                     if(isInvitedMap.get(acc.Id) != NULL) {
                         //resultMap.put('Id', acc.Id);
                         //resultMap.put('FirstName', acc.FirstName); // done now
-                        resultMap.put('FirstName', acc.Name); // done now
+                        resultMap.put('FirstName', acc.FirstName); // done now
                         resultMap.put('LastName', acc.LastName);
                         resultMap.put('AccountName', accountName);
                         resultMap.put('Email', acc.MSD_CORE_HEQ_Email__c);
@@ -157,7 +157,7 @@ public class MSD_CORE_HEQ_AE_REPORTING_Handler {
                         resultMap.put('isInvited', 'Sent');
                         resultList.add(resultMap);
                     } else {
-                        resultMap.put('FirstName', acc.Name); // done now
+                        resultMap.put('FirstName', acc.FirstName); // done now
                         resultMap.put('LastName', acc.LastName);
                         resultMap.put('AccountName', accountName);
                         resultMap.put('Email', acc.MSD_CORE_HEQ_Email__c);

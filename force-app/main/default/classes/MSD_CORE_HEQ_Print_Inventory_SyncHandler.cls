@@ -42,10 +42,13 @@ public without sharing class MSD_CORE_HEQ_Print_Inventory_SyncHandler implements
         MSD_CORE_HEQ_PrintOrderDataHandler.InventoryListRequest inventoryRequest = handler.createInventoryListRequest(accessToken, null, null, null);
         MSD_CORE_HEQ_PrintOrderDataHandler.Items firstPageitems = MSD_CORE_HEQ_Print_IntegrationHandler.inventoryListCallout(params, inventoryRequest);
         System.debug('firstPageitems>>>>'+firstPageitems);
+        System.debug('firstPageitems>>>>'+firstPageitems.Items.size());
 
         Integer currentPage = firstPageitems.pagination.page;
         Integer pageSize = firstPageitems.pagination.pageSize;
+        System.debug('pageSize>>>'+pageSize);
         Integer totalItems = firstPageitems.pagination.totalItems;
+        System.debug('totalItems>>>'+totalItems);
 
         if (firstPageitems != null && firstPageitems.Items != null) {
             allItems.addAll(firstPageitems.Items);
@@ -53,60 +56,13 @@ public without sharing class MSD_CORE_HEQ_Print_Inventory_SyncHandler implements
 
         List<Integer> pages = new List<Integer>();
         if(pageSize > 1){
-            for (Integer i = 1; i < pageSize; i++) {
+            for (Integer i = 2; i <= pageSize; i++) {
                 pages.add(i);
             }
         }
 
         return pages;
     }
-    
-    // public void execute(Database.BatchableContext bc, List<MSD_CORE_HEQ_PrintOrderDataHandler.Item> scope) {
-    //     List<MSD_CORE_HEQ_Inventory_Item_Mapping__c> itemMappingList = new List<MSD_CORE_HEQ_Inventory_Item_Mapping__c>();
-        
-    //     system.debug('Size --->>'+scope.size());
-        
-    //     for(MSD_CORE_HEQ_PrintOrderDataHandler.Item item : scope){                
-    //         MSD_CORE_HEQ_Inventory_Item_Mapping__c mapping = new MSD_CORE_HEQ_Inventory_Item_Mapping__c();
-    //         mapping.MSD_CORE_Item_Code__c = (string)item.itemCode;
-    //         mapping.MSD_CORE_Item_ID__c = String.valueOf(item.itemId);
-    //         mapping.MSD_CORE_Item_Alias__c = String.valueOf(item.itemAlias);            
-    //         mapping.MSD_CORE_Description__c = String.valueOf(item.description);	
-    //         mapping.MSD_CORE_Long_Description__c = String.valueOf(item.longDescription);
-    //         mapping.MSD_CORE_NetAvailableBalance__c = Integer.valueOf(item.netAvailableBalance);	
-    //         mapping.MSD_CORE_MaximumQuantity__c = Integer.valueOf(item.maximumQuantity);
-    //         mapping.MSD_CORE_ActivationDate__c = String.valueOf(item.activationDate);	
-    //         mapping.MSD_CORE_ItemStatus__c = boolean.valueOf(item.itemStatus);
-    //         mapping.MSD_CORE_ddrFlag__c = boolean.valueOf(item.ddrFlag);
-    //         mapping.MSD_CORE_ddrZeroFlag__c = boolean.valueOf(item.ddrZeroFlag);
-    //         mapping.MSD_CORE_NetAvailableBalanceHICC__c = Integer.valueOf(item.netAvailableBalanceHICC);	
-    //         mapping.MSD_CORE_NetAvailableBalanceHIRV__c = Integer.valueOf(item.netAvailableBalanceHIRV);	
-    //         mapping.MSD_CORE_NetAvailableBalanceHIDL__c = Integer.valueOf(item.netAvailableBalanceHIDL);	
-    //         mapping.MSD_CORE_NetAvailableBalanceHIDN__c = Integer.valueOf(item.netAvailableBalanceHIDN);	
-    //         mapping.MSD_CORE_ExpirationDate__c = String.valueOf(item.expirationDate);
-    //         mapping.MSD_CORE_Attribute01__c = String.valueOf(item.attribute01);
-    //         mapping.MSD_CORE_Unique_Id__c = mapping.MSD_CORE_Item_Code__c + '#' + mapping.MSD_CORE_Item_ID__c;	
-
-    //         MSD_CORE_HEQ_PrintOrderDataHandler.AttributeMapping attributeMapping = new MSD_CORE_HEQ_PrintOrderDataHandler.AttributeMapping();
-    //         attributeMapping.attribute01 = item.attribute01;
-            
-    //         itemMappingList.add(mapping);
-    //     }
-        
-    //     List<Database.upsertResult> results = database.upsert(itemMappingList, MSD_CORE_HEQ_Inventory_Item_Mapping__c.Fields.MSD_CORE_Unique_Id__c, false);
-    //     for(Integer index = 0; index < results.size(); index++) {
-    //         if(results[index].isSuccess()) {
-    //             if(results[index].isCreated()) {
-    //                 insertedRecordsCount++;
-    //             } else {
-    //                 updatedRecordsCount++;
-    //             }
-    //         }
-    //         else{
-    //             failedRecordsCount++;
-    //         }
-    //     }
-    // }
 
     public void execute(Database.BatchableContext bc, List<Integer> scope) {
         
@@ -116,7 +72,8 @@ public without sharing class MSD_CORE_HEQ_Print_Inventory_SyncHandler implements
 
         try{
             for (Integer pageNumber : scope) {
-    
+                
+                System.debug('pageNumber>>>'+pageNumber);   
                 MSD_CORE_HEQ_PrintOrderDataHandler.InventoryListRequest nextRequest = handler.createInventoryListRequest(accessToken, null, null, String.valueOf(pageNumber));
                 
                 String reqBody = JSON.serialize(nextRequest);
@@ -128,6 +85,7 @@ public without sharing class MSD_CORE_HEQ_Print_Inventory_SyncHandler implements
                 if (resp != null && resp.getStatusCode() == 200) {
                     MSD_CORE_HEQ_PrintOrderDataHandler.Items pageItems = (MSD_CORE_HEQ_PrintOrderDataHandler.Items) JSON.deserialize(resp.getBody(), MSD_CORE_HEQ_PrintOrderDataHandler.Items.class);
                     System.debug('pageItems>>>'+pageItems);
+                    System.debug('pageItems size>>>'+pageItems.Items.size());
                     if (pageItems != null && pageItems.Items != null) {
                         allItems.addAll(pageItems.Items);
                     }
@@ -172,6 +130,7 @@ public without sharing class MSD_CORE_HEQ_Print_Inventory_SyncHandler implements
                     loggereventlist.add(loggerevnt1);
                 }
                 System.debug('allItems>>>'+allItems);
+                System.debug('allItems>>>'+allItems.size());
             }
         } catch(Exception e){
             MSD_CORE_HEQ_LoggerEvent__e loggerevnt2 = new MSD_CORE_HEQ_LoggerEvent__e();
@@ -188,29 +147,45 @@ public without sharing class MSD_CORE_HEQ_Print_Inventory_SyncHandler implements
     public void finish(Database.BatchableContext bc){
 
         List<MSD_CORE_HEQ_Inventory_Item_Mapping__c> itemMappingList = new List<MSD_CORE_HEQ_Inventory_Item_Mapping__c>();
+        Set<String> addedItemCodes = new Set<String>();
+        Set<String> checkaddedItemCodes = new Set<String>();
 
         for (MSD_CORE_HEQ_PrintOrderDataHandler.Item item : allItems) {
-            MSD_CORE_HEQ_Inventory_Item_Mapping__c mapping = new MSD_CORE_HEQ_Inventory_Item_Mapping__c();
-            mapping.MSD_CORE_Item_Code__c = item.itemCode;
-            mapping.MSD_CORE_Item_ID__c = String.valueOf(item.itemId);
-            mapping.MSD_CORE_Item_Alias__c = String.valueOf(item.itemAlias);            
-            mapping.MSD_CORE_Description__c = String.valueOf(item.description);	
-            mapping.MSD_CORE_Long_Description__c = String.valueOf(item.longDescription);
-            mapping.MSD_CORE_NetAvailableBalance__c = Integer.valueOf(item.netAvailableBalance);	
-            mapping.MSD_CORE_MaximumQuantity__c = Integer.valueOf(item.maximumQuantity);
-            mapping.MSD_CORE_ActivationDate__c = item.activationDate;	
-            mapping.MSD_CORE_ItemStatus__c = item.itemStatus;
-            mapping.MSD_CORE_ddrFlag__c = item.ddrFlag;
-            mapping.MSD_CORE_ddrZeroFlag__c = item.ddrZeroFlag;
-            mapping.MSD_CORE_NetAvailableBalanceHICC__c = Integer.valueOf(item.netAvailableBalanceHICC);	
-            mapping.MSD_CORE_NetAvailableBalanceHIRV__c = Integer.valueOf(item.netAvailableBalanceHIRV);	
-            mapping.MSD_CORE_NetAvailableBalanceHIDL__c = Integer.valueOf(item.netAvailableBalanceHIDL);	
-            mapping.MSD_CORE_NetAvailableBalanceHIDN__c = Integer.valueOf(item.netAvailableBalanceHIDN);	
-            mapping.MSD_CORE_ExpirationDate__c = item.expirationDate;
-            mapping.MSD_CORE_Attribute01__c = item.attribute01;
-            mapping.MSD_CORE_Unique_Id__c = mapping.MSD_CORE_Item_Code__c + '#' + mapping.MSD_CORE_Item_ID__c;	
-            itemMappingList.add(mapping);
+
+            if (!addedItemCodes.contains(item.itemCode)) {
+                MSD_CORE_HEQ_Inventory_Item_Mapping__c mapping = new MSD_CORE_HEQ_Inventory_Item_Mapping__c();
+                mapping.MSD_CORE_Item_Code__c = item.itemCode;
+                mapping.MSD_CORE_Item_ID__c = String.valueOf(item.itemId);
+                mapping.MSD_CORE_Item_Alias__c = String.valueOf(item.itemAlias);            
+                mapping.MSD_CORE_Description__c = String.valueOf(item.description);	
+                mapping.MSD_CORE_Long_Description__c = String.valueOf(item.longDescription);
+                mapping.MSD_CORE_NetAvailableBalance__c = Integer.valueOf(item.netAvailableBalance);	
+                mapping.MSD_CORE_MaximumQuantity__c = Integer.valueOf(item.maximumQuantity);
+                mapping.MSD_CORE_ActivationDate__c = item.activationDate;	
+                mapping.MSD_CORE_ItemStatus__c = item.itemStatus;
+                mapping.MSD_CORE_ddrFlag__c = item.ddrFlag;
+                mapping.MSD_CORE_ddrZeroFlag__c = item.ddrZeroFlag;
+                mapping.MSD_CORE_NetAvailableBalanceHICC__c = Integer.valueOf(item.netAvailableBalanceHICC);	
+                mapping.MSD_CORE_NetAvailableBalanceHIRV__c = Integer.valueOf(item.netAvailableBalanceHIRV);	
+                mapping.MSD_CORE_NetAvailableBalanceHIDL__c = Integer.valueOf(item.netAvailableBalanceHIDL);	
+                mapping.MSD_CORE_NetAvailableBalanceHIDN__c = Integer.valueOf(item.netAvailableBalanceHIDN);	
+                mapping.MSD_CORE_ExpirationDate__c = item.expirationDate;
+                mapping.MSD_CORE_Attribute01__c = item.attribute01;
+                mapping.MSD_CORE_Unique_Id__c = mapping.MSD_CORE_Item_Code__c + '#' + mapping.MSD_CORE_Item_ID__c;	
+
+                itemMappingList.add(mapping);
+
+                addedItemCodes.add(item.itemCode);
+            } else {
+                checkaddedItemCodes.add(item.itemCode);
+            }
         }
+
+        System.debug('itemMappingList>>>'+itemMappingList);
+        System.debug('itemMappingList size>>>'+itemMappingList.size());
+        System.debug('checkaddedItemCodes>>>'+checkaddedItemCodes);
+        System.debug('checkaddedItemCodes size>>>'+checkaddedItemCodes.size());
+
 
         if (!itemMappingList.isEmpty()) {
             List<Database.UpsertResult> results = Database.upsert(
@@ -228,14 +203,6 @@ public without sharing class MSD_CORE_HEQ_Print_Inventory_SyncHandler implements
                     }
                 } else {
                     failedRecordsCount++;
-
-                    // MSD_CORE_HEQ_LoggerEvent__e loggerevnt = new MSD_CORE_HEQ_LoggerEvent__e();
-                    // loggerevnt.MSD_CORE_Functionality__c = 'Print';
-                    // loggerevnt.MSD_CORE_Log_Type_c__c = 'Error';
-                    // loggerevnt.MSD_CORE_Status__c = 'Failed';
-                    // loggerevnt.MSD_CORE_Payload__c = 'Error in Inventory SyncHandler Finish method::>';
-                    // loggerevnt.MSD_CORE_Integration_System__c = 'MSD_CORE_HEQ_Print_Inventory_SyncHandler.Finish ::';
-                    // loggereventlist.add(loggerevnt);
 
                     for (Database.Error err : r.getErrors()) {
                         String errorMessage = 'Status Code: ' + err.getStatusCode() +

@@ -22,19 +22,26 @@ public class MSD_CORE_HEQ_Failed_Order_RetryHandler implements DataBase.Batchabl
         if(orderIdListFinal == Null || orderIdListFinal.size() < 1){
             orderIdListFinal = new List<Id>();  
         }
-        if(startDate == NULL || enddate == NULL){
+        /*if(startDate == NULL || enddate == NULL){
            Map<String, Date> mapDateRanges = getDateRange();
            startDate = mapDateRanges.get('start_date');
            endDate = mapDateRanges.get('end_date');
-        }
+        }*/
+        
+        DateTime myDate = System.today().addDays(Integer.valueOf(System.label.MSD_CORE_HEQ_FailureRetryDays));
+        system.debug('### myDate '+myDate);
+        
+        String query = 'SELECT Id FROM MSD_CORE_HEQ_Order__c WHERE MSD_CORE_Integration_Status__c IN (\'Failed\', \'Submitted\') and createddate >=:myDate ';
+			
+        system.debug('### query '+query);
 
-        String query = 'SELECT Id FROM MSD_CORE_HEQ_Order__c WHERE MSD_CORE_Integration_Status__c IN (\'Failed\', \'Submitted\')';
-        if(startDate != NULL){
+        //String query = 'SELECT Id FROM MSD_CORE_HEQ_Order__c WHERE MSD_CORE_Integration_Status__c IN (\'Failed\', \'Submitted\')';
+        /*if(startDate != NULL){
             query += ' AND CreatedDate > ' + startDate.format('yyyy-MM-dd\'T\'HH:mm:ss\'Z\'');
         }
          if(endDate != NULL){
             query += ' AND CreatedDate < ' + endDate.format('yyyy-MM-dd\'T\'HH:mm:ss\'Z\'');
-        }
+        }*/
 
         if(Test.isRunningTest()){
             query += ' LIMIT 1';
@@ -60,7 +67,8 @@ public class MSD_CORE_HEQ_Failed_Order_RetryHandler implements DataBase.Batchabl
         for(Id orderId : mapOrderDetails.keySet()){
             MSD_CORE_HEQ_Order__c order = new MSD_CORE_HEQ_Order__c (Id = orderId);
             order.MSD_CORE_Order_Failure_Reason__c = '';
-            MSD_CORE_HEQ_PrintOrderDataHandler.RetrieveOrderDetails orderResponse = (MSD_CORE_HEQ_PrintOrderDataHandler.RetrieveOrderDetails) mapOrderDetails.get(orderId);
+            //MSD_CORE_HEQ_PrintOrderDataHandler.RetrieveOrderDetails orderResponse = (MSD_CORE_HEQ_PrintOrderDataHandler.RetrieveOrderDetails) mapOrderDetails.get(orderId);
+            MSD_CORE_HEQ_PrintOrderDataHandler.PrintOrderResponse orderResponse = (MSD_CORE_HEQ_PrintOrderDataHandler.PrintOrderResponse) mapOrderDetails.get(orderId);
             If(orderResponse != Null && orderResponse.status != Null && !orderResponse.status.equalsIgnoreCase('Success')){
                 order.MSD_CORE_Integration_Status__c = 'Failed';
                 if(orderResponse.errorMessage != Null){
@@ -71,12 +79,12 @@ public class MSD_CORE_HEQ_Failed_Order_RetryHandler implements DataBase.Batchabl
                 }
             }            
             else{
-                if(orderResponse.responseBody != NULL){
+                if(orderResponse.responseBody != NULL && orderResponse.responseBody.size()>0){
                     order.MSD_CORE_Integration_Status__c = 'Completed';
-                    order.MSD_CORE_Order_Status__c = orderResponse.responseBody.currentOrderStatus;
-                    order.Order_Placement_ID__c = String.valueOf(orderResponse.responseBody.orderEntryId);
-                    order.MSD_CORE_Cust_Order_Number__c = orderResponse.responseBody.customerOrderNumber;
-                    order.MSD_CORE_Order_Number__c = orderResponse.responseBody.orderNumber;
+                    order.MSD_CORE_Order_Status__c = orderResponse.responseBody[0].currentOrderStatus;
+                    order.Order_Placement_ID__c = String.valueOf(orderResponse.responseBody[0].orderEntryId);
+                    order.MSD_CORE_Cust_Order_Number__c = orderResponse.responseBody[0].customerOrderNumber;
+                    order.MSD_CORE_Order_Number__c = orderResponse.responseBody[0].orderNumber;
                 }
 				else{
                     order.MSD_CORE_Integration_Status__c = 'Failed';
@@ -109,7 +117,7 @@ public class MSD_CORE_HEQ_Failed_Order_RetryHandler implements DataBase.Batchabl
         return serviceEndpointUrl;
     }
 
-    public Map<String, Date> getDateRange(){
+    /*public Map<String, Date> getDateRange(){
         Map<String, String> customSettingMap = MSD_CORE_HEQ_Utility.getCustomSettings('Hibbert_Integration');
         String startDate = customSettingMap.get('start_date');
         String endDate = customSettingMap.get('end_date');
@@ -124,5 +132,5 @@ public class MSD_CORE_HEQ_Failed_Order_RetryHandler implements DataBase.Batchabl
         }
 
         return dateRangeMap;
-    }
+    }*/
 }

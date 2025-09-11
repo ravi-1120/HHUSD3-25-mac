@@ -490,14 +490,14 @@ public without sharing class MSD_CORE_HEQ_ContentVersionController {
     }
 
     public static String getBaseQuery(){
-        String typeresource = '(\'Static\', \'External link\', \'Customizable\', \'Video\', \'Business review summary\', \'Artbank\', \'Slides\', \'NIA Report\')';
+        String typeresource = '(\'Static\', \'External link\', \'Customizable\', \'Video\', \'Business review summary\', \'Artbank\', \'Slides\', \'NIA Report\', \'Personalized\')';
         String strQuery = 'SELECT Id, Description, Title, FileType, MSD_CORE_Is_Thumbnail__c, MSD_CORE_Is_Active__c,'+
             'MSD_CORE_Therapeutic_Area__c, MSD_CORE_Topic__c, MSD_CORE_Video_Resource__c, MSD_CORE_S3_Source_Path__c,'+
             'MSD_CORE_Expiration_Date__c, LastModifiedDate, CreatedDate, MSD_CORE_Resource_Code__c, MSD_CORE_Fulfillment_Method__c,'+ 
             'MSD_CORE_HEQ_Is_Custom_Thumbnail__c, ContentDocumentId, MSD_CORE_New_Item__c, ContentSize, MSD_CORE_Resource_Type__c,'+
             'MSD_CORE_HEQ_Content_Type__c, MSD_CORE_HEQ_External_Link_Id__c, MSD_CORE_HEQ_URL__c FROM ContentVersion';
         StrQuery += ' WHERE MSD_CORE_Is_Active__c = true AND IsMajorVersion = TRUE AND IsLatest  = TRUE AND MSD_CORE_Is_Thumbnail__c = false';
-        StrQuery += ' AND MSD_CORE_Status__c = \'Approved for Distribution\'';
+        StrQuery += ' AND (MSD_CORE_Status__c = \'Approved for Distribution\' OR MSD_CORE_Status__c = \'Completed\')';
         StrQuery += ' AND MSD_CORE_HEQ_Content_Type__c IN '+ typeresource;
         //StrQuery += ' AND MSD_CORE_Delivery_Platform__c INCLUDES (\'HealthEQ (QRP)\')';
         
@@ -1073,7 +1073,7 @@ public without sharing class MSD_CORE_HEQ_ContentVersionController {
             for (ContentVersion cv : contentVersions) {               
                                 
                 fileSearchWrapper wrap = new fileSearchWrapper();
-                cv.MSD_CORE_Expiration_Date__c = (cv.MSD_CORE_Expiration_Date__c != null) ? cv.MSD_CORE_Expiration_Date__c.addDays(1) : null;
+                // cv.MSD_CORE_Expiration_Date__c = (cv.MSD_CORE_Expiration_Date__c != null) ? cv.MSD_CORE_Expiration_Date__c.addDays(1) : null;
                 wrap.version = cv;
                 wrap.ownerName = cv.Owner != null ? cv.Owner.Name : '';
                 wrap.groupNames = enableCollabGroupSearch ? (docIdToGroupNames.get(cv.ContentDocumentId) != null ? docIdToGroupNames.get(cv.ContentDocumentId) : '') : '';

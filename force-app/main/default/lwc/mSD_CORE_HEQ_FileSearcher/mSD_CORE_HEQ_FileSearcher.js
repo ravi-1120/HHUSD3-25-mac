@@ -171,6 +171,12 @@ export default class MSD_CORE_HEQ_FileSearcher extends LightningElement {
                                 };
                             }
                         }
+                        
+                        if(col.Data_Type__c === 'date') {
+                            if(col.Field_Name__c === 'MSD_CORE_Expiration_Date__c') {
+                                column.type = 'string';
+                            }
+                        }
 
                         if (this.filters.isPrintFileReady === false && col.Field_Name__c === 'linkButton') {
                             column.type = 'button';
@@ -448,7 +454,12 @@ export default class MSD_CORE_HEQ_FileSearcher extends LightningElement {
                         linkedFile: (row.printDocFileId != undefined || row.printDocFileId != null) ?`/lightning/r/ContentDocument/${row.printDocFileId}/view` : null
                     };
                 });
-
+                
+                this.contentVersions.forEach(row => {
+                    if(row.MSD_CORE_Expiration_Date__c) {
+                        row.MSD_CORE_Expiration_Date__c = this.formateDateToString(row.MSD_CORE_Expiration_Date__c);
+                    }
+                })
                 this.isEndOfResults = this.contentVersions.length < this.pageSize;
                 this.hasSearched = true;
                 console.log('Result >>> ' + JSON.stringify(this.contentVersions));
@@ -505,7 +516,7 @@ export default class MSD_CORE_HEQ_FileSearcher extends LightningElement {
             .filter(col => col.type === 'date' || col.fieldName.toLowerCase().includes('date'))
             .map(col => col.fieldName);
 
-
+            
         this.contentVersions.forEach(row => {
             const rowData = visibleColumns.map(field => {
                 let value = row[field];
@@ -513,7 +524,8 @@ export default class MSD_CORE_HEQ_FileSearcher extends LightningElement {
                 if (dateFields.includes(field) && value) {
                     console.log('field-->>' + field);
                     if(field === 'MSD_CORE_Expiration_Date__c'){
-                        value = this.formatDateMMDDYYYY(value, true);
+                        // value = this.formateDateToString(value);
+                        value = value;
                     }
                     else{
                         value = this.formatDateMMDDYYYY(value, false);
@@ -532,8 +544,10 @@ export default class MSD_CORE_HEQ_FileSearcher extends LightningElement {
             }).join(',');
             csvContent += rowData + '\n';
         });
+        console.log('csvContent>>',csvContent);
 
         const csvData = 'data:text/csv;charset=utf-8,\uFEFF' + encodeURIComponent(csvContent);
+        console.log('csvData>>',csvData);
         const downloadLink = document.createElement('a');
         downloadLink.href = csvData;
         downloadLink.download = 'Results.csv';
@@ -573,4 +587,18 @@ export default class MSD_CORE_HEQ_FileSearcher extends LightningElement {
         return '';
     }
 
+    formateDateToString(dateStr) {
+        const [year, month, day] = dateStr.split('-');
+        const date = new Date(`${year}-${month}-01`);
+
+        if (isNaN(date.getTime())) {
+            return '';
+        }
+
+        const monthName = date.toLocaleString('en-US', { month: 'short' });
+
+        const formattedDay = parseInt(day, 10);
+
+        return `${monthName} ${formattedDay}, ${year}`;
+    }
 }
