@@ -164,6 +164,52 @@ public without sharing class MSD_CORE_ProductList {
         return result;
     }
 
+    @AuraEnabled
+    public static MeetingRequestWrapper getMeetingById(Id meetingId) {
+        List<MSD_CORE_Meeting_Time__c> mtList = [
+            SELECT Id,
+                MSD_CORE_Meeting_Date__c,
+                MSD_CORE_Time_Slot__c,
+                MSD_CORE_TimeSlot__c,
+                MSD_CORE_Meeting_Request__r.Name,
+                MSD_CORE_Meeting_Request__r.MSD_CORE_Meeting_preference__c,
+                MSD_CORE_Meeting_Request__c,
+                MSD_CORE_Meeting_Request__r.Assignee_vod__r.FirstName,
+                MSD_CORE_Meeting_Request__r.Assignee_vod__r.LastName
+            FROM MSD_CORE_Meeting_Time__c
+            WHERE MSD_CORE_Meeting_Request__c = :meetingId
+            LIMIT 1
+        ];
+
+        if (mtList.isEmpty()) {
+            throw new AuraHandledException('No Meeting Time found for Meeting Request ID: ' + meetingId);
+        }
+
+        MSD_CORE_Meeting_Time__c mt = mtList[0];
+
+        List<MeetingTopicWrapper> topics = new List<MeetingTopicWrapper>();
+        for (MSD_CORE_CFS_Meeting_Topic__c topic : [
+            SELECT MSD_CORE_Topic__c
+            FROM MSD_CORE_CFS_Meeting_Topic__c
+            WHERE MSD_CORE_Meeting_Request__c = :meetingId
+        ]) {
+            topics.add(new MeetingTopicWrapper(topic.MSD_CORE_Topic__c));
+        }
+
+        MeetingRequestWrapper wrapper = new MeetingRequestWrapper();
+        wrapper.meetingRequestId = mt.MSD_CORE_Meeting_Request__c;
+        wrapper.meetingPreference = mt.MSD_CORE_Meeting_Request__r.MSD_CORE_Meeting_preference__c;
+        wrapper.meetingRequestName = mt.MSD_CORE_Meeting_Request__r.Name;
+        wrapper.assigneeName = mt.MSD_CORE_Meeting_Request__r.Assignee_vod__r != null ?
+            (mt.MSD_CORE_Meeting_Request__r.Assignee_vod__r.FirstName + mt.MSD_CORE_Meeting_Request__r.Assignee_vod__r.LastName) : '';
+        wrapper.meetingDate = mt.MSD_CORE_Meeting_Date__c;
+        wrapper.timeSlot = mt.MSD_CORE_Time_Slot__c;
+        wrapper.fulltimeSlot = mt.MSD_CORE_TimeSlot__c;
+        wrapper.topics = topics;
+
+        return wrapper;
+    }
+
      @AuraEnabled(cacheable=true)
     public static List<MeetingRequestWrapper> getMeetingRequestDataScheduled() {
         // Get Meeting Times and related Meeting Requests

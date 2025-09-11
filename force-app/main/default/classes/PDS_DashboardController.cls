@@ -58,11 +58,12 @@ public without sharing class PDS_DashboardController {
     @AuraEnabled(cacheable=true)
     public static List<RelatedMMOPProducts> getRelatedProducts(String donationType,String proposalId) {
         List<RelatedMMOPProducts> productDetails = new List<RelatedMMOPProducts>();
-        List<PDS_Proposal__c> proposals = [SELECT Id, Name, (SELECT PDS_Available_Quantity__c, PDS_Batch_Number__c, PDS_Expiration_Date__c, PDS_Product__r.Name, PDS_Product__r.PDS_Actual_Unit_Sale_Price__c, PDS_Product__r.PDS_Actual_Product_Cost__c, PDS_Product__r.PDS_NDC_Number__c,PDS_Product__r.PDS_Cold_Chain__c,PDS_Product__r.PDS_SAP_Code__c, PDS_Product__r.Id FROM Related_Products__r)
+        List<PDS_Proposal__c> proposals = [SELECT Id, Name, (SELECT PDS_Available_Quantity__c, PDS_Batch_Number__c, PDS_Expiration_Date__c, PDS_Product__r.Name, PDS_Product__r.PDS_Actual_Unit_Sale_Price__c, PDS_Product__r.PDS_Actual_Product_Cost__c, PDS_Product__r.PDS_NDC_Number__c,PDS_Product__r.PDS_Cold_Chain__c,PDS_Product__r.PDS_SAP_Code__c,PDS_Actual_Unit_Sale_Price__c,PDS_Actual_Product_Cost__c, PDS_Product__r.Id FROM Related_Products__r)
                                            FROM PDS_Proposal__c
                                            WHERE Id =:proposalId AND PDS_Donation_Type__c=:donationType AND PDS_Status__c ='Submitted'];
         
-        
+        // String proposalName = proposals[0].Name;
+        String proposalName = (proposals != null && !proposals.isEmpty()) ? proposals[0].Name : '';
         List<PDS_Related_Product__c> allRelatedProducts = new List<PDS_Related_Product__c>();
         for (PDS_Proposal__c proposal : proposals) {
             allRelatedProducts.addAll(proposal.Related_Products__r);
@@ -90,8 +91,11 @@ public without sharing class PDS_DashboardController {
             productWrapper.productId = relatedProduct.PDS_Product__r.Id;
             productWrapper.productName = relatedProduct.PDS_Product__r.Name;
             productWrapper.productSap = relatedProduct.PDS_Product__r.PDS_SAP_Code__c;
-            productWrapper.productPrice = relatedProduct.PDS_Product__r.PDS_Actual_Unit_Sale_Price__c;
-            productWrapper.actualProductPrice = relatedProduct.PDS_Product__r.PDS_Actual_Product_Cost__c;
+            // productWrapper.productPrice = relatedProduct.PDS_Product__r.PDS_Actual_Unit_Sale_Price__c;
+            // productWrapper.actualProductPrice = relatedProduct.PDS_Product__r.PDS_Actual_Product_Cost__c;
+            productWrapper.productPrice = (relatedProduct.PDS_Actual_Unit_Sale_Price__c != null) ? relatedProduct.PDS_Actual_Unit_Sale_Price__c : (relatedProduct.PDS_Product__r != null ? relatedProduct.PDS_Product__r.PDS_Actual_Unit_Sale_Price__c : null);
+            productWrapper.actualProductPrice = (relatedProduct.PDS_Actual_Product_Cost__c != null) ? relatedProduct.PDS_Actual_Product_Cost__c : (relatedProduct.PDS_Product__r != null ? relatedProduct.PDS_Product__r.PDS_Actual_Product_Cost__c : null);
+            
             productWrapper.batchNumber = relatedProduct.PDS_Batch_Number__c == null ? 'N/A' : relatedProduct.PDS_Batch_Number__c;
             //  productWrapper.batchNumber = batchNum;
             productWrapper.expDate = relatedProduct.PDS_Expiration_Date__c;
@@ -99,6 +103,7 @@ public without sharing class PDS_DashboardController {
             productWrapper.ndcNumber = relatedProduct.PDS_Product__r.PDS_NDC_Number__c;
             productWrapper.isColdChain = relatedProduct.PDS_Product__r.PDS_Cold_Chain__c;
             productWrapper.totalAvailableQty = totalAvailableQty;
+            productWrapper.proposalName = proposalName;
             productDetails.add(productWrapper);
         }
         System.debug('productDetails'+productDetails);
@@ -110,6 +115,7 @@ public without sharing class PDS_DashboardController {
         }
     } 
     
+
     @AuraEnabled(cacheable=true)
     public static List<Map<String, String>> getRelatedDonationTypes(String userId) {
         List<Map<String, String>> donationTypes = new List<Map<String, String>>();
@@ -163,47 +169,63 @@ public without sharing class PDS_DashboardController {
         public Boolean isColdChain { get; set; }   
         @AuraEnabled
         public Decimal totalAvailableQty{get;set;}
+        @AuraEnabled 
+        public String proposalName { get; set; } 
     }
 
     @InvocableMethod(label = 'Generate and Send Proposal Notification'
-                     description = 'Notification to MEDs user')
-    public static void generateProposalNotification(List < EmailProperties > emailPropertiesList) {
+                 description = 'Notification to MEDs user')
+    public static void generateProposalNotification(List<EmailProperties> emailPropertiesList) {
 
-        EmailTemplate emailTemplate = [SELECT Id, Body, Subject, HtmlValue FROM EmailTemplate  WHERE DeveloperName = 'Proposal_Notification_Email' LIMIT 1];
-        PDS_Application_Setting__mdt[] pdsSettings = [select id,PDS_OrgWideEmailAddress__c,DeveloperName from PDS_Application_Setting__mdt where DeveloperName='MDP_Flow_Settings'];
+        EmailTemplate emailTemplate = [SELECT Id, Body, Subject, HtmlValue FROM EmailTemplate WHERE DeveloperName = 'Proposal_Notification_Email' LIMIT 1];
+        PDS_Application_Setting__mdt[] pdsSettings = [SELECT Id, PDS_OrgWideEmailAddress__c, DeveloperName FROM PDS_Application_Setting__mdt WHERE DeveloperName = 'MDP_Flow_Settings'];
         String orgwideadd = pdsSettings[0].PDS_OrgWideEmailAddress__c;
-        OrgWideEmailAddress[] owea = [Select Id from OrgWideEmailAddress where Address =:orgwideadd];
-        String toAddList = emailPropertiesList[0].emailList;
-
-        // Create the email message
-        Messaging.SingleEmailMessage email = new Messaging.SingleEmailMessage();
-       // email.setTargetObjectId(emailPropertiesList[0].recordId);
-       String emailBody = emailTemplate.HtmlValue
-       .replace('{donee}', emailPropertiesList[0].DoneeName)
-       .replace('{donationType}', emailPropertiesList[0].DonationType);
-        email.setHtmlBody(emailBody);
-        email.setSubject('Notification of New MEDs Proposal on the portal');
-
-        if ( owea.size() > 0 ) {
-            email.setOrgWideEmailAddressId(owea.get(0).Id);
-        }
-
-        List < String > toAddresses;
-        if (toAddList.contains(',')) {
-            toAddresses = toAddList.split(',');
-        } else {
-            toAddresses = new List < String > {toAddList};
-        }
-        System.debug('To Emails ' + toAddresses);
+        OrgWideEmailAddress[] owea = [SELECT Id FROM OrgWideEmailAddress WHERE Address = :orgwideadd];
         
-        email.setToAddresses(toAddresses);
-        //email.setToAddresses(new String[] { emailPropertiesList[0].userEmail });
+        // Convert emails into list
+        String toAddList = emailPropertiesList[0].emailList;
+        List<String> toAddresses = (String.isNotBlank(toAddList) && toAddList.contains(',')) 
+                                    ? new List<String>(toAddList.split(',')) 
+                                    : new List<String>{toAddList};
+        
+        // Base email body
+        String emailBody = emailTemplate.HtmlValue.replace('{donee}', emailPropertiesList[0].DoneeName).replace('{donationType}', emailPropertiesList[0].DonationType);
 
-        Messaging.SendEmailResult[] results = Messaging.sendEmail(new List<Messaging.SingleEmailMessage>{email});
-        if (results[0].isSuccess()) {
-            System.debug('Email sent successfully.');
-        } else {
-            System.debug('Failed to send email: ' + results[0].getErrors()[0].getMessage());
+        // Split addresses into chunks of max 10
+        List<List<String>> addressChunks = new List<List<String>>();
+        Integer batchSize = 10;
+        List<String> currentChunk = new List<String>();
+        for (Integer i = 0; i < toAddresses.size(); i++) {
+            currentChunk.add(toAddresses[i]);
+            if (currentChunk.size() == batchSize || i == toAddresses.size() - 1) {
+                addressChunks.add(currentChunk);
+                currentChunk = new List<String>();
+            }
+        }
+
+        // Send one email per chunk
+        List<Messaging.SingleEmailMessage> emailsToSend = new List<Messaging.SingleEmailMessage>();
+        for (List<String> chunk : addressChunks) {
+            Messaging.SingleEmailMessage email = new Messaging.SingleEmailMessage();
+            email.setHtmlBody(emailBody);
+            email.setSubject('Notification of New MEDs Proposal on the portal');
+            email.setToAddresses(chunk);
+
+            if (!owea.isEmpty()) {
+                email.setOrgWideEmailAddressId(owea[0].Id);
+            }
+
+            emailsToSend.add(email);
+        }
+
+        // Send all emails in one call
+        Messaging.SendEmailResult[] results = Messaging.sendEmail(emailsToSend);
+        for (Integer i = 0; i < results.size(); i++) {
+            if (results[i].isSuccess()) {
+                System.debug('Email sent successfully to: ' + addressChunks[i]);
+            } else {
+                System.debug('Failed to send email to ' + addressChunks[i] + ' Error: ' + results[i].getErrors()[0].getMessage());
+            }
         }
     }
 

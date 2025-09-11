@@ -380,13 +380,13 @@ public without sharing class MSD_CORE_HEQ_SearchCategoryController {
         return message;
     }
     
-    @AuraEnabled(cacheable=true)
+    @AuraEnabled
     public static List<MSD_CORE_HEQ_Saved_Search__c> getSavedSearches() {
         Id currentUserId = UserInfo.getUserId();
         return [SELECT Id, MSD_CORE_Selected_Filters__c,MSD_CORE_Search_Name__c FROM MSD_CORE_HEQ_Saved_Search__c WHERE MSD_CORE_HeqUser__c = :currentUserId ORDER BY CreatedDate DESC];
     }
     
-    @AuraEnabled(cacheable=true)
+    @AuraEnabled
     public static List<MSD_CORE_HEQ_Saved_Search__c> getSaveditems() {
         Id currentUserId = UserInfo.getUserId();
         return [SELECT Id,MSD_CORE_Selected_Filters__c,MSD_CORE_Search_Name__c FROM MSD_CORE_HEQ_Saved_Search__c WHERE MSD_CORE_HeqUser__c = :currentUserId];

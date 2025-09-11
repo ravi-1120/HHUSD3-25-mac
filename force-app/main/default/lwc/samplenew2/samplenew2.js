@@ -38,14 +38,14 @@ export default class Samplenew extends LightningElement {
     connectedCallback() {
         this.getBrandInformations();
         var ses = sessionStorage.getItem('SelectedValue');
-      
+
         loadStyle(this, ACCORDION_STYLES)
-        .then(() => {
-            console.log('Styles loaded successfully');
-        })
-        .catch(error => {
-            console.error('Error loading styles', error);
-        });
+            .then(() => {
+                console.log('Styles loaded successfully');
+            })
+            .catch(error => {
+                console.error('Error loading styles', error);
+            });
         this.activesection = ses;
 
         this.contactrole = sessionStorage.getItem('SFMC_Audience');
@@ -73,38 +73,37 @@ export default class Samplenew extends LightningElement {
             this.getBrandInformations();
         }
     }
-    
+
     // <!-- Added by Sabari - MFRUS-113 -->
-    addbinding(){
+    addbinding() {
         let finddescelements = this.template.querySelectorAll('.indisafe');
         const delay = 300;
-        finddescelements.forEach((element)=>{
-        const datavalue = element.getAttribute("data-value");
-        const name = element.getAttribute("name");
-        element.innerHTML = datavalue;
-        setTimeout(() => {
-        if(name=="Indication")
-        {
-            const readmore1tag = this.template.querySelector('#readmore1');
-            if(readmore1tag && !this.setbindInd){
-              readmore1tag.addEventListener('click',this.readmore1.bind(this));
-              this.setbindInd = true;
-            }
-        }else if(name=="SSI"){
-            const readmore2tag = this.template.querySelector('#readmore2');
-            if(readmore2tag && !this.setbindSaf){
-              readmore2tag.addEventListener('click',this.readmore2.bind(this));
-              this.setbindSaf = true;
-            }
-        }
-        },delay);
+        finddescelements.forEach((element) => {
+            const datavalue = element.getAttribute("data-value");
+            const name = element.getAttribute("name");
+            element.innerHTML = datavalue;
+            setTimeout(() => {
+                if (name == "Indication") {
+                    const readmore1tag = this.template.querySelector('#readmore1');
+                    if (readmore1tag && !this.setbindInd) {
+                        readmore1tag.addEventListener('click', this.readmore1.bind(this));
+                        this.setbindInd = true;
+                    }
+                } else if (name == "SSI") {
+                    const readmore2tag = this.template.querySelector('#readmore2');
+                    if (readmore2tag && !this.setbindSaf) {
+                        readmore2tag.addEventListener('click', this.readmore2.bind(this));
+                        this.setbindSaf = true;
+                    }
+                }
+            }, delay);
         });
     }
 
 
     // Called Twice when Page is loaded
     renderedCallback() {
-        
+
         /* Added by Sabari to add the readmore in indication and safety */
         this.addbinding();
 
@@ -115,16 +114,16 @@ export default class Samplenew extends LightningElement {
             loadStyle(this, productdetailcss)
         ]).then(() => {
         })
-        .catch(error => {
-        });
+            .catch(error => {
+            });
     }
 
     // Get Product Indication
     getBrandInformations() {
-        getBrandInformations({ prodId: this.recordId, objectName: 'Catalog'})
+        getBrandInformations({ prodId: this.recordId, objectName: 'Catalog' })
             .then(result => {
                 var width = screen.width;
-                if (result.hasOwnProperty('Indication')){
+                if (result.hasOwnProperty('Indication')) {
                     this.infoval = result['Indication'].Section_Details__c;
                     this.indiHeader = result['Indication'].Section_Label__c;
                     this.indiExpHeader = result['Indication'].Label_Accordion_Expanded__c;
@@ -132,72 +131,70 @@ export default class Samplenew extends LightningElement {
                         var indication = result['Indication'].Accordion_Preview_Mobile__c;
                         this.infovalshort = indication;
                         this.readMoreIndication = result['Indication'].Show_Read_More_Mobile__c;
-                    }else {
-                        this.infovalshort =  result['Indication'].Accordion_Preview_Desktop__c;
+                    } else {
+                        this.infovalshort = result['Indication'].Accordion_Preview_Desktop__c;
                         this.readMoreIndication = result['Indication'].Show_Read_More__c;
                     }
                     this.prodname = result['Indication'].Product_Payor__r.MSD_CORE_Product_Family__c;
-              
+
                     // <!-- Added by Sabari - MFRUS-113 -->
-                    if(this.readMoreIndication){
+                    if (this.readMoreIndication) {
                         let appendText = '<span id="readmore1"  style="color: #00857C !important;font-family: \'Invention\' !important;font-style: normal !important;font-weight: 700 !important;cursor: pointer;text-decoration: underline;text-decoration-color: #00857C !important;">Read more</span>';
                         const closingTags = this.infovalshort.match(/<\/s*(\w+)[^>]*>/gi);
-                        if(closingTags && closingTags.length>0){
-                            const lastClosingTag = closingTags[closingTags.length-1];
-                            const tagName = lastClosingTag.substring(2,lastClosingTag.indexOf('>'));
+                        if (closingTags && closingTags.length > 0) {
+                            const lastClosingTag = closingTags[closingTags.length - 1];
+                            const tagName = lastClosingTag.substring(2, lastClosingTag.indexOf('>'));
                             this.indTagName = tagName;
                         }
-                        
-                        let newInfovalshort = this.infovalshort.replace(/<ul/g,'<ul class="slds-list_dotted slds-m-bottom_medium"').replace(/<ol/g, '<ol class="slds-list_ordered slds-m-bottom_medium"');
-                        newInfovalshort = newInfovalshort.replace(/<h2/g,'<h2 class="slds-m-bottom_medium"');
+
+                        let newInfovalshort = this.infovalshort.replace(/<ul/g, '<ul class="slds-list_dotted slds-m-bottom_medium"').replace(/<ol/g, '<ol class="slds-list_ordered slds-m-bottom_medium"');
+                        newInfovalshort = newInfovalshort.replace(/<h2/g, '<h2 class="slds-m-bottom_medium"');
                         this.infovalshort = newInfovalshort;
-                        if(this.indTagName=='ul' || this.indTagName == 'ol'){
+                        if (this.indTagName == 'ul' || this.indTagName == 'ol') {
                             let lastLiIndex = this.infovalshort.lastIndexOf('</li>');
-                            if(lastLiIndex !==-1){
-                                let modifiedText = this.infovalshort.slice(0,lastLiIndex)+' '+appendText+this.infovalshort.slice(lastLiIndex);
+                            if (lastLiIndex !== -1) {
+                                let modifiedText = this.infovalshort.slice(0, lastLiIndex) + ' ' + appendText + this.infovalshort.slice(lastLiIndex);
                                 this.infovalshort = modifiedText;
-                            }else{
+                            } else {
                                 this.infovalshort = this.infovalshort + appendText;
                             }
-                        }else if(this.indTagName == 'p')
-                        {
+                        } else if (this.indTagName == 'p') {
                             let lastPIndex = this.infovalshort.lastIndexOf('</p>');
-                            if(lastPIndex !==-1){
-                                let modifiedText = this.infovalshort.slice(0,lastPIndex)+' '+appendText+this.infovalshort.slice(lastPIndex);
+                            if (lastPIndex !== -1) {
+                                let modifiedText = this.infovalshort.slice(0, lastPIndex) + ' ' + appendText + this.infovalshort.slice(lastPIndex);
                                 this.infovalshort = modifiedText;
                             }
-                        }else if(this.indTagName == 'div')
-                        {
-                            let removedivtext = this.infovalshort.replace(/<\/div>/g,'');
+                        } else if (this.indTagName == 'div') {
+                            let removedivtext = this.infovalshort.replace(/<\/div>/g, '');
                             let lastbeforetag;
                             const closingTags = removedivtext.match(/<\/s*(\w+)[^>]*>/gi);
-                            if(closingTags && closingTags.length>0){
-                                const lastClosingTag = closingTags[closingTags.length-1];
-                                const tagName = lastClosingTag.substring(2,lastClosingTag.indexOf('>'));
+                            if (closingTags && closingTags.length > 0) {
+                                const lastClosingTag = closingTags[closingTags.length - 1];
+                                const tagName = lastClosingTag.substring(2, lastClosingTag.indexOf('>'));
                                 lastbeforetag = tagName;
                             }
-                            
-                            if(lastbeforetag == 'p'){
+
+                            if (lastbeforetag == 'p') {
                                 let lastPIndex = this.infovalshort.lastIndexOf('</p>');
-                                if(lastPIndex !==-1){
-                                    let modifiedText = this.infovalshort.slice(0,lastPIndex)+' '+appendText+this.infovalshort.slice(lastPIndex);
+                                if (lastPIndex !== -1) {
+                                    let modifiedText = this.infovalshort.slice(0, lastPIndex) + ' ' + appendText + this.infovalshort.slice(lastPIndex);
                                     this.infovalshort = modifiedText;
                                 }
-                            }else if(lastbeforetag == 'ul' || lastbeforetag == 'ol'){
+                            } else if (lastbeforetag == 'ul' || lastbeforetag == 'ol') {
                                 let lastLiIndex = this.infovalshort.lastIndexOf('</li>');
-                                if(lastLiIndex !==-1){
-                                    let modifiedText = this.infovalshort.slice(0,lastLiIndex)+' '+appendText+this.infovalshort.slice(lastLiIndex);
+                                if (lastLiIndex !== -1) {
+                                    let modifiedText = this.infovalshort.slice(0, lastLiIndex) + ' ' + appendText + this.infovalshort.slice(lastLiIndex);
                                     this.infovalshort = modifiedText;
                                 }
                             }
                         }
-                        else{
+                        else {
                             this.infovalshort = this.infovalshort + appendText;
                         }
                     }
                 }
 
-                if (result.hasOwnProperty('Selected Safety Information')){
+                if (result.hasOwnProperty('Selected Safety Information')) {
                     this.safetyinfo = result['Selected Safety Information'].Section_Details__c;
                     this.ssiHeader = result['Selected Safety Information'].Section_Label__c;
                     this.ssiExpHeader = result['Selected Safety Information'].Label_Accordion_Expanded__c;
@@ -205,68 +202,67 @@ export default class Samplenew extends LightningElement {
                         var saft = result['Selected Safety Information'].Accordion_Preview_Mobile__c;
                         this.saftyshort = saft;
                         var ses = sessionStorage.getItem('SelectedValue');
-                        if (ses == 'true'){
+                        if (ses == 'true') {
                             this.showShortInfo = false;
                         }
                         this.readMoreSSI = result['Selected Safety Information'].Show_Read_More_Mobile__c;
-                    }else {
+                    } else {
                         this.saftyshort = result['Selected Safety Information'].Accordion_Preview_Desktop__c;
                         this.readMoreSSI = result['Selected Safety Information'].Show_Read_More__c;
                     }
                     this.prodname = result['Selected Safety Information'].Product_Payor__r.MSD_CORE_Product_Family__c;
                     // <!-- Added by Sabari - MFRUS-113 -->
-                    if(this.readMoreSSI){
+                    if (this.readMoreSSI) {
                         let appendText = '<span id="readmore2"  style="color: #00857C !important;font-family: \'Invention\' !important;font-style: normal !important;line-height: 24px !important;font-weight: 700 !important;cursor: pointer;text-decoration: underline;text-decoration-color: #00857C !important;">Read more</span>';
                         const closingTags = this.saftyshort.match(/<\/s*(\w+)[^>]*>/gi);
-                        if(closingTags && closingTags.length>0){
-                            const lastClosingTag = closingTags[closingTags.length-1];
-                            const tagName = lastClosingTag.substring(2,lastClosingTag.indexOf('>'));
+                        if (closingTags && closingTags.length > 0) {
+                            const lastClosingTag = closingTags[closingTags.length - 1];
+                            const tagName = lastClosingTag.substring(2, lastClosingTag.indexOf('>'));
                             this.safTagName = tagName;
                         }
-                       
-                        let newsaftyshort = this.saftyshort.replace(/<ul/g,'<ul class="slds-list_dotted slds-m-bottom_medium"').replace(/<ol/g, '<ol class="slds-list_ordered slds-m-bottom_medium"');
-                        newsaftyshort = newsaftyshort.replace(/<h2/g,'<h2 class="slds-m-bottom_medium"');
+
+                        let newsaftyshort = this.saftyshort.replace(/<ul/g, '<ul class="slds-list_dotted slds-m-bottom_medium"').replace(/<ol/g, '<ol class="slds-list_ordered slds-m-bottom_medium"');
+                        newsaftyshort = newsaftyshort.replace(/<h2/g, '<h2 class="slds-m-bottom_medium"');
                         this.saftyshort = newsaftyshort;
-                        if(this.safTagName=='ul' || this.safTagName == 'ol'){
+                        if (this.safTagName == 'ul' || this.safTagName == 'ol') {
                             let lastLiIndex = this.saftyshort.lastIndexOf('</li>');
-                       
-                            if(lastLiIndex !==-1){
-                                let modifiedText = this.saftyshort.slice(0,lastLiIndex)+' '+appendText+this.saftyshort.slice(lastLiIndex);
+
+                            if (lastLiIndex !== -1) {
+                                let modifiedText = this.saftyshort.slice(0, lastLiIndex) + ' ' + appendText + this.saftyshort.slice(lastLiIndex);
                                 this.saftyshort = modifiedText;
-                            }else{
+                            } else {
                                 this.saftyshort = this.saftyshort + appendText;
                             }
-                        }else if(this.safTagName == 'p'){
+                        } else if (this.safTagName == 'p') {
                             let lastPIndex = this.saftyshort.lastIndexOf('</p>');
-                            if(lastPIndex !==-1){
-                                let modifiedText = this.saftyshort.slice(0,lastPIndex)+' '+appendText+this.saftyshort.slice(lastPIndex);
+                            if (lastPIndex !== -1) {
+                                let modifiedText = this.saftyshort.slice(0, lastPIndex) + ' ' + appendText + this.saftyshort.slice(lastPIndex);
                                 this.saftyshort = modifiedText;
                             }
-                        }else if(this.safTagName == 'div')
-                        {
-                            let removedivtext = this.saftyshort.replace(/<\/div>/g,'');
+                        } else if (this.safTagName == 'div') {
+                            let removedivtext = this.saftyshort.replace(/<\/div>/g, '');
                             let lastbeforetag;
                             const closingTags = removedivtext.match(/<\/s*(\w+)[^>]*>/gi);
-                            if(closingTags && closingTags.length>0){
-                                const lastClosingTag = closingTags[closingTags.length-1];
-                                const tagName = lastClosingTag.substring(2,lastClosingTag.indexOf('>'));
+                            if (closingTags && closingTags.length > 0) {
+                                const lastClosingTag = closingTags[closingTags.length - 1];
+                                const tagName = lastClosingTag.substring(2, lastClosingTag.indexOf('>'));
                                 lastbeforetag = tagName;
                             }
-                           
-                            if(lastbeforetag == 'p'){
+
+                            if (lastbeforetag == 'p') {
                                 let lastPIndex = this.saftyshort.lastIndexOf('</p>');
-                                if(lastPIndex !==-1){
-                                    let modifiedText = this.saftyshort.slice(0,lastPIndex)+' '+appendText+this.saftyshort.slice(lastPIndex);
+                                if (lastPIndex !== -1) {
+                                    let modifiedText = this.saftyshort.slice(0, lastPIndex) + ' ' + appendText + this.saftyshort.slice(lastPIndex);
                                     this.saftyshort = modifiedText;
                                 }
-                            }else if(lastbeforetag == 'ul' || lastbeforetag == 'ol'){
+                            } else if (lastbeforetag == 'ul' || lastbeforetag == 'ol') {
                                 let lastLiIndex = this.saftyshort.lastIndexOf('</li>');
-                                if(lastLiIndex !==-1){
-                                    let modifiedText = this.saftyshort.slice(0,lastLiIndex)+' '+appendText+this.saftyshort.slice(lastLiIndex);
+                                if (lastLiIndex !== -1) {
+                                    let modifiedText = this.saftyshort.slice(0, lastLiIndex) + ' ' + appendText + this.saftyshort.slice(lastLiIndex);
                                     this.saftyshort = modifiedText;
                                 }
                             }
-                        }else{
+                        } else {
                             this.saftyshort = this.saftyshort + appendText;
                         }
                     }
@@ -278,20 +274,20 @@ export default class Samplenew extends LightningElement {
                 if (a1 != undefined) {
                     if (a1.length < 5) {
                         this.template.querySelector('.scroll_b_1').classList.remove('db');
-                    }else {
+                    } else {
                         this.template.querySelector('.scroll_b_1').classList.add('db');
                     }
-                }else {
+                } else {
                     this.template.querySelector('.scroll_b_1').classList.remove('db');
                 }
 
                 if (a2 != undefined) {
                     if (a2.length < 5) {
                         this.template.querySelector('.scroll_b_2').classList.add('block_cls');
-                    }else {
+                    } else {
                         this.template.querySelector('.scroll_b_2').classList.remove('block_cls');
                     }
-                }else {
+                } else {
                     this.template.querySelector('.scroll_b_2').classList.add('block_cls');
                 }
 
@@ -319,8 +315,8 @@ export default class Samplenew extends LightningElement {
             sessionStorage.setItem("SelectedValue", true);
 
             if (this.acr1 == false) {   // close to open
-                this.fireDataClickEvent("accordion",'','expand',"indication",this.prodname);
-         
+                this.fireDataClickEvent("accordion", '', 'expand', "indication", this.prodname);
+
                 this.template.querySelector('.sample-bg')?.classList.add('sample-active');
                 this.template.querySelector('.accordian_cls')?.classList.add('zindex');
 
@@ -340,7 +336,7 @@ export default class Samplenew extends LightningElement {
                 test_lst.push('Indication');
             }
             else {  // open to close
-                this.fireDataClickEvent("accordion",'',"collapse","indication",this.prodname);
+                this.fireDataClickEvent("accordion", '', "collapse", "indication", this.prodname);
                 document.body.style.overflowY = 'scroll';
 
                 this.template.querySelector('.sample-bg')?.classList.remove('sample-active');
@@ -369,7 +365,7 @@ export default class Samplenew extends LightningElement {
         else if (activesectionname == 'Selected Safety Information') {
 
             if (this.acr2 == false) {
-                this.fireDataClickEvent("accordion",'',"expand","isi",this.prodname);
+                this.fireDataClickEvent("accordion", '', "expand", "isi", this.prodname);
                 this.template.querySelector('.sample-bg')?.classList.add('sample-active');
                 this.template.querySelector('.accordian_cls')?.classList.add('zindex');
 
@@ -399,7 +395,7 @@ export default class Samplenew extends LightningElement {
                 test_lst.push('Selected Safety Information');
             }
             else {
-                this.fireDataClickEvent("accordion",'',"collapse","isi",this.prodname);
+                this.fireDataClickEvent("accordion", '', "collapse", "isi", this.prodname);
                 document.body.style.overflowY = 'scroll';
 
                 this.template.querySelector('.sample-bg')?.classList.remove('sample-active');
@@ -466,7 +462,7 @@ export default class Samplenew extends LightningElement {
         }
 
         // <!-- Added by Sabari - MFRUS-113 -->
-        this.setbindSaf=false;
+        this.setbindSaf = false;
         this.addbinding();
     }
 
@@ -528,7 +524,7 @@ export default class Samplenew extends LightningElement {
 
         this.activesection = test_lst;
         // <!-- Added by Sabari - MFRUS-113 -->
-        this.setbindSaf=false;
+        this.setbindSaf = false;
         this.addbinding();
     }
 
@@ -594,7 +590,7 @@ export default class Samplenew extends LightningElement {
         }
         this.activesection = test_lst;
         // <!-- Added by Sabari - MFRUS-113 -->
-        this.setbindSaf=false;
+        this.setbindSaf = false;
         this.addbinding();
     }
 
@@ -637,48 +633,48 @@ export default class Samplenew extends LightningElement {
     accodianname() {
         if (this.acr1 == true) {
             this.acrname = this.indiExpHeader;
-        }else {
+        } else {
             this.acrname = this.indiHeader;
         }
 
         if (this.acr2 == true) {
             this.acr2name = this.ssiExpHeader;
-        }else {
+        } else {
             this.acr2name = this.ssiHeader;
         }
     }
 
-    fireDataClickEvent(category, action, label,module, prodname) {
+    fireDataClickEvent(category, action, label, module, prodname) {
         const { host, hostname, href, origin, pathname, port, protocol, search } = window.location;
         this.dispatchEvent(new CustomEvent('fireDataClickEvent', {
-          
-           detail: {               
+
+            detail: {
                 data_design_category: category,
                 data_design_action: action,
                 data_design_label: label,
-                data_design_module:module,
+                data_design_module: module,
                 page_type: 'registration',
-                page_purpose:'registration',
+                page_purpose: 'registration',   
                 page_audience: 'payor',
                 page_marketname: 'united_states',
                 page_region: 'us',
                 page_contentclassification: 'non-commercial',
-                link_text:'schedule__c',
-                link_url:pathname,
-                content_count:'',
-                content_saved:'',
-                content_appointments:'',
-                content_requests:'',
-                content_name:'',
-                page_localproductname:prodname,   
-                sfmc_id:USER_ID,
+                link_text: 'schedule__c',
+                link_url: pathname,
+                content_count: '',
+                content_saved: '',
+                content_appointments: '',
+                content_requests: '',
+                content_name: '',
+                page_localproductname: prodname,
+                sfmc_id: USER_ID,
                 sfmc_audience: this.contactrole,
                 page_url: location.href,
                 page_title: 'settings',
 
-           },
-           bubbles: true,
-           composed: true
-       }));
+            },
+            bubbles: true,
+            composed: true
+        }));
     }
 }

@@ -48,6 +48,11 @@ import getContactRole from '@salesforce/apex/MSD_CORE_ProductList.getContactRole
 
 export default class MSD_CORE_MFR_CFS_Create_Edit_Popup extends NavigationMixin(LightningElement) {
 
+    @api requestanotherreviewscreen;
+    @api createcontractscreen;
+    @api selectedmeetingdetails = [];
+    @api selectedmeetingrequestid;
+
     @track isExpanded = true;
     @track isCollapsed = false;
     @track showResponse = true;
@@ -93,13 +98,6 @@ export default class MSD_CORE_MFR_CFS_Create_Edit_Popup extends NavigationMixin(
     @track isCreateContract = false;
     @track isCancelAppointment = false;
     @track contactrole = '';
-    _selectedmeetingdetails;
-
-    @api requestanotherreviewscreen;
-    @api createcontractscreen;
-    @api selectedmeetingdetails = [];
-    @api selectedmeetingrequestid;
-    topics = [];
 
     Scheduled_Business_Review = MSD_CORE_Scheduled_Business_Review;
     MSD_CORE_lmweblogo = MSD_CORE_lmweblogo;
@@ -136,6 +134,8 @@ export default class MSD_CORE_MFR_CFS_Create_Edit_Popup extends NavigationMixin(
     // dropdownicon = dropdown + '/IconDropDown.svg'; 
     value;
     meetingId;
+    _selectedmeetingdetails;
+    topics = [];
 
     connectedCallback() {
         this.requestAnotherReviewscreen = this.requestanotherreviewscreen;
@@ -164,17 +164,20 @@ export default class MSD_CORE_MFR_CFS_Create_Edit_Popup extends NavigationMixin(
 
         if (this.selectedmeetingdetails) {
             this.templist.forEach(currentItem => {
-                const date = new Date(this.selectedmeetingdetails.meetingDate);
-                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-                const formattedDate = new Intl.DateTimeFormat('en-US', options).format(date);
 
-                currentItem.calval = formattedDate;
+                const date = this.safeDate(this.selectedmeetingdetails?.meetingDate);
+                if (date) {
+                    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                    const formattedDate = new Intl.DateTimeFormat('en-US', options).format(date);
+                    currentItem.calval = formattedDate;
+                }
                 currentItem.caltime = this.selectedmeetingdetails.fulltimeSlot;
             });
 
             this.topics = this.selectedmeetingdetails.topics;
             this.value = this.selectedmeetingdetails.meetingPreference;
             this.meetingId = this.selectedmeetingdetails.meetingRequestId;
+            this.selectedmeetingrequestid = this.selectedmeetingdetails.meetingRequestId; 
         }
 
         window.addEventListener('resize', this.setImageSource.bind(this));
@@ -205,7 +208,6 @@ export default class MSD_CORE_MFR_CFS_Create_Edit_Popup extends NavigationMixin(
             this.contactrole = '';
             console.log({ error });
         }
-        // this.fireOnLoadEvent();
     }
 
 
@@ -232,10 +234,10 @@ export default class MSD_CORE_MFR_CFS_Create_Edit_Popup extends NavigationMixin(
     }
 
     load() {
-        var today = new Date();
+        var today = this.safeDate(new Date());
         this.todaysDate = today.toISOString().substring(0, 16);
 
-        var d = new Date();
+        var d = this.safeDate(new Date());
         this.today = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
 
         this.templist.push({ id: 'inputbox' + this.count, value: this.count, calval: '', drpid: 'dropdown' + this.count, caltime: '' });
@@ -296,8 +298,8 @@ export default class MSD_CORE_MFR_CFS_Create_Edit_Popup extends NavigationMixin(
 
         let isFutureDate = false;
         if (dates.length > 0 && dates[0].value) {
-            let selectedDate = new Date(dates[0].value);
-            let today = new Date();
+            let selectedDate = this.safeDate(dates[0]?.value);
+            let today = this.safeDate(new Date());
             today.setHours(0, 0, 0, 0);
             if (selectedDate > today) {
                 isFutureDate = true;
@@ -353,7 +355,6 @@ export default class MSD_CORE_MFR_CFS_Create_Edit_Popup extends NavigationMixin(
 
 
                         this.meetingRequests.push(MeetingRequest);
-                        //this.showResponse = true;
                         this.showLoader = true;
                         this.isSuccess = false;
                         createMeetRequest({ request: JSON.stringify(this.meetingRequests) })
@@ -363,11 +364,14 @@ export default class MSD_CORE_MFR_CFS_Create_Edit_Popup extends NavigationMixin(
 
                                 let meetingTimes = [];
                                 for (let i = 0; i < dates.length; i++) {
-                                    var localDate = new Date(dates[i].value).toLocaleString("en-US", {
-                                        localeMatcher: "best fit",
-                                        timeZoneName: "short"
-                                    });
 
+                                    const safeLocal = this.safeDate(dates[i]?.value);
+                                    if (safeLocal) {
+                                        var localDate = safeLocal.toLocaleString("en-US", {
+                                            localeMatcher: "best fit",
+                                            timeZoneName: "short"
+                                        });
+                                    }
 
                                     let formatteddate = this.getformattedDate(localDate);
                                     if (dates.length > 0) {
@@ -425,8 +429,6 @@ export default class MSD_CORE_MFR_CFS_Create_Edit_Popup extends NavigationMixin(
                                         this.isSuccess = false;
                                         console.log('error' + JSON.stringify(e));
                                     }).finally(() => {
-                                        //this.showResponse = false;
-                                        //this.showLoader = true;
                                         console.log('Finally2');
                                     })
 
@@ -472,7 +474,7 @@ export default class MSD_CORE_MFR_CFS_Create_Edit_Popup extends NavigationMixin(
         else {
             this.showLoader = false;
             this.isSuccess = false;
-           
+
         }
 
     }
@@ -527,7 +529,10 @@ export default class MSD_CORE_MFR_CFS_Create_Edit_Popup extends NavigationMixin(
 
     getformattedDate(_Date) {
 
-        let dt = new Date(_Date);
+        let dt = this.safeDate(_Date);
+        if (!dt) {
+            return null; // or handle invalid
+        }
         let month = dt.getMonth() + 1;
         return dt.getFullYear() + '-' + month + '-' + dt.getDate();
     }
@@ -582,8 +587,8 @@ export default class MSD_CORE_MFR_CFS_Create_Edit_Popup extends NavigationMixin(
     }
 
     isDateAllowed(selectedDate) {
-        let today = new Date();
-        let date = new Date(selectedDate);
+        let today = this.safeDate(new Date());
+        let date = this.safeDate(selectedDate);
         if (date.getDate() === today.getDate() && date.getFullYear() === today.getFullYear() && date.getMonth() === today.getMonth()) {
             return false;
         } else {
@@ -619,9 +624,9 @@ export default class MSD_CORE_MFR_CFS_Create_Edit_Popup extends NavigationMixin(
         this.templist.forEach(currentItem => {
             if (currentItem.id == this.sourceTextBox) {
                 if (currentItem.calval != '' && currentItem.calval != null && currentItem.calval != undefined && currentItem.calval.length > 0) {
-                    caldate = new Date(currentItem.calval);
+                    caldate = this.safeDate(currentItem.calval);
                 } else {
-                    caldate = new Date();
+                    caldate = this.safeDate(new Date());
                 }
             }
         });
@@ -642,25 +647,6 @@ export default class MSD_CORE_MFR_CFS_Create_Edit_Popup extends NavigationMixin(
             { label: 'Virtual', value: 'Virtual meeting' },
         ];
     }
-
-    // get timeoption() {
-    //     return [
-    //         { label: 'No preference', value: 'No preference' },
-    //         { label: '09:00 AM - 10:00 AM', value: '09:00AM - 10:00AM' },
-    //         { label: '10:00 AM - 11:00 AM', value: '10:00AM - 11:00AM' },
-    //         { label: '11:00 AM - 12:00 PM', value: '11:00AM - 12:00PM' },
-    //         { label: '12:00 PM - 01:00 PM', value: '12:00PM - 01:00PM' },
-    //         { label: '01:00 PM - 02:00 PM', value: '01:00PM - 02:00PM' },
-    //         { label: '02:00 PM - 03:00 PM', value: '02:00PM - 03:00PM' },
-    //         { label: '03:00 PM - 04:00 PM', value: '03:00PM - 04:00PM' },
-    //         { label: '04:00 PM - 05:00 PM', value: '04:00PM - 05:00PM' },
-    //         { label: '05:00 PM - 06:00 PM', value: '05:00PM - 06:00PM' },
-    //         { label: '06:00 PM - 07:00 PM', value: '06:00PM - 07:00PM' },
-    //         { label: '07:00 PM - 08:00 PM', value: '07:00PM - 08:00PM' },
-    //         { label: '08:00 PM - 09:00 PM', value: '08:00PM - 09:00PM' },
-    //         { label: '09:00 PM - 10:00 PM', value: '09:00PM - 10:00PM' },
-    //     ]
-    // }
 
     get timeoption() {
         return [
@@ -744,7 +730,7 @@ export default class MSD_CORE_MFR_CFS_Create_Edit_Popup extends NavigationMixin(
                         }
                     }
 
-                    let dt = new Date(dValues[0], dValues[1], dValues[2], tValues[0], tValues[1], 0);
+                    let dt = this.safeDate(new Date(dValues[0], dValues[1], dValues[2], tValues[0], tValues[1], 0));
                     datelst.push(dt.toString());
                     validdate = true;
                 }
@@ -754,7 +740,6 @@ export default class MSD_CORE_MFR_CFS_Create_Edit_Popup extends NavigationMixin(
         const unique = Array.from(new Set(datelst));
         if (datelst.length != unique.length) {
             this.dateDuplicate = true;
-            //this.template.querySelector('c-custom-toast').showToast('error', 'Date and Time must be unique');
             validdate = false;
             return validdate;
         } else {
@@ -803,7 +788,6 @@ export default class MSD_CORE_MFR_CFS_Create_Edit_Popup extends NavigationMixin(
         updateStatusToClosed({ meetingRequestId: this.selectedmeetingrequestid })
             .then(() => {
 
-                // this.dispatchEvent(new CustomEvent('closepopup'));
                 this.dispatchEvent(new CustomEvent('closepopup', {
                     detail: {
                         cencelmeetingid: this.meetingRequestId
@@ -835,6 +819,35 @@ export default class MSD_CORE_MFR_CFS_Create_Edit_Popup extends NavigationMixin(
         this.isSuccess = false;
         this.dispatchEvent(new CustomEvent('closepopup'));
     }
+
+    safeDate(input) {
+        if (!input) {
+            return null;
+        }
+        const d = new Date(input);
+        return isNaN(d.getTime()) ? null : d;
+    }
+
+    formatMeetingDate() {
+        const date = this.safeDate(this.selectedmeetingdetails?.meetingDate);
+        if (date) {
+            const options = { year: 'numeric', month: '2-digit', day: '2-digit' };
+            const formattedDate = new Intl.DateTimeFormat('en-US', options).format(date);
+            this.currentItem.calval = formattedDate;
+        } else {
+            // Handle invalid date here if needed
+            console.warn('Invalid meeting date');
+        }
+    }
+
+    checkFutureDate(dateValue) {
+        const selectedDate = this.safeDate(dateValue);
+        if (selectedDate && selectedDate > new Date()) {
+            return true;
+        }
+        return false;
+    }
+
 
     fireDataLayerEvent(category, action, label, module, linkedtext, linkedurl, productname) {
         console.log('event triggered');

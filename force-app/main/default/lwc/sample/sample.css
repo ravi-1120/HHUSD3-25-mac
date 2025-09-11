@@ -44,7 +44,7 @@
 
 .brdscrolling_cls {
     height: auto;
-    max-height: calc(100vh - 80px);
+    max-height: calc(100vh - 110px);
     padding: 8px 16px;
     overflow-y: scroll;
 }
@@ -282,23 +282,22 @@ a:hover {
 
 @media only screen and (max-width: 767px) {
     .scrolling_cls {
-        max-height: calc(100vh - 185px);
+        max-height: calc(100vh - 230px);
     }
 
     .scrolling_cls h3,
     .scrolling_cls2 h3 {
         font-size: 18px;
         line-height: 27px;
-        /* width: 100%; */
         min-width: 370px !important;
     }
 
     .kytdscrolling_cls {
         max-height: calc(100vh - 180px);
     }
-
+    
     .andkytdscrolling_cls {
-        max-height: calc(100vh - 205px);
+        max-height: calc(100vh - 230px);
     }
 
     .scrolling_cls2 {
@@ -309,13 +308,13 @@ a:hover {
     }
 
     .brdscrolling_cls2 {
-        max-height: calc(100vh - 100px);
+        max-height: calc(100vh - 90px);
         padding: 8px 16px;
         font-size: 12px;
     }
 
     .andbrdscrolling_cls2 {
-        max-height: calc(100vh - 165px);
+        max-height: calc(100vh - 90px);
         padding: 8px 16px;
         font-size: 12px;
     }
@@ -377,7 +376,7 @@ a:hover {
 
 @media only screen and (max-height: 667px) {
     .scrolling_cls {
-        max-height: calc(100vh - 185px);
+        max-height: calc(100vh - 230px);
     }
 
     .scrolling_cls2 {
@@ -393,17 +392,25 @@ a:hover {
         /* width: 100%; */
         min-width: 370px !important;
     }
+
+    .kytdscrolling_cls {
+        max-height: calc(100vh - 230px);
+    }
 }
 
 @media only screen and (min-height: 671px) and (max-height: 671px) {
     .kytdscrolling_cls {
-        max-height: calc(100vh - 275px);
+        max-height: calc(100vh - 230px);
+    }
+
+     .andkytdscrolling_cls {
+        max-height: calc(100vh - 230px);
     }
 }
 
 @media only screen and (max-height: 670px) {
     .kytdscrolling_cls {
-        max-height: calc(100vh - 300px);
+        max-height: calc(100vh - 210px);
     }
 }
 
@@ -426,14 +433,18 @@ a:hover {
         font-size: 12px;
     }
 
+    .andkytdscrolling_cls[c-sample_sample] {
+        max-height: calc(100vh - 230px);
+    }
 }
+
 @media only screen and (min-height: 741px) {
     .kytdscrolling_cls {
-        max-height: calc(100vh - 220px);
+        max-height: calc(100vh - 230px);
     }
 
     .andkytdscrolling_cls {
-        max-height: calc(100vh - 220px);
+        max-height: calc(100vh - 230px);
     }
 
     .scrolling_cls {
@@ -449,7 +460,7 @@ a:hover {
 }
 
 @media only screen and (min-height: 844px) {
- 
+
     .scrolling_cls {
         max-height: calc(100vh - 185px);
     }
@@ -463,13 +474,13 @@ a:hover {
 }
 
 @media only screen and (min-height: 896px) {
- 
+
     .scrolling_cls {
-        max-height: calc(100vh - 185px);
+        max-height: calc(100vh - 280px);
     }
 
     .scrolling_cls2 {
-        max-height: calc(100vh - 90px);
+        max-height: calc(100vh - 130px);
         padding: 8px 16px;
         font-size: 12px;
     }
@@ -477,7 +488,7 @@ a:hover {
 }
 
 @media only screen and (min-height: 915px) {
- 
+
     .scrolling_cls2 {
         max-height: calc(100vh - 90px);
         padding: 8px 16px;
@@ -489,9 +500,33 @@ a:hover {
 @media only screen and (min-height: 932px) {
 
     .scrolling_cls2 {
-        max-height: calc(100vh - 90px);
+        max-height: calc(100vh - 120px);
         padding: 8px 16px;
         font-size: 12px;
+    }
+
+    .kytdscrolling_cls[c-sample_sample] {
+        max-height: calc(100vh - 210px);
+    }
+
+}
+
+@media only screen and (min-height: 933px)  and (max-height: 1180px) {
+
+    .brdscrolling_cls2 {
+        max-height: calc(100vh - 165px);
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+
+    .andbrdscrolling_cls2 {
+        max-height: calc(100vh - 165px);
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+
+    .kytdscrolling_cls[c-sample_sample] {
+        max-height: calc(100vh - 400px);
     }
 
 }

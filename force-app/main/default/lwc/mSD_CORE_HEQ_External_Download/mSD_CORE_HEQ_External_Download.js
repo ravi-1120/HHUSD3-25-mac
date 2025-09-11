@@ -70,34 +70,59 @@ export default class MSD_CORE_HEQ_External_Download extends LightningElement {
         }
     }
 
+    // handlePresignedDownload() {
+    //     this.showSpinner = true;
+    //     const dmURL = this.preSignedUrl;
+
+    //     fetch(dmURL)
+    //         .then(response => {
+    //             if (!response.ok) {
+    //                 throw new Error('Network response was not ok');
+    //             }
+    //             const fileExtension = dmURL.split('.').pop().split('?')[0];
+    //             return response.blob().then(blob => ({ blob, fileExtension }));
+    //         })
+    //         .then(({ blob, fileExtension }) => {
+    //             const blobUrl = URL.createObjectURL(blob);
+    //             const link = document.createElement('a');
+    //             link.href = blobUrl;
+
+    //             // Use the inferred file extension
+    //             link.download = 'download.' + fileExtension;
+    //             link.click();
+
+    //             URL.revokeObjectURL(blobUrl);
+    //             this.showSpinner = false;
+    //         })
+    //         .catch(error => {
+    //             this.showSpinner = false;
+    //             console.error('Error downloading file:', error);
+    //         });
+    // }
+
     handlePresignedDownload() {
         this.showSpinner = true;
-        const dmURL = this.preSignedUrl;
 
-        fetch(dmURL)
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-                const fileExtension = dmURL.split('.').pop().split('?')[0];
-                return response.blob().then(blob => ({ blob, fileExtension }));
-            })
-            .then(({ blob, fileExtension }) => {
-                const blobUrl = URL.createObjectURL(blob);
-                const link = document.createElement('a');
-                link.href = blobUrl;
+        try {
+            const link = document.createElement('a');
+            link.href = this.preSignedUrl;
 
-                // Use the inferred file extension
-                link.download = 'download.' + fileExtension;
-                link.click();
+            const urlParts = this.preSignedUrl.split('?')[0].split('/');
+            const fileExtension = this.preSignedUrl.split('.').pop().split('?')[0];
+            const fileName = 'download-file.'+fileExtension;
 
-                URL.revokeObjectURL(blobUrl);
-                this.showSpinner = false;
-            })
-            .catch(error => {
-                this.showSpinner = false;
-                console.error('Error downloading file:', error);
-            });
+            link.setAttribute('download', fileName);
+            link.setAttribute('target', '_self');
+            link.setAttribute('rel', 'noopener noreferrer');
+
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        } catch (error) {
+            console.error('Error triggering download:', error);
+        } finally {
+            this.showSpinner = false;
+        }
     }
 
 }

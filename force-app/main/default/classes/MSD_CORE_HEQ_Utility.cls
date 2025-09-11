@@ -70,7 +70,7 @@ public class MSD_CORE_HEQ_Utility {
     /*This method creates a public url for a given resource using contentDistribution*/
     public static string createContentDistributionLink(String documentId, Integer expiryInDays) {
 
-        List<ContentVersion> cvList = [SELECT Id, MSD_CORE_Expiration_Date__c FROM ContentVersion WHERE Id =: documentId];
+        /*List<ContentVersion> cvList = [SELECT Id, MSD_CORE_Expiration_Date__c FROM ContentVersion WHERE Id =: documentId];
         if(cvList == Null || !(cvList.size() > 0)){
             throw new IllegalArgumentException('ContentVersion not found: ' + documentId);
         }
@@ -79,11 +79,24 @@ public class MSD_CORE_HEQ_Utility {
         
         if(lstExistCD != NULL && lstExistCD.size() > 0  && lstExistCD[0].ContentDownloadUrl != NULL){
             return lstExistCD[0].ContentDownloadUrl;
+        }*/
+
+        Date today = Date.today();
+
+        List<ContentDistribution> existingList = [SELECT Id, ContentDownloadUrl, CreatedDate, DistributionPublicUrl, ExpiryDate FROM ContentDistribution WHERE ContentVersionId = :documentId
+            AND DAY_ONLY(CreatedDate) = :today
+            AND ExpiryDate >= :today
+            ORDER BY CreatedDate DESC
+            LIMIT 1
+        ];
+
+        if (!existingList.isEmpty()) {
+            return existingList[0].ContentDownloadUrl;
         }
         
         ContentDistribution contentDist = new ContentDistribution();
         contentDist.ContentVersionId = documentId;
-        contentDist.ExpiryDate = cvExpiryDate;//Date.today().addDays(expiryInDays);
+        contentDist.ExpiryDate = Date.today().addDays(expiryInDays);
         contentDist.Name = 'Document Distribution - ' + DateTime.Now().Format();
         contentDist.PreferencesAllowOriginalDownload = true;
         contentDist.PreferencesExpires = true;

@@ -32,7 +32,9 @@ import Mheelookingformorehead from '@salesforce/label/c.Mheelookingformorehead';
 import Mheecheckoutlabel from '@salesforce/label/c.Mheecheckoutlabel';
 import Mheemfrlabel from '@salesforce/label/c.Mheemfrlabel';
 import ReturnMheeLabel from '@salesforce/label/c.ReturnMheeLabel';   
-import MSD_Core_MHEE_Publications from '@salesforce/label/c.MSD_Core_MHEE_Publications';
+import MSD_Core_MHEE_Publications from '@salesforce/label/c.MSD_Core_MHEE_Publications'; 
+import MSD_Core_MHEE_Congress_Presentations from '@salesforce/label/c.MSD_Core_MHEE_Congress_Presentations';
+import MSD_Core_MHEE_Congress_Presentations_Page_URL from '@salesforce/label/c.MSD_Core_MHEE_Congress_Presentations_Page_URL'; 
 import Mheemfrdescription from '@salesforce/label/c.Mheemfrdescription';
 import MSD_CORE_MHEE_MIR_Search_URL from '@salesforce/label/c.MSD_CORE_MedicalInfo_Url';
 import MFRpopupinfo1 from '@salesforce/label/c.MFRpopupinfo1';
@@ -73,6 +75,8 @@ export default class MSD_CORE_Dashboard extends NavigationMixin(LightningElement
     Mheemfrlabel = Mheemfrlabel;
     Mheemfrdescription = Mheemfrdescription;
     MSD_Core_MHEE_Publications = MSD_Core_MHEE_Publications;
+    MSD_Core_MHEE_Congress_Presentations_Page_URL = MSD_Core_MHEE_Congress_Presentations_Page_URL;
+    MSD_Core_MHEE_Congress_Presentations = MSD_Core_MHEE_Congress_Presentations;
     MSD_CORE_MHEE_MIR_Search_URL = MSD_CORE_MHEE_MIR_Search_URL;
     MSD_CORE_MHEE_AMCP_Dossiers = MSD_CORE_MHEE_AMCP_Dossiers;
     mheedashpipeimg1 = mheedashpipeimg1;
@@ -315,9 +319,13 @@ export default class MSD_CORE_Dashboard extends NavigationMixin(LightningElement
             this.fireDataLayerEvent('link', '', 'access database', '', 'Home', '/');
             window.location.href = this.mheedomain + this.MSD_CORE_MHEE_MIR_Search_URL;
         }
-         else if (tabname == this.MSD_Core_MHEE_Publications) {
+        else if (tabname == this.MSD_Core_MHEE_Publications) {
             this.fireDataLayerEvent('link', '', 'view resources', 'publications', 'Home', '/');
             window.location.href = this.mheedomain + '/publication';
+        }
+        else if (tabname == this.MSD_Core_MHEE_Congress_Presentations) {
+            this.fireDataLayerEvent('link', '', 'view resources', 'congress presentations', 'Home', '/');
+            window.location.href = this.mheedomain + this.MSD_Core_MHEE_Congress_Presentations_Page_URL;
         }
     }
 

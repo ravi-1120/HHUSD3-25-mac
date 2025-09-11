@@ -13,6 +13,17 @@ import crossmark from '@salesforce/resourceUrl/cross';
 
 /*CUSTOM LABELS */
 import jobcode from '@salesforce/label/c.nonbrandjobcode';
+import MSD_CORE_Show_More from '@salesforce/label/c.MSD_CORE_Show_More';
+import MSD_CORE_Insights from '@salesforce/label/c.MSD_CORE_Insights';
+import MSD_CORE_Load_Description from '@salesforce/label/c.MSD_CORE_Load_Description';
+import MSD_CORE_Load_Description_More from '@salesforce/label/c.MSD_CORE_Load_Description_More';
+import MheeHeading from '@salesforce/label/c.MheeHeading';
+import MSD_CORE_Load_Banner from '@salesforce/label/c.MSD_CORE_Load_Banner';
+import MSD_CORE_Show_Less from '@salesforce/label/c.MSD_CORE_Show_Less';
+import MSD_CORE_Load_Search from '@salesforce/label/c.MSD_CORE_Load_Search';
+import MSD_CORE_You_Leaving from '@salesforce/label/c.MSD_CORE_You_Leaving';
+import MSD_CORE_Continue_To from '@salesforce/label/c.MSD_CORE_Continue_To';
+import MSD_CORE_Return_To from '@salesforce/label/c.MSD_CORE_Return_To';
 
 import getBannerPreference from '@salesforce/apex/MSD_CORE_RegistrationController.getBannerPreference';
 import saveBannerPreference from '@salesforce/apex/MSD_CORE_RegistrationController.saveBannerPreference';
@@ -40,6 +51,17 @@ export default class MSD_CORE_MFR_MHEE_Redirection extends NavigationMixin(Light
   MSD_CORE_MFR_MHEE_RIGHT_ARROW = MSD_CORE_MFR_MHEE_RIGHT_ARROW;
   HeaderArrow = HeaderArrow;
   cross = crossmark;
+  MSD_CORE_Show_More = MSD_CORE_Show_More
+  MSD_CORE_Insights = MSD_CORE_Insights;
+  MSD_CORE_Load_Description = MSD_CORE_Load_Description;
+  MSD_CORE_Load_Description_More = MSD_CORE_Load_Description_More;
+  MheeHeading	= MheeHeading;
+  MSD_CORE_Load_Banner = MSD_CORE_Load_Banner;
+  MSD_CORE_Show_Less = MSD_CORE_Show_Less;
+  MSD_CORE_Load_Search  = MSD_CORE_Load_Search;
+  MSD_CORE_You_Leaving = MSD_CORE_You_Leaving;
+  MSD_CORE_Continue_To = MSD_CORE_Continue_To
+  MSD_CORE_Return_To = MSD_CORE_Return_To;
 
   domain;
   label = { jobcode };

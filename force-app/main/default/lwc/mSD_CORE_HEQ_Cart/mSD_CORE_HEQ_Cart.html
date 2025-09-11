@@ -142,11 +142,11 @@
                                                     fill={decrementFillColor} />
                                             </svg>
                                         </div>
-                                        <lightning-input class="quantity-input" type="number" min="1" max="100" aria-label="Quantity"
+                                        <lightning-input class="quantity-input" type="number" min="1" max={maxPrintQuantity} aria-label="Quantity"
                                             data-id={resource.cartId} variant="label-hidden" value={resource.quantity}
                                             onblur={handleQuantity}></lightning-input>
                                         <!-- <div class="quantity-input">{resource.quantity}</div> -->
-                                        <div class="icons" data-id={resource.cartId} onclick={handleIncrement} data-keyid="inc-btn" onkeydown={handleKeystrokes} title="Maximum Quantity: 100">
+                                        <div class="icons" data-id={resource.cartId} onclick={handleIncrement} data-keyid="inc-btn" onkeydown={handleKeystrokes} title={maxQntyValue}>
                                             <svg tabindex="0" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-label="Increment"
                                                 xmlns="http://www.w3.org/2000/svg">
                                                 <rect width="40" height="40" rx="4" fill="#F4F4F4" />
@@ -227,11 +227,11 @@
                                                     <path d="M23.3489 19.176V20.828H17.4129V19.176H23.3489Z"
                                                         fill="#A4A4A4" />
                                                 </svg>
-                                                <lightning-input class="quantity-input" type="number" min="1" max="100"
+                                                <lightning-input class="quantity-input" type="number" min="1" max={maxPrintQuantity}
                                                     data-id={resource.cartId} variant="label-hidden" aria-label="Quantity"
                                                     value={resource.quantity} onblur={handleQuantity}></lightning-input>
                                                 <!-- <div class="quantity-input">{resource.quantity}</div> -->
-                                                <div class="icons" data-id={resource.cartId} data-keyid="inc-mb-btn" onkeydown={handleKeystrokes} onclick={handleIncrement} title="Maximum Quantity: 100">
+                                                <div class="icons" data-id={resource.cartId} data-keyid="inc-mb-btn" onkeydown={handleKeystrokes} onclick={handleIncrement} title={maxQntyValue}>
                                                     <svg tabindex="0" width="40" height="40" aria-label="Increment" viewBox="0 0 40 40"
                                                         fill="none" xmlns="http://www.w3.org/2000/svg">
                                                         <rect width="40" height="40" rx="4" fill="#F4F4F4" />

@@ -28,9 +28,9 @@
                         <template if:false={isNoResourcesTopics}>
                             <template for:each={limitedTopics} class="therapeuticCardCls" for:item="item">
                                 <c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles key={item.id} item={item} grid-type="grid2" genericview="list"
-                                    menu-options={item.menuOptions} category="Expiring Soon" contentdocumentid={item.contentdocumentid}
+                                    menu-options={item.menuOptions} category={selectedTopic} contentdocumentid={item.contentdocumentid}
                                     onshowmenu={handleShowMenu} onmenuclick={handleMenuClick} onclosedropdown={closeDropdown}
-                                    onselectdocument={handleDocumentSelection}>
+                                    onselectdocument={handleDocumentSelection} onglobalcloseallmenus={closeDropdown}>
                                 </c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles>
                             </template>
                         </template>
@@ -68,9 +68,9 @@
                         <template if:false={isNoResources}>
                             <template for:each={limitedTherapeuticCards} class="therapeuticCardCls" for:item="item">
                                 <c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles key={item.id} item={item} grid-type="grid2" genericview="list"
-                                    menu-options={item.menuOptions} category="Expiring Soon" contentdocumentid={item.contentdocumentid}
+                                    menu-options={item.menuOptions} category={selectedTherapeuticArea} contentdocumentid={item.contentdocumentid}
                                     onshowmenu={handleShowMenu} onmenuclick={handleMenuClick} onclosedropdown={closeDropdown}
-                                    onselectdocument={handleDocumentSelection}>
+                                    onselectdocument={handleDocumentSelection} onglobalcloseallmenus={closeDropdown}>
                                 </c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles>
                             </template>
                         </template>
@@ -109,9 +109,9 @@
                         <template if:false={isNoResourcesTumorType}>
                             <template for:each={limitedTumortype} class="therapeuticCardCls" for:item="item">
                                 <c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles key={item.id} item={item} grid-type="grid2" genericview="list"
-                                    menu-options={item.menuOptions} category="Expiring Soon" contentdocumentid={item.contentdocumentid}
+                                    menu-options={item.menuOptions} category={selectedTumorType} contentdocumentid={item.contentdocumentid}
                                     onshowmenu={handleShowMenu} onmenuclick={handleMenuClick} onclosedropdown={closeDropdown}
-                                    onselectdocument={handleDocumentSelection}>
+                                    onselectdocument={handleDocumentSelection} onglobalcloseallmenus={closeDropdown}>
                                 </c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles>
                             </template>
                         </template>

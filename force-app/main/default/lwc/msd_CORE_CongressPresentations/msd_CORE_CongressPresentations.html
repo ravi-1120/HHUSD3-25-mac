@@ -1,0 +1,287 @@
+<template>
+    <div>
+        <div>
+            <div if:false={isAllResources}>
+                <div class="bannercls">
+                    <img src={bannerimg}>
+                </div>
+            </div>
+            <div class={conposcls}>
+                <div class={boxcls} style={boxInlineStyle}>
+                    <div class="slds-size_12-of-12 mobDiv">
+                        <div class="scrolldiv">
+                            <div class="breadcrumbs">
+                                <div class="containe">
+                                    <div if:false={isAllResources} class="breadcrumb-container">
+                                        <div class="breadcrumbs-content">
+                                            <a href={siteNames.Dashboard}
+                                                class="dashboard-underline dashboard-underline-prop">
+                                                {dashboard}
+                                            </a>
+                                            <div class="breadcrumb-separator">{publicationSlash}</div>
+                                            <a onclick={handleNavigateAllResources}
+                                                class="dashboard-underline resource-catalog-prop">
+                                                {resourceCatalog}
+                                            </a>
+                                            <a onclick={handleNavigateAllResources}
+                                                class="dashboard-underline resource-catalog-pro">
+                                                {publicationPeriod}
+                                            </a>
+                                            <div class="breadcrumb-separator">{publicationSlash}</div>
+                                            <span class="dashboard-allresources dashboard-amcp-prop">
+                                                Congress presentations
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <h1 class="header-title">
+                                        Congress presentations
+                                    </h1>
+                                    <p if:false={isAllResources} class="header-desc">
+                                        View Merck clinical data presented at congresses in the last 24 months.
+                                    </p>
+                                    <p if:true={isAllResources} class="header-desc">
+                                        View Merck clinical data presented at congresses in the last 24 months.
+                                    </p>
+                                    <!-- Search Container Starts -->
+                                    <div class="search-container">
+                                        <div class="pipelinesearch">
+                                            <div class="search-container">
+                                                <div class={select2Class} onclick={handleDropdown}>
+                                                    <label class="field-label" if:true={showTheraputicLabel}>{publicationsTheraputicArea}</label>
+                                                    <!-- Search Input -->
+                                                    <input
+                                                        type="text"
+                                                        class={theraSelectClass}
+                                                        placeholder={publicationsTheraputicArea}
+                                                        oninput={handleTherapeuticInput}
+                                                        onclick={handleTherapeuticClick}
+                                                        onblur={validateTherapeuticInput}
+                                                        onchange={handleTherapeuticInput}
+                                                        value={therapeuticSearchText}
+                                                    />
+                                                    <!-- Dropdown List -->
+                                                    <template if:true={showDropdown}>
+                                                        <div class="custom-dropdown">
+                                                            <template if:true={filteredTherapeuticOptions.length}>
+                                                                <template for:each={filteredTherapeuticOptions} for:item="opt">
+                                                                    <div key={opt.value} class="dropdown-option" data-value={opt.value} onclick={handleTherapeuticSelect}>
+                                                                        {opt.label}
+                                                                    </div>
+                                                                </template>
+                                                            </template>
+                                                            <template if:false={filteredTherapeuticOptions.length}>
+                                                                <div class="dropdown-option disabled">{noMatchFound}</div>
+                                                            </template>
+                                                        </div>
+                                                    </template>
+                                                    <template if:false={showDropdown}>
+                                                        <img src={mheeSelectArrow} class="selecticon" onclick={toggleTherapeuticDropdown}/>
+                                                    </template>
+                                                    <template if:true={showDropdown}>
+                                                        <img src={MHEESelectArrowUp} class="selecticon" onclick={toggleTherapeuticDropdown}/>
+                                                    </template>
+                                                </div>
+                                                <!-- Warning Message -->
+                                                <template if:true={theraWarningMessage}>
+                                                    <div class="warning-message-div">
+                                                        <div class="warning-message">{theraWarningMessage}</div>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                            <div class="select3">
+                                                <div class="select2 focus-select">
+                                                    <template if:true={showAreaOfFocus}>
+                                                        <template if:true={showTheraputicLabel}>
+                                                            <label class="field-label">{areaOfFocus}</label>
+                                                        </template>
+                                                        <div class="dropdown-box input" tabindex="0"
+                                                            onclick={toggleFocusDropdown}>
+                                                            <span class="placeholder">
+                                                            <template if:false={showTheraputicLabel}>
+                                                                {areaOfFocus}
+                                                            </template>
+                                                            <template if:true={showTheraputicLabel}>
+                                                                <template if:true={selectedFocusCount}>
+                                                                    {selectedFocusCount} {item}<template if:true={isPlural}>{letterS}</template> {selected}
+                                                                </template>
+                                                                <template if:false={selectedFocusCount}>
+                                                                    {zeroItemsSelected}
+                                                                </template>
+                                                            </template>
+                                                        </span>
+                                                            <img src={mheeSelectArrow} class="selecticon" />
+                                                        </div>
+                                                        <template if:true={isFocusOpen}>
+                                                            <div class="dropdown-options">
+                                                                <template if:true={focusOptions.length}>
+                                                                    <template for:each={focusOptions} for:item="opt">
+                                                                        <label key={opt.value} class="dropdown-option">
+                                                                        <input  type="checkbox"
+                                                                                value={opt.value}
+                                                                                checked={opt.checked}
+                                                                                onchange={handleFocusToggle} onclick={stopEventBubble}/>
+                                                                        {opt.label}
+                                                                    </label>
+                                                                    </template>
+                                                                </template>
+                                                            </div>
+                                                        </template>
+                                                    </template>
+                                                </div>
+                                                <template if:true={showSortBy}>
+                                                    <div class="select2">
+                                                        <label class="field-label" if:true={showSortLabel}>{publicationSortby}</label>
+                                                        <select onchange={handleSortBy} value="" placeholder="Sort by" class="cbox input">
+                                                        <option value="" disabled selected class="hidden-option">{publicationSortby}</option> 
+                                                        <template for:each={sortByOptions} for:item="option">
+                                                            <option key={option.value} value={option.value}>{option.label}</option>
+                                                        </template>
+                                                    </select>
+                                                        <img src={mheeSelectArrow} onclick={handleSortBy} class="selecticon"/>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Search Container Ends -->
+                                    <!-- Records display main Container Starts -->
+                                    <div class="main-container">
+                                        <div class="dossiers-parent">
+                                            <template if:true={showResultCount}>
+                                                <div class="title">{resultTitle}</div>
+                                            </template>
+                                            <template if:true={pageItems}>
+                                                <template for:each={pageItems} for:item="publication">
+                                                    <div key={publication.Id} class="dossier-item">
+                                                        <div class="dossier-content" if:true={isDesktop}>
+                                                            <div class="publication-source">
+                                                                <span class = "source">{publication.MSD_CORE_Source__c}</span>&nbsp;|&nbsp;<span class="publication-date">{publication.MSD_CORE_Publication_Date__c}</span>
+                                                            </div>
+                                                            <div class="dossier-title">
+                                                                {publication.MSD_CORE_Publication_Title__c}</div>
+                                                            <div class="publication-authors">
+                                                                {publication.MSD_CORE_Authors__c}</div>
+                                                        </div>
+                                                        <div class="dossier-content" if:true={isMobile}>
+                                                            <div class="dossier-header">
+                                                                <div class="publication-source">
+                                                                    {publication.MSD_CORE_Source__c} |
+                                                                    {publication.MSD_CORE_Publication_Date__c}</div>
+                                                                <div class="dossier-title">
+                                                                    {publication.MSD_CORE_Publication_Title__c}</div>
+                                                                <div class="publication-authors">
+                                                                    {publication.MSD_CORE_Authors__c}</div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="bookmark-container" if:true={isDesktop}>
+                                                            <div class="tag-expiration-cta">
+                                                                <div class="primary-button" data-id={publication.Id}
+                                                                    data-type={publication.MSD_CORE_Therapeutic_Area__c}
+                                                                    data-value={publication.Name}
+                                                                    data-name={publication.MSD_CORE_Publication_Title__c}
+                                                                    data-url={publication.MSD_CORE_Full_Publication_DOI_URL__c}
+                                                                    onclick={handleOpen}>
+                                                                    <div class="buttton-master">
+                                                                        <div class="button-text">{publicationsOpen}<img src={openarrow}/>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="margin-container" if:true={isMobile}>
+                                                            <div class="tag-expiration-cta">
+                                                                <div class="primary-button" data-id={publication.Id}
+                                                                    data-type={publication.MSD_CORE_Therapeutic_Area__c}
+                                                                    data-value={publication.Name}
+                                                                    data-name={publication.MSD_CORE_Publication_Title__c}
+                                                                    data-url={publication.MSD_CORE_Full_Publication_DOI_URL__c}
+                                                                    onclick={handleOpen}>
+                                                                    <div class="buttton-master">
+                                                                        <div class="button-text">{publicationsOpen}<img src={openarrow}/>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div key={publication.Id} class="line"></div>
+                                                </template>
+                                            </template>
+                                            <template if:true={showNoResult}>
+                                                <div class="frame-153">
+                                                    <div class="no-matching-results">{noPublications} {selectedTheraLabel} {noPublicationsLastMonths}</div>
+                                                </div>
+                                            </template>
+                                            <!-- Pagenation Starts -->
+                                            <div class={paginationcls} if:true={showPagination}>
+                                                <div class="pagination-button" onclick={goToPreviousPage}
+                                                    if:false={firstPage}>
+                                                    <div class="buttton-master2">
+                                                        <div class="left-icon">
+                                                            <img class="icon6" src={leftarrowicon}/>
+                                                        </div>
+                                                        <div class="button-text2">{publicationsPrevious}</div>
+                                                    </div>
+                                                </div>
+                                                <div class="numbers">
+                                                    <template for:each={pageArray} for:item="page">
+                                                        <div class={page.css} key={page.number}
+                                                            data-pagenumber={page.number} onclick={goToPage}>
+                                                            <div class={page.text}>{page.number}</div>
+                                                        </div>
+                                                    </template>
+                                                </div>
+                                                <div class="pagination-button4" onclick={goToNextPage}
+                                                    if:false={lastpage}>
+                                                    <div class="button-text2">{publicationsNext}</div>
+                                                    <div class="right-icon">
+                                                        <img class="icon7" src={rightarrowicon}/>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Pagenation Ends -->
+                                            <template if:true={errorMessage}>
+                                                <p class="error-message">{errorMessage}</p>
+                                            </template>
+                                        </div>
+                                        <div class="cantfind-parent">
+                                        </div>
+                                    </div>
+                                    <!-- Records display main Container Ends -->
+                                    <!-- Model Popup Starts -->
+                                    <template if:true={showOpenPopup}>
+                                        <div class="slds-modal slds-fade-in-open success-modal">
+                                            <div class="slds-modal__container custom-modal">
+                                                <div class="slds-modal__content custom_modal_content" role="dialog">
+                                                    <!-- Modal Header -->
+                                                    <div class="custom-modal-header">
+                                                        <button class="custom-close" data-name="cross" onclick={handleClosePopupModal}>
+                                                            <img src={closeButton} alt="closeButton" />
+                                                        </button>
+                                                    </div>
+                                                    <!-- Modal Body -->
+                                                    <div>
+                                                        <h1 class="title-popup slds-m-bottom_small">
+                                                            &nbsp;{publicationsLinkOpen}</h1>
+                                                        <p class="caption">{publicationsLinkReviewLink}</p>
+                                                    </div>
+                                                    <!-- Modal Buttons -->
+                                                    <div class="action_btns">
+                                                        <button class="custom-button continue_btn" data-name="continuebtn" onclick={handleContinue} >{publicationsContinue}</button>
+                                                        <button class="custom-button close_btn" data-name="close" onclick={handleClosePopupModal}>{publicationsClose}</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="slds-backdrop slds-backdrop_open"></div>
+                                    </template>
+                                    <!-- Model Popup Ends -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

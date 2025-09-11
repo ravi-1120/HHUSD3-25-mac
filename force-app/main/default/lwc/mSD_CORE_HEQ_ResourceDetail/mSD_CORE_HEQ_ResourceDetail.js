@@ -438,7 +438,10 @@ export default class MSD_CORE_HEQ_ResourceDetail extends NavigationMixin(Lightni
          * Toggles the visibility of the menu and fetches resource options
          */
 
+    @track isMenuVisible = false;
+
     handleShowMenu() {
+        event.stopPropagation();
         console.log('handleShowMenu event triggered');
         this.fetchResourceOptions();
         console.log('@@@ -> Here fetchResourceOptions ' + JSON.stringify(this.returnedoptions));
@@ -446,8 +449,27 @@ export default class MSD_CORE_HEQ_ResourceDetail extends NavigationMixin(Lightni
         //     detail: { itemId: this.itemId , gridType: this.contentType }
         // });
         // this.dispatchEvent(showMenuEvent);
-        this.isMenuVisible = !this.isMenuVisible;
+        // this.isMenuVisible = !this.isMenuVisible;
+        if (this.isMenuVisible) {
+        // Menu is already open → close it
+        this.isMenuVisible = false;
+        window.removeEventListener("click", this.handleOutsideClick);
+    } else {
+        // Open the menu
+        this.isMenuVisible = true;
+        // Attach outside click listener
+        window.addEventListener("click", this.handleOutsideClick);
     }
+    }
+
+    handleOutsideClick = (event) => {
+    if (!event.target.closest(".dropdown-menu") &&
+        !event.target.closest(".button-cls")) {
+        // Clicked outside → close menu
+        this.isMenuVisible = false;
+        window.removeEventListener("click", this.handleOutsideClick);
+    }
+};
     /**
          * Retrieves menu options from the server
          */
@@ -810,7 +832,9 @@ export default class MSD_CORE_HEQ_ResourceDetail extends NavigationMixin(Lightni
                 //Shravan- For the title namein preview
                 // document.getElementById("document-title").textContent = contentVersion.Title;
                 // console.log('document.getElementById("document-title")==>>>', document-title);
-
+                /**
+                 * Change made for issue with manual upload
+                 */
                 this.resourceName = result.contentVersion.Title;
                 this.videoSourcePath = result.contentVersion.MSD_CORE_S3_Source_Path__c;
                 if (result.contentVersion.MSD_CORE_HEQ_Content_Type__c !== 'Video' && result.contentVersion.FileType == 'PDF') {

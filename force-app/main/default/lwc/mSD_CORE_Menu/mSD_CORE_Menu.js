@@ -56,7 +56,8 @@ import MSD_Core_MHEE_Footer_Job_Code from '@salesforce/label/c.MSD_Core_MHEE_Foo
 import MSD_Core_MHEE_welcome_jobe_code from '@salesforce/label/c.MSD_Core_MHEE_welcome_jobe_code';
 import mheedomain from '@salesforce/label/c.MSD_CORE_MHEE_Domain_URL';
 import MSD_Core_MHEE_Publications from '@salesforce/label/c.MSD_Core_MHEE_Publications';
-
+import MSD_Core_MHEE_Congress_Presentations from '@salesforce/label/c.MSD_Core_MHEE_Congress_Presentations';
+import MSD_Core_MHEE_Congress_Presentations_Page_URL from '@salesforce/label/c.MSD_Core_MHEE_Congress_Presentations_Page_URL';
 
 
 export default class MSD_CORE_Menu extends NavigationMixin(LightningElement) {
@@ -122,6 +123,8 @@ export default class MSD_CORE_Menu extends NavigationMixin(LightningElement) {
     MSD_Core_MHEE_Footer_Job_Code = MSD_Core_MHEE_Footer_Job_Code;
     MSD_Core_MHEE_welcome_jobe_code = MSD_Core_MHEE_welcome_jobe_code;
     cross = crossmark;  //For Mobile Screen 
+    MSD_Core_MHEE_Congress_Presentations = MSD_Core_MHEE_Congress_Presentations;
+    MSD_Core_MHEE_Congress_Presentations_Page_URL = MSD_Core_MHEE_Congress_Presentations_Page_URL
 
     connectedCallback() {
         sessionStorage.setItem("SFMC_ID", USER_ID);
@@ -281,6 +284,9 @@ export default class MSD_CORE_Menu extends NavigationMixin(LightningElement) {
             case 'publications':
                 //this.fireDataLayerEvent('top_nav_primary', '', 'home', 'navigation', 'menu', '/menu');
                 window.location.href = this.MSD_CORE_MHEE_Domain_URL + '/publication';
+                break;
+            case 'congressPresentation':
+                window.location.href = this.MSD_CORE_MHEE_Domain_URL + this.MSD_Core_MHEE_Congress_Presentations_Page_URL;
                 break;
             case 'Learn More':
                 this.fireDataLayerEvent('top_nav_primary', '', 'learnmore', 'navigation', 'menu', '/menu');

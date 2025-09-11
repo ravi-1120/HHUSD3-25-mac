@@ -132,6 +132,17 @@ export default class mSD_CORE_HEQ_ParentGenericTiles extends NavigationMixin(Lig
         })
     }
 
+    closeDropdown() {
+    // Reset all lists used in this parent
+    this.gridItems = this.gridItems?.map(item => ({ ...item, showMenu: false })) || [];
+    this.healthEqTop5 = this.healthEqTop5?.map(item => ({ ...item, showMenu: false })) || [];
+    this.soonToExpireItems = this.soonToExpireItems?.map(item => ({ ...item, showMenu: false })) || [];
+    this.businessSummaryTop5 = this.businessSummaryTop5?.map(item => ({ ...item, showMenu: false })) || [];
+    this.slidesTop5 = this.slidesTop5?.map(item => ({ ...item, showMenu: false })) || [];
+    this.niaReportTop5 = this.niaReportTop5?.map(item => ({ ...item, showMenu: false })) || [];
+    this.collectionItems = this.collectionItems?.map(item => ({ ...item, showMenu: false })) || [];
+}
+
     // Homepage widget configuration
     getHomeWidgetConfig() {
         this.showSpinner = true;

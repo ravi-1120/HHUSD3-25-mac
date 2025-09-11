@@ -9,16 +9,15 @@
                     </div>
                     <div class="welcls_popup">Success!</div>
                     <div class="welclsmatr-popup" if:true={isRequestUpdated}>
-                        Your request has been updated.
+                        {MSD_CORE_Your_Request}
                     </div>
                     <div class="welclsmatr-popup" if:false={isRequestUpdated}>
-                        <!-- Your request has been updated. -->
-                        Your request has been submitted.
+                        {MSD_CORE_Request_Submitted}
                     </div>
                     <div class="btnsContainer">
                         <button class="learnmorebtn" data-name="learnmorebtn" onclick={ediAppointmentClick}>Edit request</button>
                         <button class="requestreviewbtn" data-name="requestreviewbtn" onclick={gotodashclick}>
-                        Go to dashboard
+                        {MSD_CORE_Go_To_Dashboard}
                         </button>
                     </div>
                 </div>

@@ -1,13 +1,18 @@
 import { LightningElement, api, wire, track } from 'lwc';
 
-import MSD_CORE_Contract_Popup_Image from '@salesforce/resourceUrl/MSD_CORE_Contract_Popup_Image';
+import MSD_CORE_Contract_Popup_Image from '@salesforce/resourceUrl/MSD_CORE_Contract_Cancel_Popup_Image_Desktop';
 import MFR_CFS_Calenderlogo from '@salesforce/resourceUrl/MFR_CFS_Calenderlogo';
 import MSD_CORE_CFS_Cancel_icon from '@salesforce/resourceUrl/MSD_CORE_CFS_Cancel_icon';
 import MSD_CORE_Contract_Calender_frame from '@salesforce/resourceUrl/MSD_CORE_Contract_Calender_frame';
+import MSD_CORE_Contract_Close_Icon from '@salesforce/resourceUrl/MSD_CORE_Contract_Close_Icon';
+import MSD_CORE_Contract_Request_ReviewPopup_Image_Desktop from '@salesforce/resourceUrl/MSD_CORE_Contract_Request_ReviewPopup_Image_Desktop';
 
 import MSD_CORE_MFR_Contract_Header from '@salesforce/label/c.MSD_CORE_MFR_Contract_Header';
 import MSD_CORE_MFR_Contract_Description from '@salesforce/label/c.MSD_CORE_MFR_Contract_Description';
-import MSD_CORE_Contract_Close_Icon from '@salesforce/resourceUrl/MSD_CORE_Contract_Close_Icon';
+import MSD_CORE_Cancel_Appointment from '@salesforce/label/c.MSD_CORE_Cancel_Appointment';
+import MSD_CORE_Schedule_Appointments from '@salesforce/label/c.MSD_CORE_Schedule_Appointments';
+import MSD_CORE_Request_Canceled from '@salesforce/label/c.MSD_CORE_Request_Canceled';
+import MSE_CORE_Request_Another_Review from '@salesforce/label/c.MSE_CORE_Request_Another_Review';
 
 import updateStatusToClosed from '@salesforce/apex/MSD_CORE_ProductList.updateStatusToClosed';
 import USER_ID from "@salesforce/user/Id";
@@ -32,15 +37,24 @@ export default class MSD_CORE_MFR_CFS_Cancel_Appointments extends LightningEleme
     description = MSD_CORE_MFR_Contract_Description;
     close_icon = MSD_CORE_Contract_Close_Icon;
     right_panel_image = MSD_CORE_Contract_Popup_Image;
+    rr_right_panel_image = MSD_CORE_Contract_Request_ReviewPopup_Image_Desktop;
     calender_icon = MFR_CFS_Calenderlogo;
     cancel_Icon = MSD_CORE_CFS_Cancel_icon;
     calender_frame = MSD_CORE_Contract_Calender_frame;
+    MSD_CORE_Cancel_Appointment = MSD_CORE_Cancel_Appointment;
+    MSD_CORE_Schedule_Appointments = MSD_CORE_Schedule_Appointments;
+    MSD_CORE_Request_Canceled = MSD_CORE_Request_Canceled;
+    MSE_CORE_Request_Another_Review = MSE_CORE_Request_Another_Review;
 
     connectedCallback() {
         this.selectedMeetingList = this.selectedmeetingtetails;
-        console.log('meeting Id :: ' + this.selectedMeetingList.meetingRequestId);
+        this.setImageSource();
+        window.addEventListener('resize', this.setImageSource.bind(this));
     }
 
+    disconnectedCallback() {
+        window.removeEventListener('resize', this.setImageSource.bind(this));
+    }
     cancelClick() {
         this.dispatchEvent(new CustomEvent('closepopup'));
     }
@@ -51,9 +65,7 @@ export default class MSD_CORE_MFR_CFS_Cancel_Appointments extends LightningEleme
         if (this.selectedmeetingtetails && this.selectedmeetingtetails.meetingRequestId) {
             updateStatusToClosed({ meetingRequestId: this.selectedmeetingtetails.meetingRequestId })
                 .then(() => {
-                    // Success handler: Notify the parent to close the popup
-                    // this.dispatchEvent(new CustomEvent('closepopup'));
-                    // this.isRequestAnotherReview = true;
+
                 })
                 .catch(error => {
                     // Error handler: Log the error
@@ -81,7 +93,6 @@ export default class MSD_CORE_MFR_CFS_Cancel_Appointments extends LightningEleme
             this.contactrole = '';
             console.log({ error });
         }
-        // this.fireOnLoadEvent();
     }
 
     handlePopupClose() {
@@ -105,6 +116,16 @@ export default class MSD_CORE_MFR_CFS_Cancel_Appointments extends LightningEleme
         this.isSuccess = false;
     }
 
+    setImageSource = () => {
+        if (window.innerWidth <= 768) {
+            this.right_panel_image = MSD_CORE_Contract_Popup_Image;
+            this.rr_right_panel_image = MSD_CORE_Contract_Popup_Image;
+        } else {
+            this.right_panel_image = MSD_CORE_Contract_Popup_Image;
+            this.rr_right_panel_image = MSD_CORE_Contract_Request_ReviewPopup_Image_Desktop;
+        }
+    }
+    
     fireDataLayerEvent(category, action, label, module, linkedtext, linkedurl, productname) {
         console.log('event triggered');
         this.dispatchEvent(new CustomEvent('datalayereventmodule', {

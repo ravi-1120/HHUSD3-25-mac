@@ -326,6 +326,7 @@ public without sharing class MSD_CORE_HEQ_HeaderController {
             String dynamicQuery = '';
 
             List<String> typeresource = new List<String>{'Static', 'External link', 'Customizable', 'Video', 'Business review summary', 'Artbank', 'Slides', 'NIA Report'};
+            
                 if ((category != null && !category.isEmpty()) || (categoryName != null && !categoryName.isEmpty()) || (categoryvalue != null)) {
                     Map<String, List<String>> fieldValueMap = new Map<String, List<String>>();
 

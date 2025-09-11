@@ -7,7 +7,6 @@ import { NavigationMixin } from 'lightning/navigation';
 import FORM_FACTOR from '@salesforce/client/formFactor';
 //Apex
 import userAuth from '@salesforce/apex/PDS_PortalAuthController.userAuth';
-import validateAutoLoginToken from '@salesforce/apex/PDS_PortalAuthController.validateAutoLoginToken';
 //Static Resources
 import merckLogo from '@salesforce/resourceUrl/PDSMerckLogo';
 import PDSExternalCSS from '@salesforce/resourceUrl/PDSExternalCSS';
@@ -132,34 +131,19 @@ export default class PdsPortalLogin extends NavigationMixin(LightningElement) {
         });
     }
     
-    //    handleAutoLogin() {
-    //     const queryParamPath = window.location.search;
-    //     console.log('queryParamPath ' + queryParamPath);
-    //     if (queryParamPath) {
-    //         const urlParams = new URLSearchParams(queryParamPath);
-    //         console.log('urlParams ' + urlParams);
-    //         if (urlParams && urlParams.get('autoLoginKey') === this.labels.autoLoginKey && urlParams.get('autoLoginValue') === this.labels.autoLoginValue) {
-    //             this.userEmail = this.labels.autoLoginUn;
-    //             this.password = this.labels.autoLoginPs;
-    //             this.handleLogin();
-    //         }
+       handleAutoLogin() {
+        const queryParamPath = window.location.search;
+        console.log('queryParamPath ' + queryParamPath);
+        if (queryParamPath) {
+            const urlParams = new URLSearchParams(queryParamPath);
+            console.log('urlParams ' + urlParams);
+            if (urlParams && urlParams.get('autoLoginKey') === this.labels.autoLoginKey && urlParams.get('autoLoginValue') === this.labels.autoLoginValue) {
+                this.userEmail = this.labels.autoLoginUn;
+                this.password = this.labels.autoLoginPs;
+                this.handleLogin();
+            }
 
-    //     }
-    // }
-    handleAutoLogin(token) {
-        validateAutoLoginToken({ token })
-            .then(result => {
-                console.log('result ' + result);
-                // if (result) {
-                if (result && (result.startsWith('/') || result.startsWith('http'))) {
-                    window.location.href = result;
-                } else {
-                     console.log('else ' + result);
-                }
-            })
-            .catch(error => {
-                console.log('Error during auto-login: ' + JSON.stringify(error));
-            });
+        }
     }
 
 }

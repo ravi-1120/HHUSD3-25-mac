@@ -1,4 +1,6 @@
 import { LightningElement, track, wire } from 'lwc';
+import USER_ID from "@salesforce/user/Id";
+
 import arrowiconimage from '@salesforce/resourceUrl/arrowicon';
 import virusshieldimage from '@salesforce/resourceUrl/virusshield';
 import dnaimage from '@salesforce/resourceUrl/dna';
@@ -7,13 +9,13 @@ import documentimage from '@salesforce/resourceUrl/document';
 import mirarrow from '@salesforce/resourceUrl/MSD_CORE_MIR_arrow';
 import mheedomain from '@salesforce/label/c.MSD_CORE_MHEE_Domain_URL';
 import arrowhovericonimage from '@salesforce/resourceUrl/arrowhovericon';
+import MHEEImages from '@salesforce/resourceUrl/MHEEImages';
 
 import resourceTypes from '@salesforce/label/c.MSD_CORE_MHEE_Resource_Types';
 import diseaseStateDecks from '@salesforce/label/c.MSD_CORE_MHEE_Disease_State_Decks';
 import diseaseDecksDescription from '@salesforce/label/c.MSD_CORE_MHEE_Disease_Decks_Description';
 import pipelineInformation from '@salesforce/label/c.MSD_CORE_MHEE_Pipeline_Information';
 import pipelineDescription from '@salesforce/label/c.MSD_CORE_MHEE_Pipeline_Description';
-
 import mirSearch from '@salesforce/label/c.MSD_CORE_MHEE_MIR_Search';
 import mirSearchDescription from '@salesforce/label/c.MSD_CORE_MHEE_MIR_Search_Description';
 import amcpDossiers from '@salesforce/label/c.MSD_CORE_MHEE_AMCP_Dossiers';
@@ -27,12 +29,12 @@ import MSD_CORE_MHEE_Recently_Added from '@salesforce/label/c.MSD_CORE_MHEE_Rece
 import MHEE_Disease_info from '@salesforce/label/c.MHEE_Disease_info';
 import getAllConfigurations from '@salesforce/apex/MSD_CORE_Dashboard.getAllConfigurations';
 import getdieseaseforRecent from '@salesforce/apex/MSD_CORE_RequestController.getdieseaseforRecent';
-import MHEEImages from '@salesforce/resourceUrl/MHEEImages';
-import USER_ID from "@salesforce/user/Id";
 import getContactRole from '@salesforce/apex/MSD_CORE_ProductList.getContactRole';
 import medicalInformation from '@salesforce/label/c.MSD_CORE_Medical_information_Caps';
 import MheemenuDiseaseinfo from '@salesforce/label/c.MSD_CORE_Disease_information_Caps';
 import MSD_Core_MHEE_Publications from '@salesforce/label/c.MSD_Core_MHEE_Publications';
+import MSD_Core_MHEE_Congress_Presentations from '@salesforce/label/c.MSD_Core_MHEE_Congress_Presentations';
+import MSD_Core_MHEE_Congress_Presentations_Page_URL from '@salesforce/label/c.MSD_Core_MHEE_Congress_Presentations_Page_URL';
 
 export default class ResourceTypes extends LightningElement {
     virusshieldimage = virusshieldimage;
@@ -58,6 +60,8 @@ export default class ResourceTypes extends LightningElement {
     amcpDescription = amcpDescription;
     recentleyAdded = MSD_CORE_MHEE_Recently_Added;
     MSD_Core_MHEE_Publications = MSD_Core_MHEE_Publications;
+    MSD_Core_MHEE_Congress_Presentations = MSD_Core_MHEE_Congress_Presentations;
+    MSD_Core_MHEE_Congress_Presentations_Page_URL = MSD_Core_MHEE_Congress_Presentations_Page_URL
 
     @track configurations = [];
     @track contactrole = '';
@@ -186,6 +190,10 @@ export default class ResourceTypes extends LightningElement {
         } else if (tabname == this.MSD_Core_MHEE_Publications) {
             this.fireDataLayerEvent('link', '', 'publications', 'publications', 'All Resources', '/all-resources');
             window.location.href = this.mheedomain + '/publication';
+        } else if (tabname == this.MSD_Core_MHEE_Congress_Presentations) {
+            this.fireDataLayerEvent('link', '', 'congress presentations', 'congress presentations', 'All Resources', '/all-resources');
+            window.location.href = this.mheedomain + this.MSD_Core_MHEE_Congress_Presentations_Page_URL;
+            
         }
     }
 

@@ -1,15 +1,22 @@
 import { LightningElement, api, wire, track } from 'lwc';
 import { refreshApex } from '@salesforce/apex';
+import USER_ID from "@salesforce/user/Id";
+
 import MSD_CORE_Contract_Mobile_Image from '@salesforce/resourceUrl/MSD_CORE_Contract_Mobile_Image';
-import MSD_CORE_Contract_Popup_Mobile_Image from '@salesforce/resourceUrl/MSD_CORE_Contract_Popup_Mobile_Image';
+import MSD_CORE_Contract_Popup_Mobile_Image from '@salesforce/resourceUrl/MSD_CORE_Contract_Sucess_Popup_Image_Mobile';
 import MSD_CORE_Scheduled_Business_Review from '@salesforce/resourceUrl/MSD_CORE_Scheduled_Business_Review';
-import MSD_CORE_Contract_Popup_Image from '@salesforce/resourceUrl/MSD_CORE_Contract_Popup_Image';
+import MSD_CORE_Contract_Popup_Image from '@salesforce/resourceUrl/MSD_CORE_Contract_Sucess_Popup_Image_Desktop';
 import MSD_CORE_Contract_Close_Icon from '@salesforce/resourceUrl/MSD_CORE_Contract_Close_Icon';
 import MSD_CORE_Contracr_Success_Icon from '@salesforce/resourceUrl/MSD_CORE_Contracr_Success_Icon';
+
+import mfrdomainurl from '@salesforce/label/c.MSD_CORE_Domain_URL';
+import MSD_CORE_Your_Request from '@salesforce/label/c.MSD_CORE_Your_Request';
+import MSD_CORE_Request_Submitted from '@salesforce/label/c.MSD_CORE_Request_Submitted';
+import MSD_CORE_Go_To_Dashboard from '@salesforce/label/c.MSD_CORE_Go_To_Dashboard';
+
 import getMeetingData from '@salesforce/apex/MSD_CORE_ProductList.getMeetingRequestData';
 import getScheduledMeetingData from '@salesforce/apex/MSD_CORE_ProductList.getMeetingRequestDataScheduled';
-import mfrdomainurl from '@salesforce/label/c.MSD_CORE_Domain_URL';
-import USER_ID from "@salesforce/user/Id";
+import getMeetingById from '@salesforce/apex/MSD_CORE_ProductList.getMeetingById';
 import getContactRole from '@salesforce/apex/MSD_CORE_ProductList.getContactRole';
 
 export default class MSD_CORE_MFR_CFS_SuccessPopup extends LightningElement {
@@ -41,9 +48,11 @@ export default class MSD_CORE_MFR_CFS_SuccessPopup extends LightningElement {
   close_icon = MSD_CORE_Contract_Close_Icon;
   MSD_CORE_Contracr_Success_Icon = MSD_CORE_Contracr_Success_Icon;
   domainurl = mfrdomainurl;
+  MSD_CORE_Your_Request = MSD_CORE_Your_Request;
+  MSD_CORE_Request_Submitted = MSD_CORE_Request_Submitted;
+  MSD_CORE_Go_To_Dashboard = MSD_CORE_Go_To_Dashboard;
 
   connectedCallback() {
-
     this.setImageSource();
     window.addEventListener('resize', this.setImageSource.bind(this));
   }
@@ -80,7 +89,6 @@ export default class MSD_CORE_MFR_CFS_SuccessPopup extends LightningElement {
       this.contactrole = '';
       console.log({ error });
     }
-    // this.fireOnLoadEvent();
   }
 
   @wire(getMeetingData)

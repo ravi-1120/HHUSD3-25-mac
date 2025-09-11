@@ -19,10 +19,10 @@ public with sharing class PDS_AddProductsController {
     public static List<PDS_Product__c> fetchActiveProducts(Id relatedId, string donationType) {
         if(donationType == 'Excess Product Donation'){
             return [SELECT Id, PDS_Is_Active__c, Name, PDS_Description__c, PDS_Product_Number__c, PDS_Actual_Product_Cost__c, PDS_Product_Type__c, PDS_Actual_Unit_Sale_Price__c, PDS_Product_Size__c, PDS_SAP_Code__c, PDS_NDC_Number__c 
-                    FROM PDS_Product__c WHERE PDS_Is_Active__c = true];
+                    FROM PDS_Product__c WHERE PDS_Is_Active__c = true ORDER BY Name];
         }else{
             return [SELECT Id, PDS_Is_Active__c, Name, PDS_Description__c, PDS_Product_Number__c, PDS_Actual_Product_Cost__c, PDS_Product_Type__c, PDS_Actual_Unit_Sale_Price__c, PDS_Product_Size__c, PDS_SAP_Code__c, PDS_NDC_Number__c 
-                    FROM PDS_Product__c WHERE PDS_Is_Active__c = true AND Id NOT IN (SELECT PDS_Product__c FROM PDS_Related_Product__c WHERE PDS_Proposal__c = :relatedId)];
+                    FROM PDS_Product__c WHERE PDS_Is_Active__c = true AND Id NOT IN (SELECT PDS_Product__c FROM PDS_Related_Product__c WHERE PDS_Proposal__c = :relatedId) ORDER BY Name];
         }
         /*List<ProductWrapper> activeProducts = new List<ProductWrapper>();
         

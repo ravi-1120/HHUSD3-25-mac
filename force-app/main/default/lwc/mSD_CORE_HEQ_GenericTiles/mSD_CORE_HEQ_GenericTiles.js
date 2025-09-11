@@ -59,6 +59,7 @@ export default class mSD_CORE_HEQ_GenericTiles extends NavigationMixin(Lightning
     @api iscollection;
     @api category;
     @api item;
+    @api index;
     @api gridType;
     @api menuOptions;
     @api genericview;
@@ -96,6 +97,7 @@ export default class mSD_CORE_HEQ_GenericTiles extends NavigationMixin(Lightning
     @track selectedCustomerName;
     @track popupMessage = '';
     @track imageSpinner = true;
+    @track isClosePopup = true;
 
     label = {
         NewItem,
@@ -118,8 +120,6 @@ export default class mSD_CORE_HEQ_GenericTiles extends NavigationMixin(Lightning
         deleteConfirmation,
         deleteCustomizated
     }
-
-
 
     connectedCallback() {
         //this.showmenutrack = item.showMenu;
@@ -175,8 +175,14 @@ export default class mSD_CORE_HEQ_GenericTiles extends NavigationMixin(Lightning
      */
 
     closePopup() {
-        this.showPopup = false;
-        this.popupMessage = '';
+        if(this.isClosePopup){
+            this.showPopup = false;
+            this.popupMessage = '';
+            this.showuser = true;
+        }else{
+            this.showPopup = false;
+            this.popupMessage = '';
+        }
     }
     /**
      * Fetches menu options from the server and updates component state
@@ -348,14 +354,64 @@ export default class mSD_CORE_HEQ_GenericTiles extends NavigationMixin(Lightning
      * @param {Event} event - The event object containing item details
      */
 
-    handleShowMenu(event) {
-        this.assignMenuOption();
-        const itemId = event.currentTarget.dataset.id;
-        const showMenuEvent = new CustomEvent('showmenu', {
-            detail: { itemId, gridType: this.gridType }
-        });
-        this.dispatchEvent(showMenuEvent);
+    // handleShowMenu(event) {
+    //     event.stopPropagation(); 
+        
+    //     this.assignMenuOption();
+    //     const itemId = event.currentTarget.dataset.id;
+        
+    //     this.dispatchEvent(new CustomEvent('globalcloseallmenus', { bubbles: true, composed: true }));
+
+    //     const showMenuEvent = new CustomEvent('showmenu', {
+    //         composed: true,
+    //         detail: { itemId, gridType: this.gridType, category: this.category }
+    //     });
+    //     this.dispatchEvent(showMenuEvent);
+
+    //     window.addEventListener("click", this.handleOutsideClick);
+    // }
+
+    @track openMenuId = null;
+
+handleShowMenu(event) {
+    event.stopPropagation(); 
+    this.assignMenuOption();
+    const itemId = event.currentTarget.dataset.id;
+
+    // If same 3 dots clicked → close menu
+    if (this.openMenuId === itemId) {
+        this.dispatchEvent(new CustomEvent('closedropdown', { composed: true }));
+        this.openMenuId = null;
+        window.removeEventListener("click", this.handleOutsideClick);
+        return;
     }
+
+    // Close all others first
+    this.dispatchEvent(new CustomEvent('globalcloseallmenus', { bubbles: true, composed: true }));
+
+    // Open this menu
+    this.openMenuId = itemId;
+    this.dispatchEvent(new CustomEvent('showmenu', {
+        composed: true,
+        detail: { itemId, gridType: this.gridType, category: this.category }
+    }));
+
+    // Add outside click listener
+    window.addEventListener("click", this.handleOutsideClick);
+}
+
+    handleOutsideClick = (event) => {
+    if (!event.target.closest(".menu-content") &&
+        !event.target.closest(".threetileDotsCls") &&
+        !event.target.closest(".dropdownicon")) {
+        
+        // Tell parent to close dropdown
+        this.dispatchEvent(new CustomEvent('closedropdown', { composed: true }));
+        this.openMenuId = null;
+        // Remove listener
+        window.removeEventListener("click", this.handleOutsideClick);
+    }
+};
 
     /**
      * Handles resource download functionality
@@ -565,30 +621,49 @@ export default class mSD_CORE_HEQ_GenericTiles extends NavigationMixin(Lightning
             self: user.self
         }));
 
-        //console.log('userInfoMapList>>>', JSON.stringify(userInfoMapList));
-        sendEmailNotification({
-            userInfoMapList: arr,
-            orderNum: this.item.id,
-            resourceName: this.item.boldText,
-            resourceID: this.item.code,
-            username: this.fullName,
-            recordID: this.item.id,
-            userId: this.userId,
-            externallink: this.externalLinkURLValue,
-            videoLink: this.item.heading
-        }).then((result) => {
-            console.log('result of sendEmailNotification>>', result);
-            // this.showPopup = true;
-            this.showPopupWithMessage('Successfully sent.');
-            console.log('successpopup', this.showPopup);
-            this.showSpinner = false;
-        }).catch(error => {
-            console.log('Error in sendEmailNotification: ' + JSON.stringify(error));
-            this.showSpinner = false;
-        });
+        if (arr && arr.length > 0) {
+            sendEmailNotification({
+                userInfoMapList: arr,
+                orderNum: this.item.id,
+                resourceName: this.item.boldText,
+                resourceID: this.item.code,
+                username: this.fullName,
+                recordID: this.item.id,
+                userId: this.userId,
+                externallink: this.externalLinkURLValue,
+                videoLink: this.item.heading
+            }).then((result) => {
+                console.log('result of sendEmailNotification>>', result);
+                if (result.includes("Please update the email address")) {
+                    // If it's the specific error, display a popup with the full message.
+                    this.isClosePopup = true;
+                    this.showPopupWithMessage(result); // result now contains the full error message
+                } else {
+                    // Otherwise, it was a success message from Apex.
+                    this.isClosePopup = false;
+                    this.showPopupWithMessage('Successfully sent.');
+                }
+                //this.isClosePopup = false;
+                //this.showPopupWithMessage('Successfully sent.');
+                console.log('successpopup', this.showPopup);
+                this.showSpinner = false;
+            }).catch(error => {
+                console.log('Error in sendEmailNotification: ' + JSON.stringify(error));
+                this.showSpinner = false;
+            });
 
-        this.showuser = false;
+            this.showuser = false;
+        } else {
+            // Handle case when no user selected
+            this.isClosePopup = true;
+            this.showPopupWithMessage('No customer selected. Please select a customer to continue.');
+            this.showuser = false;
+            console.log('Popup should show, value of showPopup:', this.showPopup);
+            console.log('No User Selected');
+            this.showSpinner = false;
+        }
     }
+    
     /**
          * Retrieves the external link URL from the event and opens it.
          */

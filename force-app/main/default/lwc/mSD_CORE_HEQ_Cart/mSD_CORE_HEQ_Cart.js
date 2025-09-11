@@ -20,6 +20,7 @@ import errorMsg1 from '@salesforce/label/c.MSD_CORE_HEQ_Cart_error_msg1';
 import errorMsg2 from '@salesforce/label/c.MSD_CORE_HEQ_Cart_error_msg2';
 import printfilemisstext from '@salesforce/label/c.MSD_CORE_HEQ_PrintFileText';
 import errormissingfileheader from '@salesforce/label/c.MSD_CORE_HEQ_MissingFileErrorHeader';
+import maxPrintQuantityLabel from '@salesforce/label/c.MSD_CORE_HEQ_MAX_RESOURCE_ADD_TO_CART_QUANTITY';
 
 import formfactor from '@salesforce/client/formFactor';
 
@@ -47,10 +48,11 @@ export default class MSD_CORE_HEQ_Cart extends NavigationMixin(LightningElement)
     @track formfactorvalMob;
     @track popupMessage = '';
     @track confirmationId;
-
     @track showErrorPopup = false;
     @track errorMessage = '';
     @track isprintbtndisable = false;
+
+    maxPrintQuantity;
 
     label = {
         Close,
@@ -65,6 +67,7 @@ export default class MSD_CORE_HEQ_Cart extends NavigationMixin(LightningElement)
         this.getCartRecords();
         this.updateCartCountEvent();
         this.formfactorvalMob = formfactor == "Small" ? true : false;
+        this.maxPrintQuantity = parseInt(maxPrintQuantityLabel, 10);
     }
 
     handleKeystroke(event) {
@@ -73,6 +76,10 @@ export default class MSD_CORE_HEQ_Cart extends NavigationMixin(LightningElement)
             this.template.querySelector(`[data-id="${eleId}"]`).click();
         }
     }
+
+    get maxQntyValue() {
+        return `Max Quantity: ${this.maxPrintQuantity}`;
+    }  
 
     handleKeystrokes(event) {
         var eleId = event.currentTarget.dataset.keyid;
@@ -267,8 +274,8 @@ export default class MSD_CORE_HEQ_Cart extends NavigationMixin(LightningElement)
 
         if (isNaN(newQuantity) || newQuantity < 1) {
             newQuantity = 1;
-        } else if (newQuantity > 100) {
-            newQuantity = 100;
+        } else if (newQuantity > this.maxPrintQuantity) {
+            newQuantity = this.maxPrintQuantity;
         }
 
         event.target.value = newQuantity
@@ -282,7 +289,7 @@ export default class MSD_CORE_HEQ_Cart extends NavigationMixin(LightningElement)
         const resourceId = event.currentTarget.dataset.id;
         let currentQuantity = this.getQuantityByResourceId(resourceId);
         console.log('currentQuantity1234---->' + JSON.stringify(currentQuantity));
-        let newQuantity = Math.min(currentQuantity + 1, 100);
+        let newQuantity = Math.min(currentQuantity + 1, this.maxPrintQuantity);
         console.log('newQuantity1234---->' + JSON.stringify(newQuantity));
         
 

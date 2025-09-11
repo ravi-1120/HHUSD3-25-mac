@@ -22,7 +22,7 @@
                 </div>
                 <div class="resource-container"> <template for:each={collectionItems} for:item="item">
                         <c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles key={item.id} item={item} grid-type="grid1"
-                            menu-options={item.menuOptions} category="Collection-resource" onshowmenu={handleShowMenu}
+                            menu-options={item.menuOptions} category="Collection-resource" onshowmenu={handleShowMenu} onclosedropdown={closeDropdown} onglobalcloseallmenus={closeDropdown}
                             onmenuclick={handleMenuClick}>
                         </c-m-s-d_-c-o-r-e_-h-e-q_-generic-tiles>
                     </template>

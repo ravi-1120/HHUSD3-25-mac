@@ -351,6 +351,7 @@ export default class MSD_CORE_HEQ_ViewCollection extends NavigationMixin(Lightni
     }
 
     handleShowMenu(event) {
+        event.stopPropagation();
         const { itemId, gridType, category } = event.detail;
         let itemUpdate;
         if (gridType === 'grid1') itemUpdate = this.collectionItems;
@@ -361,10 +362,18 @@ export default class MSD_CORE_HEQ_ViewCollection extends NavigationMixin(Lightni
             }
             return { ...item, showMenu: false };
         });
+        
 
         if (gridType === 'grid1') {
             this.collectionItems = itemUpdate;
         }
+
+        // Manage outside click listener
+            // if (this.collectionItems.some(item => item.showMenu)) {
+            //     window.addEventListener("click", this.handleOutsideClick);
+            // } else {
+            //     window.removeEventListener("click", this.handleOutsideClick);
+            // }
     }
 
     handleMenuClick(event) {
@@ -387,8 +396,37 @@ export default class MSD_CORE_HEQ_ViewCollection extends NavigationMixin(Lightni
                 console.log(`Add item ${itemId} to collection`);
                 break;
         }
-        this.handleShowMenu({ detail: { itemId, gridType: event.detail.gridType } });
+        //this.handleShowMenu({ detail: { itemId, gridType: event.detail.gridType } });
+        this.collectionItems = this.collectionItems.map(item => ({
+        ...item,
+        showMenu: false
+    }));
+
+    // window.removeEventListener("click", this.handleOutsideClick);
+        
     }
+
+//     handleOutsideClick = (event) => {
+//     if (!event.target.closest(".menu-content") &&
+//         !event.target.closest(".threetileDotsCls") &&
+//         !event.target.closest(".dropdownicon")) {
+
+//         // close all menus
+//         this.collectionItems = this.collectionItems.map(item => ({
+//             ...item,
+//             showMenu: false
+//         }));
+
+//         window.removeEventListener("click", this.handleOutsideClick);
+//     }
+// };
+
+    closeDropdown() {
+    this.collectionItems = this.collectionItems.map(item => ({
+        ...item,
+        showMenu: false
+    }));
+}
 
     fetchResource() {
         this.showSpinner = true;

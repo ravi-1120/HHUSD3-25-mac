@@ -14,7 +14,7 @@ export default class Sample extends LightningElement {
     @api productName;
     @api applyFilter = false;
     @api recordId;
-    
+
     @track prodname;
     @track scrlcls = 'scrolling_cls scrolling_cls2';
     @track indiscrlcls = 'scrolling_cls';

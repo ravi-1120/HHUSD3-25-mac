@@ -87,8 +87,8 @@ export default class MSD_CORE_HEQ_VerticalLayout extends NavigationMixin(Lightni
                 // this.getTherapeuticAreaContent(this.selectedTherapeuticArea);
                 // this.getTopicContent(this.selectedTopic);
                 this.getCardsData();
-            })
-    }
+            });
+    } 
 
      get isHEQCustomerProfile() {
         return this.profileName == customerProfileName;
@@ -578,26 +578,35 @@ export default class MSD_CORE_HEQ_VerticalLayout extends NavigationMixin(Lightni
 
     // Handle Show Menu
     handleShowMenu(event) {
-        const { itemId, gridType, category } = event.detail;
+        const { itemId, gridType, category} = event.detail;
+        console.log('PARENT received → itemId:', itemId, ' gridType:', gridType, ' category:', category);
+
         this.therapeuticCards = this.therapeuticCards.map((item, idx) => {
-            if (item.id === itemId) {
+            if (item.id === itemId && category === this.selectedTherapeuticArea) {
                 return { ...item, showMenu: !item.showMenu };
             }
             return { ...item, showMenu: false };
         });
         this.topicCards = this.topicCards.map((item, idx) => {
-            if (item.id === itemId) {
+            if (item.id === itemId && category === this.selectedTopic) {
                 return { ...item, showMenu: !item.showMenu };
             }
             return { ...item, showMenu: false };
         });
         this.tumorCards = this.tumorCards.map((item, idx) => {
-            if (item.id === itemId) {
+            if (item.id === itemId && category === this.selectedTumorType) {
                 return { ...item, showMenu: !item.showMenu };
             }
             return { ...item, showMenu: false };
         });
+
     }
+
+    closeDropdown() {
+    this.therapeuticCards = this.therapeuticCards.map(item => ({ ...item, showMenu: false }));
+    this.topicCards = this.topicCards.map(item => ({ ...item, showMenu: false }));
+    this.tumorCards = this.tumorCards.map(item => ({ ...item, showMenu: false }));
+}
 
     // Handle Therapeutic area change
     handleTherapeuticAreaChange(event) {

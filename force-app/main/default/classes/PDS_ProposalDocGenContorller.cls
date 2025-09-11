@@ -72,7 +72,7 @@ public with sharing class PDS_ProposalDocGenContorller {
                 }
             }
             
-            PDS_DocGenController.deleteExistingDocs(proposal.recordId, proposal.docType);
+            PDS_ProposalDocGenContorller.deleteExistingDocs(proposal.recordId, proposal.docType);
             if (!contentVersionsToInsert.isEmpty()) {
                 insert contentVersionsToInsert;
             }

@@ -1,20 +1,20 @@
-// /**
-// * @File Name : PDS_DonationReportController.cls
-// * @Description :
-// * @Author :
-// * @Last Modified By :
-// * @Last Modified On : July 1, 2025
-// * @Modification Log :
-// *==============================================================================
-// * Ver | Date | Author | Modification
-// *==============================================================================
-// * 1.0 | July 1, 2025 |   | Initial Version
-// **/
+/**
+* @File Name : PDS_DonationReportController.cls
+* @Description :
+* @Author :
+* @Last Modified By :
+* @Last Modified On : July 1, 2025
+* @Modification Log :
+*==============================================================================
+* Ver | Date | Author | Modification
+*==============================================================================
+* 1.0 | July 1, 2025 |   | Initial Version
+**/
 public class PDS_DonationReportController implements Schedulable {
-    public void execute(SchedulableContext sc) {
-        generateAndSendReports();
-    }
-
+   public void execute(SchedulableContext sc) {
+       generateAndSendReports();
+   }
+//public class PDS_DonationReportController{
     public static void generateAndSendReports() {
         Date today = Date.today();
 
@@ -22,6 +22,7 @@ public class PDS_DonationReportController implements Schedulable {
         Date thisMonthStart = today.toStartOfMonth();
         // Date nextMonthStart = today.toStartOfMonth().addMonths(1);
         Date lastMonthStart = thisMonthStart.addMonths(-1);
+        System.debug('lastMonthStart'+lastMonthStart);
 
         // For email subject/label
         // DateTime dt = DateTime.newInstance(thisMonthStart.year(), thisMonthStart.month(), 1);
@@ -74,16 +75,58 @@ public class PDS_DonationReportController implements Schedulable {
         //     ' FROM PDS_Product_Line_Item__c WHERE PDS_Donation_Request__r.RecordType.DeveloperName = \'EDP\'' +
         //     ' AND PDS_Donation_Request__r.CreatedDate >= :thisMonthStart' +
         //     ' AND PDS_Donation_Request__r.CreatedDate < :nextMonthStart';
-        // Dynamic SOQL for both types - filter by CreatedDate for previous month
-        String mdpmmopQuery = 'SELECT ' + String.join(new List<String>(mdpmmopFields), ', ') +
-            ' FROM PDS_Product_Line_Item__c WHERE PDS_Donation_Request__r.RecordType.DeveloperName IN (\'MDP\',\'MMOP\')' +
-            ' AND PDS_Donation_Request__r.CreatedDate >= :lastMonthStart' +
-            ' AND PDS_Donation_Request__r.CreatedDate < :thisMonthStart';
 
-        String edpQuery = 'SELECT ' + String.join(new List<String>(edpFields), ', ') +
-            ' FROM PDS_Product_Line_Item__c WHERE PDS_Donation_Request__r.RecordType.DeveloperName = \'EDP\'' +
-            ' AND PDS_Donation_Request__r.CreatedDate >= :lastMonthStart' +
-            ' AND PDS_Donation_Request__r.CreatedDate < :thisMonthStart';
+        // Dynamic SOQL for both types - filter by CreatedDate for previous month
+        // String mdpmmopQuery = 'SELECT ' + String.join(new List<String>(mdpmmopFields), ', ') +
+        //     ' FROM PDS_Product_Line_Item__c WHERE PDS_Donation_Request__r.RecordType.DeveloperName IN (\'MDP\',\'MMOP\')' +
+        //     // ' AND PDS_Donation_Request__r.CreatedDate >= :lastMonthStart' +
+        //     // ' AND PDS_Donation_Request__r.CreatedDate < :thisMonthStart';
+        //     ' AND PDS_Ship_Date__c >= :lastMonthStart' +
+        //     ' AND PDS_Ship_Date__c < :thisMonthStart';            
+
+        // String edpQuery = 'SELECT ' + String.join(new List<String>(edpFields), ', ') +
+        //     ' FROM PDS_Product_Line_Item__c WHERE PDS_Donation_Request__r.RecordType.DeveloperName = \'EDP\'' +
+        //     ' AND PDS_Donation_Request__r.CreatedDate >= :lastMonthStart' +
+        //     ' AND PDS_Donation_Request__r.CreatedDate < :thisMonthStart';
+
+
+        // MDP/MMOP Query
+        String mdpmmopQuery = 
+            'SELECT ' + String.join(new List<String>(mdpmmopFields), ', ') +
+            ' FROM PDS_Product_Line_Item__c' +
+            ' WHERE PDS_Donation_Request__r.RecordType.DeveloperName IN (\'MDP\', \'MMOP\')' +
+            ' AND LastModifiedDate >= :lastMonthStart' +
+            ' AND LastModifiedDate < :thisMonthStart' +
+            ' AND PDS_Shipping_Status__c IN (\'Delivered\', \'Shipped\')';
+
+        // EDP Query
+        String edpQuery = 
+            'SELECT ' + String.join(new List<String>(edpFields), ', ') +
+            ' FROM PDS_Product_Line_Item__c' +
+            ' WHERE PDS_Donation_Request__r.RecordType.DeveloperName = \'EDP\'' +  
+            ' AND PDS_Donation_Request__r.LastModifiedDate >= :lastMonthStart' +
+            ' AND PDS_Donation_Request__r.LastModifiedDate < :thisMonthStart' +
+            ' AND PDS_Donation_Request__r.PDS_Donation_Request_Status__c = \'Approved\'';
+
+
+    //  // MDP/MMOP Query
+    //     String mdpmmopQuery = 
+    //         'SELECT ' + String.join(new List<String>(mdpmmopFields), ', ') +
+    //         ' FROM PDS_Product_Line_Item__c' +
+    //         ' WHERE PDS_Donation_Request__r.RecordType.DeveloperName IN (\'MDP\', \'MMOP\')' +
+    //         ' AND LastModifiedDate >= :thisMonthStart' +
+    //         ' AND LastModifiedDate < :nextMonthStart' +
+    //         ' AND PDS_Shipping_Status__c IN (\'Delivered\', \'Shipped\')';
+
+    //     // EDP Query
+    //     String edpQuery = 
+    //         'SELECT ' + String.join(new List<String>(edpFields), ', ') +
+    //         ' FROM PDS_Product_Line_Item__c' +
+    //         ' WHERE PDS_Donation_Request__r.RecordType.DeveloperName = \'EDP\'' +
+    //         ' AND PDS_Donation_Request__r.LastModifiedDate >= :thisMonthStart' +
+    //         ' AND PDS_Donation_Request__r.LastModifiedDate < :nextMonthStart' +
+    //         ' AND PDS_Donation_Request__r.PDS_Donation_Request_Status__c = \'Approved\'';
+
 
         List<PDS_Product_Line_Item__c> mdpmmopItems = Database.query(mdpmmopQuery);
         List<PDS_Product_Line_Item__c> edpItems = Database.query(edpQuery);
@@ -93,16 +136,21 @@ public class PDS_DonationReportController implements Schedulable {
         Map<String, List<PDS_Product_Line_Item__c>> regionToEDP = new Map<String, List<PDS_Product_Line_Item__c>>();
 
         for (PDS_Product_Line_Item__c item : mdpmmopItems) {
+            System.debug('mdpmmopitem' +item);
             if (item.PDS_Donation_Request__r == null) continue;
             String region = countryToRegion.get(item.PDS_Country__c);
+            System.debug('mdpmmopRegion' +region);
             if (String.isBlank(region)) continue;
             if (!regionToMDPMMOP.containsKey(region)) regionToMDPMMOP.put(region, new List<PDS_Product_Line_Item__c>());
             regionToMDPMMOP.get(region).add(item);
         }
 
         for (PDS_Product_Line_Item__c item : edpItems) {
+            System.debug('edpItem' +item);
             if (item.PDS_Donation_Request__r == null) continue;
-            String region = item.PDS_Donation_Request__r.PDS_Region__c;
+            // String region = item.PDS_Donation_Request__r.PDS_Region__c;
+            String region = countryToRegion.get(item.PDS_Donation_Request__r.PDS_Country__c);
+            System.debug('edpRegion' +region);
             if (String.isBlank(region)) continue;
             if (!regionToEDP.containsKey(region)) regionToEDP.put(region, new List<PDS_Product_Line_Item__c>());
             regionToEDP.get(region).add(item);
@@ -136,7 +184,6 @@ public class PDS_DonationReportController implements Schedulable {
             String managerName = regionToManagerName.get(region);
             if (String.isBlank(recipientEmail) || String.isBlank(managerName)) continue;
             // if (String.isBlank(recipientEmail)) continue;
-
             // String managerName = regionToManagerName.containsKey(region) ? regionToManagerName.get(region) : 'Team';
             Boolean hasMDPMMOP = regionToMDPMMOP.containsKey(region) && !regionToMDPMMOP.get(region).isEmpty();
             Boolean hasEDP = regionToEDP.containsKey(region) && !regionToEDP.get(region).isEmpty();
@@ -200,28 +247,27 @@ public class PDS_DonationReportController implements Schedulable {
         for (Messaging.SingleEmailMessage email : allEmails) {
             System.debug('Email to: ' + String.join(email.getToAddresses(), ', '));
         }
-        // Send all emails in bulk
+        // Send all emails
         if (!allEmails.isEmpty()) {
             Messaging.sendEmail(allEmails);
         }
 
     }
 
-    // Helper: Send email for reports and no-data emails
+    // Send email for reports and no-data emails
     private static void sendDonationEmail(EmailContext ctx, List<Messaging.SingleEmailMessage> allEmails, Boolean noData) {
         Messaging.SingleEmailMessage msg = new Messaging.SingleEmailMessage();
         msg.setToAddresses(new List<String>{ctx.recipientEmail});
         msg.setSubject(ctx.subject);
 
         String emailBody = getEmailBody(ctx.templateKey, ctx.templateMap, ctx.region, ctx.managerName);
-        // if (noData) {
-        //     emailBody += '<br><br><em>No donations were recorded for this region this month.</em>';
-        // }
         msg.setHtmlBody(emailBody);
 
         if (!noData && !String.isBlank(ctx.xlsContent) && !String.isBlank(ctx.fileNamePrefix)) {
             Messaging.EmailFileAttachment file = new Messaging.EmailFileAttachment();
-            file.setFileName(ctx.fileNamePrefix + Date.today().format() + '.xls');
+            // file.setFileName(ctx.fileNamePrefix + Date.today().format() + '.xls');
+            Date todayDate = Date.today();
+            file.setFileName(ctx.fileNamePrefix + todayDate.format().replace('/', '-') + '.xls');
             file.setBody(Blob.valueOf(ctx.xlsContent));
             msg.setFileAttachments(new List<Messaging.EmailFileAttachment>{file});
         }
@@ -232,8 +278,7 @@ public class PDS_DonationReportController implements Schedulable {
 
         allEmails.add(msg);
     }
-
-    // Load email templates into map
+    //get email templates
     private static Map<String, String> getEmailTemplates() {
         Map<String, String> templateMap = new Map<String, String>();
         List<EmailTemplate> templates = [
@@ -249,7 +294,7 @@ public class PDS_DonationReportController implements Schedulable {
     }
 
     // Build XLS file content as HTML table string
-    private static String buildXLSContentFromMetadata(List<PDS_Product_Line_Item__c> items, String recordType, List<MEDs_Reports_Field_Set__mdt> allFieldDefs) {
+    public static String buildXLSContentFromMetadata(List<PDS_Product_Line_Item__c> items, String recordType, List<MEDs_Reports_Field_Set__mdt> allFieldDefs) {
         List<MEDs_Reports_Field_Set__mdt> fieldDefs = new List<MEDs_Reports_Field_Set__mdt>();
         for (MEDs_Reports_Field_Set__mdt def : allFieldDefs) {
             for (String rt : def.Record_Type__c.split(',')) {
@@ -284,7 +329,7 @@ public class PDS_DonationReportController implements Schedulable {
     }
 
     // Dynamic field getter
-    private static Object getFieldValue(SObject item, String fieldPath) {
+    public static Object getFieldValue(SObject item, String fieldPath) {
         try {
             List<String> parts = fieldPath.split('\\.');
             SObject current = item;
@@ -301,30 +346,7 @@ public class PDS_DonationReportController implements Schedulable {
         }
     }
 
-
-    // Format value depending on field type
-    // private static String formatValue(Object value, String fieldName) {
-    //     if (value == null) return '';
-    //     if (fieldName.endsWith('Quantity_Shipped__c') || fieldName.contains('Quantity__c')) {
-    //         try {
-    //             Decimal qty = (Decimal)value;
-    //             return qty.setScale(0).format();
-    //         } catch (Exception e) {
-    //             return String.valueOf(value);
-    //         }
-    //     } else if (fieldName.contains('Date')) {
-    //         try {
-    //             Date d = (Date)value;
-    //             return d != null ? d.format() : '';
-    //         } catch (Exception e) {
-    //             return String.valueOf(value);
-    //         }
-    //     } else {
-    //         return String.valueOf(value);
-    //     }
-    // }
-
-    private static String formatValue(Object value, String fieldName) {
+    public static String formatValue(Object value, String fieldName) {
         if (value == null) return '';
 
         if (fieldName.endsWith('Quantity_Shipped__c') || fieldName.contains('Quantity__c')) {

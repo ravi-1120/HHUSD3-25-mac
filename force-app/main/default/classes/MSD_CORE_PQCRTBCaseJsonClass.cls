@@ -711,9 +711,11 @@ public class MSD_CORE_PQCRTBCaseJsonClass {
                               c.MSD_CORE_External_Response_value__c =ca.x12caseInfo.external_response_required;
                          }
                         
-                                       
+
+
                     updateCase.add(c);
                 }
+
             }
             if(updateCase.size() > 0)
             {

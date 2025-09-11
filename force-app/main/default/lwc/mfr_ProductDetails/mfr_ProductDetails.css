@@ -37,11 +37,11 @@
 }
 
 .nocardpad {
-  /* padding: 0px !important; */
-  padding-left: 9px !important;
+  padding: 0px !important;
+  /* padding-left: 9px !important;
   padding-top: 0px !important;
   padding-bottom: 0px !important;
-  padding-right: 10px !important;
+  padding-right: 10px !important; */
 }
 
 .shdnopad {

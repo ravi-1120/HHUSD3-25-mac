@@ -6,9 +6,21 @@
         </lightning-icon>
         <span>{labels.back}</span>
       </a>
-      <h2 class="dr-form_heading">{labels.mmop} {donationType} <span><a href="javascript:void(0);" onclick={downloadXls}>Export to Excel</a></span></h2>
+      <h2 class="dr-form_heading">{labels.mmop} {donationType}</h2>
       <template if:false={requestPage}>
-        <h2 class="dr-form_heading-two">{labels.generateForm}</h2>
+        <div class="generate-cls">
+          <h2 class="dr-form_heading-two">{labels.generateForm}</h2>
+          <template if:true={isExcessProduct}>
+          <h2 onclick={downloadXls} class="proposal-details">
+          Export Proposal Details
+          </h2>
+          </template>
+          <template if:true={editExcessType}>
+          <h2 onclick={downloadXls} class="proposal-details">
+          Export Proposal Details
+          </h2>
+          </template>
+        </div>
         <div class="dr-form">
           <div class="slds-form-element__control">
             <div class={getContainerClass}>

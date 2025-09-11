@@ -187,11 +187,9 @@ export default class mfr_productDetails extends NavigationMixin(LightningElement
         if (data != null) {
             try {
                 this.totalCount = data.catalogcount;
-                if (this.totalCount <= this.pageSize) {
-                    this.showPagination = false;
-                } else {
-                    this.showPagination = true;
-                }
+                this.showPagination = this.totalCount > this.pageSize;
+
+                // Map catalog records
                 this.catalog = data.cataloglst.map(row => ({
                     ...row,
                     isComingSoon: row.MSD_CORE_Content_Type__c === 'Coming Soon',
@@ -203,11 +201,28 @@ export default class mfr_productDetails extends NavigationMixin(LightningElement
                     isNoLeaveBehind: row.MSD_CORE_Leave_Behind__c === 'No Leave Behind',
                     isExpirationDateIn10Days: this.checkExpirationDateisIn10Days(row.MSD_CORE_Expiration_Date__c),
                     showFormattedDate: this.getFormattedDate(row.MSD_CORE_Expiration_Date__c),
-                    cardBgColorCss: row.MSD_CORE_Content_Type__c === 'Coming Soon' ? 'slds-grid slds-wrap slds-p-horizontal_large bg_cls bgwhite' : (row.MSD_CORE_Delivery_Framework__c === 'View Immediately' ? 'slds-grid slds-wrap slds-p-horizontal_large bg_cls bgwhite' : 'slds-grid slds-wrap slds-p-horizontal_large bg_cls bggray'),
-                    lcardBgColorCss: row.MSD_CORE_Content_Type__c === 'Coming Soon' ? 'slds-card bgwhite' : (row.MSD_CORE_Delivery_Framework__c === 'View Immediately' ? 'slds-card bgwhite' : 'slds-card bggray'),
-                    isHeader: row.MSD_CORE_Content_Type__c === 'Coming Soon' ? (this.showheader = true) : (this.showheader = false),
+                    cardBgColorCss:
+                        row.MSD_CORE_Content_Type__c === 'Coming Soon'
+                            ? 'slds-grid slds-wrap slds-p-horizontal_large bg_cls bgwhite'
+                            : row.MSD_CORE_Delivery_Framework__c === 'View Immediately'
+                            ? 'slds-grid slds-wrap slds-p-horizontal_large bg_cls bgwhite'
+                            : 'slds-grid slds-wrap slds-p-horizontal_large bg_cls bggray',
+                    lcardBgColorCss:
+                        row.MSD_CORE_Content_Type__c === 'Coming Soon'
+                            ? 'slds-card bgwhite'
+                            : row.MSD_CORE_Delivery_Framework__c === 'View Immediately'
+                            ? 'slds-card bgwhite'
+                            : 'slds-card bggray',
+                    isHeader: row.MSD_CORE_Content_Type__c === 'Coming Soon'
+                            ? (this.showheader = true)
+                            : (this.showheader = false),
                     divrunpad: 'slds-var-p-around_x-small shadow_cls',
                 }));
+
+                // 🔑 Enforce sorting by Row Order
+                this.catalog.sort((a, b) => {
+                    return a.MSD_CORE_Row_Order__c - b.MSD_CORE_Row_Order__c;
+                });
 
                 this.setshortDescription();
                 this.showRecordsDetailsLabel(this.catalog);
@@ -219,7 +234,7 @@ export default class mfr_productDetails extends NavigationMixin(LightningElement
             console.log('Null');
         }
     }
-
+    
     // Check Expiration Date is in 10 Days ----------- Ravi Modi
     checkExpirationDateisIn10Days(dateval) {
         if (dateval) {
@@ -527,7 +542,11 @@ export default class mfr_productDetails extends NavigationMixin(LightningElement
 
     // Catalog Filter data for Specific Product
     catalogListFilter() {
-        getCatalogsFilter({ prodId: this.prodrecId, userId: USER_ID, criteria: JSON.stringify(this.fitlers) })
+        getCatalogsFilter({
+            prodId: this.prodrecId,
+            userId: USER_ID,
+            criteria: JSON.stringify(this.fitlers)
+        })
             .then(result => {
                 if (result != null) {
                     this.catalog = result.map(row => ({
@@ -539,12 +558,19 @@ export default class mfr_productDetails extends NavigationMixin(LightningElement
                         lcardBgColorCss: 'slds-card bggray',
                         divrunpad: 'slds-var-p-around_x-small shadow_cls shdnopad',
                     }));
+
+                    // 🔑 Always enforce sort by Row Order on client side
+                    this.catalog.sort((a, b) => {
+                        return a.MSD_CORE_Row_Order__c - b.MSD_CORE_Row_Order__c;
+                    });
+
                 } else {
                     this.healthcare = true;
                 }
             })
             .catch(error => {
                 this.error = error;
+                console.error('Error in catalogListFilter:', error);
             });
     }
 

@@ -335,56 +335,5 @@ public without sharing class PDS_PortalAuthController {
     }
 
 
- 
-
-    @AuraEnabled
-    public static String validateAutoLoginToken(String token) {
-        if (String.isBlank(token)) {
-            return 'Missing token';
-        }
-
-        MSD_CORE_Auto_Login_Token_Setting__mdt loginToken;
-        try {
-            loginToken = [SELECT MSD_CORE_Username__c, MSD_CORE_Expiry_Date_Time__c, MSD_CORE_Password__c FROM MSD_CORE_Auto_Login_Token_Setting__mdt 
-                WHERE DeveloperName = 'MEDs_Token' AND MSD_CORE_Token__c = :token LIMIT 1];
-        } catch (Exception e) {
-            return 'Invalid or revoked token';
-        }
-
-        if (loginToken.MSD_CORE_Expiry_Date_Time__c == null) {
-            return 'Invalid token expiry date';
-        }
-        if (loginToken.MSD_CORE_Expiry_Date_Time__c < Datetime.now()) {
-            return 'Token expired';
-        }
-
-        String username = loginToken.MSD_CORE_Username__c;
-        String password = loginToken.MSD_CORE_Password__c;
-
-        if (String.isBlank(username) || String.isBlank(password)) {
-            return 'Username or password missing in metadata';
-        }
-        // // Query the User by username to check profile and active status
-        // List<User> users = [SELECT Id, Username FROM User WHERE Username = :username AND Profile.Name = 'PDS Taskforce' AND IsActive = true LIMIT 1];
-
-        // if (users.isEmpty()) {
-        //     return 'User not found or does not meet profile/active criteria';
-        // }
-        
-        // User user = users[0];
-        ApexPages.PageReference loginPage = Site.login(username, password, null);
-        if (loginPage == null) {
-            return 'Login failed: loginPage is null';
-        }
-
-        String url = loginPage.getUrl();
-        if (url == null) {
-            return 'Login failed: URL is null';
-        }
-
-        return url;
-    }
-
-
 
 }

@@ -132,7 +132,6 @@ public class MSD_CORE_PQC_PDFGeneration {
                         q.questionText = record.MSD_CORE_PQC_Question_Text__c;
                         q.answer = record.MSD_CORE_PQC_Answer__c;
                         q.questionHeader = record.MSD_CORE_PQC_Script_Section_Header__c;
-                        // questionObjects.add(q);
                        String sectionHeader = record.MSD_CORE_PQC_Script_Section_Header__c;
                     
                         if (!questionsBySection.containsKey(sectionHeader)) {
@@ -142,12 +141,6 @@ public class MSD_CORE_PQC_PDFGeneration {
                         System.debug('Added script question: ' + q.questionNumber + '-'+ q.questionText + ' to section: ' + sectionHeader);
                     }
                 }
-                
-                // if (!questionObjects.isEmpty()) {
-                //     ScriptSection section = new ScriptSection();
-                //     section.questions = questionObjects;
-                //     scriptResponses.add(section);
-                // }
                 for (String sectionHeader : questionsBySection.keySet()) {
                     ScriptSection section = new ScriptSection();
                     section.questions = questionsBySection.get(sectionHeader);

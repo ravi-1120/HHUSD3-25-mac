@@ -3,9 +3,8 @@
         <div class="header">
             <h1>{scriptType}</h1>
         </div>
-
+        
         <lightning-accordion allow-multiple-sections-open active-section-name={activeSections}>
- 
             <!-- Case Details Section -->
             <lightning-accordion-section name="caseDetails" label={labels.caseDetailSection}>
                 <div class="details-content">
@@ -28,7 +27,8 @@
                                 <template for:each={surveyAnswersFormatted} for:item="surveyItem">
                                     <div key={surveyItem.key} class="survey-qa-item">
                                         <div class="survey-line">
-                                            {surveyItem.questionNumber}. {surveyItem.question} &nbsp;&nbsp;- &nbsp;&nbsp; 
+                                            {surveyItem.questionNumber}. {surveyItem.question} &nbsp;&nbsp;-
+                                            &nbsp;&nbsp;
                                             <span class={surveyItem.answerClass}>{surveyItem.answer}</span>
                                         </div>
                                     </div>
@@ -49,29 +49,22 @@
             <!-- Script Questions Section -->
             <lightning-accordion-section name="scriptDetails" label={labels.scriptQuestionsSection}>
                 <div class="details-content">
-                    <template for:each={groupedQuestions} for:item="group">
+                    <div class="questions-container">
+                        <template for:each={questions} for:item="q">
+                            <template if:true={q.isVisible}>
+                                <div key={q.Id} class="question-item">
+                                    <div class="question-text">
+                                        <b>{q.MSD_CORE_PQC_Question__c}</b>
+                                        <div class="help-text">{q.MSD_CORE_PQC_Help_Text__c}</div>
+                                    </div>
 
-                        <div key={group.header} class="section-container">
-                            <div class="section-header">
-                                {group.header}
-                            </div>
-
-                            <div class="questions-container">
-                                <template for:each={group.questions} for:item="q">
-                                    <template if:true={q.isVisible}>
-                                        <div key={q.Id} class="question-item">
-                                            <div class="question-text">
-                                                <b>{q.MSD_CORE_PQC_Question_Number__c}. {q.MSD_CORE_PQC_Question__c}</b>
-                                                <div class="help-text">{q.MSD_CORE_PQC_Help_Text__c}</div>
-                                            </div>
-
-                                            <div class="question-input">
-                                                <template if:true={q.isTextarea}>
-                                                    <template if:true={isReadOnlyMode}>
-                                                        <div class="readonly-text">{q.response}</div>
-                                                    </template>
-                                                    <template if:false={isReadOnlyMode}>
-                                                        <textarea
+                                    <div class="question-input">
+                                        <template if:true={q.isTextarea}>
+                                            <template if:true={isReadOnlyMode}>
+                                                <div class="readonly-text">{q.response}</div>
+                                            </template>
+                                            <template if:false={isReadOnlyMode}>
+                                                <textarea
                                                             placeholder="Enter your response"
                                                             value={q.response}
                                                             data-question-id={q.Id}
@@ -81,24 +74,15 @@
                                                             oninput={handleInput}
                                                             onchange={handleInputChange}>
                                                         </textarea>
-                                                    </template>
-                                                    <!-- <textarea
-                                                        placeholder="Enter your response"
-                                                        data-question-id={q.Id}
-                                                        data-header={q.MSD_CORE_PQC_Section_Header__c}
-                                                        data-question={q.MSD_CORE_PQC_Question__c}
-                                                        maxlength="1500"
-                                                        oninput={handleInput}
-                                                        onchange={handleInputChange}>
-                                                    </textarea> -->
-                                                </template>
+                                            </template>
+                                        </template>
 
-                                                <template if:true={q.isText}>
-                                                    <template if:true={isReadOnlyMode}>
-                                                        <div class="readonly-text">{q.response}</div>
-                                                    </template>
-                                                    <template if:false={isReadOnlyMode}>
-                                                        <input
+                                        <template if:true={q.isText}>
+                                            <template if:true={isReadOnlyMode}>
+                                                <div class="readonly-text">{q.response}</div>
+                                            </template>
+                                            <template if:false={isReadOnlyMode}>
+                                                <input
                                                             type="text"
                                                             placeholder="Enter your response"
                                                             value={q.response}
@@ -109,25 +93,15 @@
                                                             data-question={q.MSD_CORE_PQC_Question__c}
                                                             onchange={handleInputChange}
                                                         />
-                                                    </template>
-                                                    <!-- <input
-                                                        type="text"
-                                                        placeholder="Enter your response"
-                                                        data-question-id={q.Id}
-                                                        maxlength="1500"
-                                                        oninput={handleInput}
-                                                        data-header={q.MSD_CORE_PQC_Section_Header__c}
-                                                        data-question={q.MSD_CORE_PQC_Question__c}
-                                                        onchange={handleInputChange}
-                                                    /> -->
-                                                </template>
+                                            </template>
+                                        </template>
 
-                                                <template if:true={q.isPicklist}>
-                                                    <template if:true={isReadOnlyMode}>
-                                                        <div class="readonly-text">{q.response}</div>
-                                                    </template>
-                                                    <template if:false={isReadOnlyMode}>
-                                                        <select
+                                        <template if:true={q.isPicklist}>
+                                            <template if:true={isReadOnlyMode}>
+                                                <div class="readonly-text">{q.response}</div>
+                                            </template>
+                                            <template if:false={isReadOnlyMode}>
+                                                <select
                                                             data-question-id={q.Id}
                                                             value={q.response}
                                                             data-header={q.MSD_CORE_PQC_Section_Header__c}
@@ -138,25 +112,13 @@
                                                                 <option key={opt} value={opt}>{opt}</option>
                                                             </template>
                                                         </select>
-                                                    </template>
-                                                    <!-- <select
-                                                        data-question-id={q.Id}
-                                                        data-header={q.MSD_CORE_PQC_Section_Header__c}
-                                                        data-question={q.MSD_CORE_PQC_Question__c}
-                                                        onchange={handleInputChange}>
-                                                        <option value="">--Select--</option>
-                                                        <template for:each={q.picklistOptions} for:item="opt">
-                                                            <option key={opt} value={opt}>{opt}</option>
-                                                        </template>
-                                                    </select> -->
-                                                </template>
-                                            </div>
-                                        </div>
-                                    </template>
-                                </template>
-                            </div>
-                        </div>
-                    </template>
+                                            </template>
+                                        </template>
+                                    </div>
+                                </div>
+                            </template>
+                        </template>
+                    </div>
                 </div>
             </lightning-accordion-section>
         </lightning-accordion>
@@ -183,19 +145,18 @@
         </template>
 
         <!-- Script Submission Headsup -->
-        <template if:true={openHeadsUp}>
+        <template if:true={scriptSubmission}>
             <section role="dialog" tabindex="-1" aria-modal="true"
-                    class="slds-modal slds-fade-in-open slds-modal_small">
+                class="slds-modal slds-fade-in-open slds-modal_small">
                 <div class="slds-modal__container custom-width">
                     <div class="slds-modal__content slds-p-around_medium custom-border">
                         <div class="slds-text-align_center slds-text-heading_medium slds-text-title_bold">
-                            {overlayMessage}
+                            {scriptSubmissionSuccessMsg}
                         </div>
                     </div>
                 </div>
             </section>
             <div class="slds-backdrop slds-backdrop_open"></div>
         </template>
-
     </div>
 </template>

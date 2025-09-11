@@ -4,12 +4,12 @@
             <template if:false={mheescreen}>
                 <img class="pbanner_img" src={bannerLogo}>
             </template>
-            
+
             <template if:true={mheescreen}>
                 <img class="pbanner_img" src={PurpleBanner}>
             </template>
         </div>
-        
+
         <div class="container">
             <div class="left-panel">
                 <div class="img-container logo">
@@ -24,20 +24,35 @@
             <div class="right-panel">
                 <div class="emaildivcls">
                     <p class="welcls">
-                        Email sent!
+                        {MSD_CORE_Email_Sent_Exclamation}
                     </p>
                     <p class="welclsmatr">
-                        An email has been sent to <u>{emailrecvd}</u> to reset your password.
+                        {MSD_CORE_Email_Sent_to} <u>{emailrecvd}</u> {MSD_CORE_Reset_Your_Password}
                     </p>
-                    
+
                     <button class={homebtncls} data-name="loginbtn" onclick={loginclick} >
                         Log in
                     </button>
                     <p if:false={mheescreen} class={welclslink}>
-                        <a class={welcls}  onclick={userResetPassword}>Didn’t receive an email</a>?
+                        <a class={welcls} onclick={userResetPassword}>{MSD_CORE_Didnt_Receive_Email}</a>{MSD_CORE_Question_Mark}
                     </p>
+                    <template if:false={mheescreen}>
+                        <template if:true={showEmailExistsMessage}>
+                            <div class="emailexistsdiv">
+                                <span class="emailexiststext">
+                                    {MSD_CORE_EMAIL_EXISTS}
+                                </span>
+                                <img 
+                                    src={closeIcon} 
+                                    alt="Close" 
+                                    class="close-icon" 
+                                    onclick={closeEmailExistsMessage} 
+                                />
+                            </div>
+                        </template>
+                    </template>
                     <p if:true={mheescreen} class={welclslink}>
-                        <a class={welcls}  onclick={userResetPassword}>Didn’t receive a password</a>?
+                        <a class={welcls} onclick={userResetPassword}>{MSD_CORE_Didnt_Receive_Password}</a>{MSD_CORE_Question_Mark}
                     </p>
                 </div>
             </div>

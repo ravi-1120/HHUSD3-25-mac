@@ -66,9 +66,9 @@ import documentTags from '@salesforce/label/c.PDS_Documenttags';
 
 //Static Resource
 import PDSApplicationForm from '@salesforce/resourceUrl/PDSApplicationForm';
-import { loadStyle } from 'lightning/platformResourceLoader';
+import { loadStyle,loadScript } from 'lightning/platformResourceLoader';
 import PDSDashboardcss from '@salesforce/resourceUrl/PDSDashboardcss';
-
+import xlsxLib from '@salesforce/resourceUrl/PDSwriteExcelFile';
 
 export default class PdsDonationForm extends NavigationMixin(LightningElement) {
   @api dtype;
@@ -120,6 +120,8 @@ export default class PdsDonationForm extends NavigationMixin(LightningElement) {
   editExcessType;
   @track isFileRequired = false;
   deletedLineItemIds = [];
+  xlsxInitialized = false;
+  XLSX;
   labels = {
     draftMessage,
     saveForLater,
@@ -221,7 +223,20 @@ export default class PdsDonationForm extends NavigationMixin(LightningElement) {
         console.error('Error fetching Account ID: ', error);
       });
   }
+  
+   renderedCallback() {
+        if (this.xlsxInitialized) return;
 
+        loadScript(this, xlsxLib)
+            .then(() => {
+                this.XLSX = window.XLSX;
+                this.xlsxInitialized = true;
+                console.log('XLSX loaded', this.XLSX);
+            })
+            .catch(error => {
+                console.error('Error loading XLSX', error);
+            });
+    }
   // Helper function to update saveForLaterEnable based on URL and status
   updateSaveForLaterEnable() {
     const path = window.location.pathname;
@@ -400,7 +415,7 @@ export default class PdsDonationForm extends NavigationMixin(LightningElement) {
                 isColdChain: productDetails.isColdChain,
                 // totalAvailableQty: productDetails.totalAvailableQty,
                 totalAvailableQty: productDetails.totalAvailableQty ? parseFloat(String(productDetails.totalAvailableQty).replace(/,/g, '')).toLocaleString('en-US') : 'N/A',
-                productPrice: productDetails.productPrice ? parseFloat(productDetails.productPrice).toFixed(2) : productDetails.productPrice,
+                productPrice: productDetails.actualSalePrice ? parseFloat(productDetails.actualSalePrice).toFixed(2) : productDetails.actualSalePrice,
                 uiproductPrice: productDetails.productPrice ? Number(productDetails.productPrice).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : productDetails.productPrice,
                 actualProductPrice: productDetails.actualProductPrice ? parseFloat(productDetails.actualProductPrice).toFixed(2) : productDetails.actualProductPrice,
                 ndcNumber: productDetails.ndcNumber,
@@ -877,144 +892,269 @@ export default class PdsDonationForm extends NavigationMixin(LightningElement) {
           this.allProducts = result;
           if (this.isEditForm) this.mapMMOPEditData();
         }
+        if (result && result.length > 0) {
+          this.proposalName = result[0].proposalName;
+        }
         console.log('getRelatedProducts Result ', JSON.stringify(result));
       })
       .catch(error => {
         console.error('getRelatedProducts Error: ', JSON.stringify(error));
+         console.error('getRelatedProducts Error: ', error);
       });
   }
 
-    getExportRowsForExcessDonation() {
-        const data = this.productOptions;
-        const exportRows = [];
-        data.forEach(product => {
-            if (!product.batchNumbers || product.batchNumbers.length === 0) {
-                // No batch info, export product level row
+    // getExportRowsForExcessDonation() {
+    //     const data = this.productOptions;
+    //     const exportRows = [];
+    //     data.forEach(product => {
+    //         if (!product.batchNumbers || product.batchNumbers.length === 0) {
+    //             // No batch info, export product level row
+    //             exportRows.push({
+    //                 productName: product.productName,
+    //                 productSap: product.productSap,
+    //                 productPrice: product.productPrice,
+    //                 actualProductPrice: product.actualProductPrice,
+    //                 batchNumber: '',
+    //                 expDate: '',
+    //                 availableQty: '',
+    //                 ndcNumber: product.ndcNumber
+    //             });
+    //         } else {
+    //             product.batchNumbers.forEach(bn => {
+    //                 exportRows.push({
+    //                     productName: product.productName,
+    //                     productSap: product.productSap,
+    //                     productPrice: product.productPrice,
+    //                     actualProductPrice: product.actualProductPrice,
+    //                     batchNumber: bn.value,
+    //                     expDate: product.expDateMap ? product.expDateMap[bn.value] : '',
+    //                     availableQty: product.availableQty ? product.availableQty[bn.value] : '',
+    //                     ndcNumber: product.ndcNumber
+    //                 });
+    //             });
+    //         }
+    //     });
+    //     console.log('exportRows'+JSON.stringify(exportRows));
+    //     console.log('exportRows'+exportRows);
+    //     return exportRows;
+    // }
+
+getExportRowsForExcessDonation() {
+    const data = this.productOptions;
+    const exportRows = [];
+
+    data.forEach(product => {
+        if (!product.batchNumbers || product.batchNumbers.length === 0) {
+            // No batch info, export product level row
+            exportRows.push({
+                productName: product.productName,
+                availableQty: product.availableQty ? Number(product.availableQty).toLocaleString("en-US") : "",
+                productSap: product.productSap,
+                ndcNumber: product.ndcNumber,
+                batchNumber: '',
+                expDate: ''
+            });
+        } else {
+            product.batchNumbers.forEach(bn => {
+                let rawDate = product.expDateMap ? product.expDateMap[bn.value] : "";
+                let formattedDate = "";
+
+                if (rawDate) {
+                    // Convert string like "2030-05-23" → Date → "MM/dd/yyyy"
+                    let d = new Date(rawDate);
+                    if (!isNaN(d)) {
+                        formattedDate = `${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}/${d.getFullYear()}`;
+                    }
+                }
+
                 exportRows.push({
                     productName: product.productName,
+                    availableQty: product.availableQty && product.availableQty[bn.value] != null
+                        ? Number(product.availableQty[bn.value]).toLocaleString("en-US")
+                        : "",
                     productSap: product.productSap,
-                    productPrice: product.productPrice,
-                    actualProductPrice: product.actualProductPrice,
-                    batchNumber: '',
-                    expDate: '',
-                    availableQty: '',
-                    ndcNumber: product.ndcNumber
+                    ndcNumber: product.ndcNumber,
+                    batchNumber: bn.value,
+                    expDate: formattedDate
                 });
-            } else {
-                product.batchNumbers.forEach(bn => {
-                    exportRows.push({
-                        productName: product.productName,
-                        productSap: product.productSap,
-                        productPrice: product.productPrice,
-                        actualProductPrice: product.actualProductPrice,
-                        batchNumber: bn.value,
-                        expDate: product.expDateMap ? product.expDateMap[bn.value] : '',
-                        availableQty: product.availableQty ? product.availableQty[bn.value] : '',
-                        ndcNumber: product.ndcNumber
-                    });
-                });
-            }
-        });
-        return exportRows;
-    }
+            });
+        }
+    });
 
+    return exportRows;
+}
+
+  // downloadXls() {
+  //     let dataToExport = [];
+  //     if (this.donationType === 'Excess Product Donation') {
+  //         dataToExport = this.getExportRowsForExcessDonation()
+  //         console.log('ExcessproductXLS', JSON.stringify(dataToExport));
+  //     } else {
+  //         dataToExport = this.allProducts;
+  //         console.log('productXLS', JSON.stringify(dataToExport));
+  //     }
+  //     let fileName = (this.proposalName ? this.proposalName : "DonationProducts") + ".xlsx";
+  //     console.log('ProposalfileName'+fileName)
+
+  //     let table = `
+  //         <html xmlns:o="urn:schemas-microsoft-com:office:office"
+  //               xmlns:x="urn:schemas-microsoft-com:office:excel"
+  //               xmlns="http://www.w3.org/TR/REC-html40">
+  //         <head>
+  //           <meta charset="UTF-8">
+  //           <!--[if gte mso 9]>
+  //           <xml>
+  //             <x:ExcelWorkbook>
+  //               <x:ExcelWorksheets>
+  //                 <x:ExcelWorksheet>
+  //                   <x:Name>Sheet1</x:Name>
+  //                   <x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions>
+  //                 </x:ExcelWorksheet>
+  //               </x:ExcelWorksheets>
+  //             </x:ExcelWorkbook>
+  //           </xml>
+  //           <![endif]-->
+  //         </head>
+  //         <body>
+  //           <table border="1">
+  //             <tr>
+  //               <th>Product Name</th>
+  //               <th>Available Quantity</th>
+  //               <th>SAP Code</th>
+  //               <th>NDC Number</th>
+  //               <th>Batch Number</th>
+  //               <th>Expiration Date</th>
+  //             </tr>`;
+
+  //     dataToExport.forEach(row => {
+  //         table += `
+  //             <tr>
+  //               <td>${row.productName ?? ''}</td>
+  //               <td>${row.availableQty ?? ''}</td>
+  //               <td>${row.productSap ?? ''}</td>
+  //               <td>${row.ndcNumber ?? ''}</td>
+  //               <td>${row.batchNumber ?? ''}</td>
+  //               <td style="mso-number-format:'mm\\/dd\\/yyyy';">${this.formatDate(row.expDate)}</td>
+  //             </tr>`;
+  //     });
+
+  //     table += `
+  //           </table>
+  //         </body>
+  //         </html>`;
+
+  //     if (window.navigator && window.navigator.msSaveOrOpenBlob) {
+  //         const blob = new Blob([table], { type: "application/vnd.ms-excel;charset=utf-8" });
+  //         // window.navigator.msSaveOrOpenBlob(blob, "DonationProducts.xls");
+  //         window.navigator.msSaveOrOpenBlob(blob, fileName); 
+
+  //     } else {
+  //         const uri = 'data:application/vnd.ms-excel;charset=utf-8,' + encodeURIComponent(table);
+  //         const link = document.createElement('a');
+  //         link.href = uri;
+  //         link.download = fileName;
+  //         document.body.appendChild(link);
+  //         link.click();
+  //         document.body.removeChild(link);
+  //     }
+  // }
+
+  // downloadXls() {
+  //     if (!this.xlsxInitialized || !this.XLSX) {
+  //         console.error(' XLSX not loaded yet');
+  //         return;
+  //     }
+  //     const headers = [
+  //         "Product Name",
+  //         "Available Quantity",
+  //         "SAP Code",
+  //         "NDC Number",
+  //         "Batch Number",
+  //         "Expiration Date"
+  //     ];
+
+  //     let rows = this.getExportRowsForExcessDonation();  
+  //     const data = [
+  //         headers,
+  //         ...rows.map(r => [
+  //             r.productName ?? "",
+  //             r.availableQty ?? "",
+  //             r.productSap ?? "",
+  //             r.ndcNumber ?? "",
+  //             r.batchNumber ?? "",
+  //             r.expDate ?? ""
+  //         ])
+  //     ];
+  //     let worksheet = this.XLSX.utils.aoa_to_sheet(data);
+
+  //     worksheet['!cols'] = [
+  //         { wch: 20 },
+  //         { wch: 20 }, 
+  //         { wch: 15 }, 
+  //         { wch: 15 }, 
+  //         { wch: 15 }, 
+  //         { wch: 20 }  
+  //     ];
+
+  //     let workbook = this.XLSX.utils.book_new();
+  //     this.XLSX.utils.book_append_sheet(workbook, worksheet, "Products");
+
+  //     let fileName = (this.proposalName || "DonationProducts") + ".xlsx";
+  //     this.XLSX.writeFile(workbook, fileName);
+  // }
   downloadXls() {
-      let dataToExport = [];
-      if (this.donationType === 'Excess Product Donation') {
-          dataToExport = this.getExportRowsForExcessDonation()
-          console.log('ExcessproductXLS', JSON.stringify(dataToExport));
-      } else {
-          dataToExport = this.allProducts;
-          console.log('productXLS', JSON.stringify(dataToExport));
+      if (!this.xlsxInitialized || !this.XLSX) {
+          console.error(' XLSX not loaded yet');
+          return;
       }
 
-      let table = `
-          <html xmlns:o="urn:schemas-microsoft-com:office:office"
-                xmlns:x="urn:schemas-microsoft-com:office:excel"
-                xmlns="http://www.w3.org/TR/REC-html40">
-          <head>
-            <meta charset="UTF-8">
-            <!--[if gte mso 9]>
-            <xml>
-              <x:ExcelWorkbook>
-                <x:ExcelWorksheets>
-                  <x:ExcelWorksheet>
-                    <x:Name>Sheet1</x:Name>
-                    <x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions>
-                  </x:ExcelWorksheet>
-                </x:ExcelWorksheets>
-              </x:ExcelWorkbook>
-            </xml>
-            <![endif]-->
-          </head>
-          <body>
-            <table border="1">
-              <tr>
-                <th>Product Name</th>
-                <th>SAP Code</th>
-                <th>Unit Sale Price</th>
-                <th>Product Cost</th>
-                <th>Batch Number</th>
-                <th>Expiration Date</th>
-                <th>Available Qty</th>
-                <th>NDC Number</th>
-              </tr>`;
+      // Check if donation type is excess
+      const isExcessDonation = this.donationType === 'Excess Product Donation'; // Set your actual logic here
 
-      dataToExport.forEach(row => {
-          table += `
-              <tr>
-                <td>${row.productName ?? ''}</td>
-                <td>${row.productSap ?? ''}</td>
-                <td>${row.productPrice ?? ''}</td>
-                <td>${row.actualProductPrice ?? ''}</td>
-                <td>${row.batchNumber ?? ''}</td>
-                <td style="mso-number-format:'mm\\/dd\\/yyyy';">${this.formatDate(row.expDate)}</td>
-                <td>${row.availableQty ?? ''}</td>
-                <td>${row.ndcNumber ?? ''}</td>
-              </tr>`;
-      });
+      const headers = isExcessDonation
+          ? ["Product Name", "Available Quantity", "SAP Code", "NDC Number", "Batch Number", "Expiration Date"]
+          : ["Product Name", "Available Quantity", "SAP Code", "NDC Number"];
 
-      table += `
-            </table>
-          </body>
-          </html>`;
+      let rows = isExcessDonation
+          ? this.getExportRowsForExcessDonation()
+          : this.productOptions.map(product => ({
+              productName: product.productName,
+              availableQty: product.availableQty ? Number(product.availableQty).toLocaleString("en-US") : "",
+              productSap: product.productSap,
+              ndcNumber: product.ndcNumber
+          }));
 
-      if (window.navigator && window.navigator.msSaveOrOpenBlob) {
-          const blob = new Blob([table], { type: "application/vnd.ms-excel;charset=utf-8" });
-          window.navigator.msSaveOrOpenBlob(blob, "DonationProducts.xls");
-      } else {
-          const uri = 'data:application/vnd.ms-excel;charset=utf-8,' + encodeURIComponent(table);
-          const link = document.createElement('a');
-          link.href = uri;
-          link.download = 'DonationProducts.xls';
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-      }
-  }
+      const data = [
+          headers,
+          ...rows.map(r => isExcessDonation
+              ? [
+                  r.productName ?? "",
+                  r.availableQty ?? "",
+                  r.productSap ?? "",
+                  r.ndcNumber ?? "",
+                  r.batchNumber ?? "",
+                  r.expDate ?? ""
+                ]
+              : [
+                  r.productName ?? "",
+                  r.availableQty ?? "",
+                  r.productSap ?? "",
+                  r.ndcNumber ?? ""
+                ]
+          )
+      ];
 
-  formatDate(dateVal) {
-      if (!dateVal) return '';
-      let dateObj;
+      let worksheet = this.XLSX.utils.aoa_to_sheet(data);
 
-      // Handle cases: string "2028-06-01", "06-01-2028", Date object, etc.
-      if (typeof dateVal === 'string') {
-          // Replace "-" with "/" so Date parsing works reliably in all browsers
-          dateObj = new Date(dateVal.replace(/-/g, '/'));
-      } else {
-          dateObj = new Date(dateVal);
-      }
+      worksheet['!cols'] = isExcessDonation 
+          ? [{ wch: 20 }, { wch: 20 }, { wch: 15 }, { wch: 15 }, { wch: 15 }, { wch: 20 }]
+          : [{ wch: 20 }, { wch: 20 }, { wch: 15 }, { wch: 15 }];
 
-      if (isNaN(dateObj.getTime())) {
-          // If parsing fails, just return original string
-          return dateVal;
-      }
+      let workbook = this.XLSX.utils.book_new();
+      this.XLSX.utils.book_append_sheet(workbook, worksheet, "Products");
 
-      let month = (dateObj.getMonth() + 1).toString().padStart(2, '0');
-      let day = dateObj.getDate().toString().padStart(2, '0');
-      let year = dateObj.getFullYear();
-
-      return `${month}/${day}/${year}`;
+      let fileName = (this.proposalName || "Proposal") + ".xlsx";
+      this.XLSX.writeFile(workbook, fileName);
   }
 
 

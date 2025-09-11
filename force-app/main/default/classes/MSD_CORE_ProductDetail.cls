@@ -157,12 +157,23 @@ public without sharing class MSD_CORE_ProductDetail {
                 //                                         (SELECT Id FROM Libraries__r WHERE MSD_CORE_Payor__c =: userId ) 
                 //                                         FROM  MSD_CORE_Catalog__c WHERE MSD_CORE_Product_Payor__c != Null AND MSD_CORE_Product_Payor__c =: prodId AND Id IN : catalogIds 
                 //                                         ORDER BY MSD_CORE_Row_Order__c ASC];
-                List<MSD_CORE_Catalog__c> catalogslst = [SELECT Id,MSD_CORE_Filter__c, Name, MSD_CORE_Resource_Title__c, MSD_CORE_Description__c, MSD_CORE_Short_Description_Desktop__c, MSD_CORE_Short_Description_Mobile__c, MSD_CORE_Show_Read_More__c, MSD_CORE_Product_Payor__c, MSD_CORE_Row_Order__c, MSD_CORE_Delivery_Framework__c,MSD_CORE_Document_Rendition__c, MSD_CORE_Post_Presentation__c, 
-                                                         MSD_CORE_Expiration_Date__c, MSD_CORE_Read__c, MSD_CORE_Leave_Behind__c, MSD_CORE_Content_Type__c,Parent_Resource__c, 
-                                                         (SELECT Id FROM Libraries__r WHERE MSD_CORE_Payor__c =: userId ) 
-                                                         FROM MSD_CORE_Catalog__c WHERE MSD_CORE_Content_Type__c IN : contenttypes AND Id IN : catalogIds AND 
-                                                         MSD_CORE_Product_Payor__c != Null AND MSD_CORE_Product_Payor__c =: prodId  AND MSD_CORE_Resource_Status__c = 'Published' AND MSD_CORE_Document_Status__c != 'Expired' AND MSD_CORE_Expiration_Date__c >= TODAY AND
-                                                         (MSD_CORE_Post_Presentation__c = false OR (MSD_CORE_Post_Presentation__c = true AND MSD_CORE_Payor__c =: userId)) ]; 
+                // List<MSD_CORE_Catalog__c> catalogslst = [SELECT Id,MSD_CORE_Filter__c, Name, MSD_CORE_Resource_Title__c, MSD_CORE_Description__c, MSD_CORE_Short_Description_Desktop__c, MSD_CORE_Short_Description_Mobile__c, MSD_CORE_Show_Read_More__c, MSD_CORE_Product_Payor__c, MSD_CORE_Row_Order__c, MSD_CORE_Delivery_Framework__c,MSD_CORE_Document_Rendition__c, MSD_CORE_Post_Presentation__c, 
+                //                                          MSD_CORE_Expiration_Date__c, MSD_CORE_Read__c, MSD_CORE_Leave_Behind__c, MSD_CORE_Content_Type__c,Parent_Resource__c, 
+                //                                          (SELECT Id FROM Libraries__r WHERE MSD_CORE_Payor__c =: userId ) 
+                //                                          FROM MSD_CORE_Catalog__c WHERE MSD_CORE_Content_Type__c IN : contenttypes AND Id IN : catalogIds AND 
+                //                                          MSD_CORE_Product_Payor__c != Null AND MSD_CORE_Product_Payor__c =: prodId  AND MSD_CORE_Resource_Status__c = 'Published' AND MSD_CORE_Document_Status__c != 'Expired' AND MSD_CORE_Expiration_Date__c >= TODAY AND
+                //                                          (MSD_CORE_Post_Presentation__c = false OR (MSD_CORE_Post_Presentation__c = true AND MSD_CORE_Payor__c =: userId)) ]; 
+                List<MSD_CORE_Catalog__c> catalogslst = [ SELECT Id, MSD_CORE_Filter__c, Name, MSD_CORE_Resource_Title__c, MSD_CORE_Description__c, MSD_CORE_Short_Description_Desktop__c, MSD_CORE_Short_Description_Mobile__c, MSD_CORE_Show_Read_More__c,
+                                                                MSD_CORE_Product_Payor__c, MSD_CORE_Row_Order__c, MSD_CORE_Delivery_Framework__c, MSD_CORE_Document_Rendition__c, MSD_CORE_Post_Presentation__c, MSD_CORE_Expiration_Date__c, MSD_CORE_Read__c, MSD_CORE_Leave_Behind__c,
+                                                                MSD_CORE_Content_Type__c, Parent_Resource__c, (SELECT Id FROM Libraries__r WHERE MSD_CORE_Payor__c =: userId) FROM MSD_CORE_Catalog__c
+                                                                WHERE MSD_CORE_Content_Type__c IN :contenttypes
+                                                                AND Id IN :catalogIds
+                                                                AND MSD_CORE_Product_Payor__c != Null
+                                                                AND MSD_CORE_Product_Payor__c = :prodId
+                                                                AND MSD_CORE_Resource_Status__c = 'Published'
+                                                                AND MSD_CORE_Document_Status__c != 'Expired'
+                                                                AND MSD_CORE_Expiration_Date__c >= TODAY
+                                                                AND (MSD_CORE_Post_Presentation__c = false OR (MSD_CORE_Post_Presentation__c = true AND MSD_CORE_Payor__c = :userId)) ORDER BY MSD_CORE_Row_Order__c ASC];
                 
                 System.debug(LoggingLevel.WARN,catalogslst);
                 return catalogslst;  

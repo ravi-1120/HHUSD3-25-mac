@@ -88,8 +88,11 @@ global class MSD_CORE_HEQ_UserPrefTnCEmailBatch implements Database.Batchable<SO
         
         for (MSD_CORE_HEQ_UserPreference__c userPref : userPreferences) {
             Messaging.SingleEmailMessage email = new Messaging.SingleEmailMessage();
-            String orderNumber = [SELECT Id, Name, MSD_CORE_Customer__c FROM MSD_CORE_HEQ_Order__c WHERE MSD_CORE_Account__c =: userPref.MSD_CORE_Account__c  AND MSD_CORE_Integration_Status__c = 'T&C acceptance pending' ORDER BY lastmodifieddate DESC LIMIT 1].Name;
             
+            // String orderNumber = [SELECT Id, Name, MSD_CORE_Customer__c FROM MSD_CORE_HEQ_Order__c WHERE MSD_CORE_Account__c =: userPref.MSD_CORE_Account__c  AND MSD_CORE_Integration_Status__c = 'T&C acceptance pending' ORDER BY lastmodifieddate DESC LIMIT 1].Name;
+            MSD_CORE_HEQ_Order__c orderdetail = [SELECT Id, Name, MSD_CORE_Customer__c FROM MSD_CORE_HEQ_Order__c WHERE MSD_CORE_Account__c =: userPref.MSD_CORE_Account__c  AND MSD_CORE_Integration_Status__c = 'T&C acceptance pending' ORDER BY lastmodifieddate DESC LIMIT 1];
+            String orderNumber = orderdetail.Name;
+
             email.setToAddresses(new String[] { userPref.MSD_CORE_User__r.Email });
             
             String aeName = userPref.MSD_CORE_Invited_By__r.Name;
@@ -97,9 +100,14 @@ global class MSD_CORE_HEQ_UserPrefTnCEmailBatch implements Database.Batchable<SO
             
             String emailBody = aeTemplate.HtmlValue;
             emailBody = emailBody.replace('{AcceptBtn}', 
-                                          (String.isNotBlank(System.Label.MSD_CORE_HEQ_Customer_Button) 
-                                           ? '<a href="' + System.Label.MSD_CORE_HEQ_Customer_Button + '" style="display: inline-block; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; line-height: 20px; text-align: center; background-color: #00857C; padding: 8px 16px; border-radius: 5px; font-family: Arial, sans-serif;">' + btnname + '</a>' 
-                                           : ''))
+                                        //   (String.isNotBlank(System.Label.MSD_CORE_HEQ_Customer_Button) 
+                                        //    ? '<a href="' + System.Label.MSD_CORE_HEQ_Customer_Button + '" style="display: inline-block; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; line-height: 20px; text-align: center; background-color: #00857C; padding: 8px 16px; border-radius: 5px; font-family: Arial, sans-serif;">' + btnname + '</a>' 
+                                        //    : ''))
+                                        ('<a href="' + System.Label.MSD_CORE_HEQ_Site_URL + '/unregistered-terms-and-conditions?Id=' 
+                                        + EncodingUtil.urlEncode(MSD_CORE_HEQ_UnregisteredCustomerHandler.getEncryptedAccountId(String.valueOf(userPref.MSD_CORE_Account__c)), 'UTF-8')
+                                        + '&orderId=' + EncodingUtil.urlEncode(String.valueOf(orderdetail.Id), 'UTF-8') 
+                                        + '" style="display: inline-block; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; line-height: 20px; text-align: center; background-color: #00857C; padding: 8px 16px; border-radius: 5px; font-family: Arial, sans-serif;">' 
+                                        + 'Review Attestation' + '</a>'))
                 .replace('{aeName}', aeName)
                 .replace('{orderNum}', orderNumber)
                 .replace('{aeEmail}', aeEmail)

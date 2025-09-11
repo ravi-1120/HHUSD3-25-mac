@@ -394,7 +394,7 @@ loadRelatedColumns() {
                 row.RecId = String(this.recordId);
             });
 
-            this.relatedProducts = this.selectedProducts.map(({ Id: PDS_Product__c, PDS_Available_Quantity__c, PDS_Expiration_Date__c,PDS_SAP_Code__c,PDS_NDC_Number__c, RecId: PDS_Proposal__c, PDS_Batch_Number__c }) => ({ PDS_Product__c, PDS_Available_Quantity__c, PDS_Expiration_Date__c, PDS_Proposal__c, PDS_Batch_Number__c,PDS_SAP_Code__c,PDS_NDC_Number__c }));
+            this.relatedProducts = this.selectedProducts.map(({ Id: PDS_Product__c, PDS_Available_Quantity__c, PDS_Expiration_Date__c,PDS_SAP_Code__c,PDS_NDC_Number__c, RecId: PDS_Proposal__c, PDS_Batch_Number__c,PDS_Actual_Product_Cost__c	,PDS_Actual_Unit_Sale_Price__c }) => ({ PDS_Product__c, PDS_Available_Quantity__c, PDS_Expiration_Date__c, PDS_Proposal__c, PDS_Batch_Number__c,PDS_SAP_Code__c,PDS_NDC_Number__c,PDS_Actual_Product_Cost__c	,PDS_Actual_Unit_Sale_Price__c }));
             console.log('selectedProducts: ' + JSON.stringify(this.selectedProducts));
             createRelatedProducts({ records: this.relatedProducts})
                 .then(result => {

@@ -492,6 +492,16 @@ display: none;
     color: #9A151C !important;
 	margin: 0 .125rem;
 }
+.generate-cls{
+	display: flex;
+	justify-content: space-between;
+}
+.proposal-details{
+	font-family: 'InventionRg';
+	text-decoration: underline;
+	color: #000000;
+	cursor: pointer;
+}
 @media only screen and (max-width: 600px) {
 	.dr-form_section{
 		padding: 32px 16px;

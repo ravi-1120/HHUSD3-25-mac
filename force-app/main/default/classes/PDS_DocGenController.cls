@@ -279,7 +279,6 @@ public without sharing class PDS_DocGenController {
                         }
                     actualUnitSalePriceStringPart = actualUnitSalePrice.format() + actualUnitSalePriceDecimalPart;
                     
-                    
                     totalMarketValue = productLineItems[0].PDS_Total_Market_Value__c;
                     
                     String totalMarketValue1 = String.valueOf(totalMarketValue);
@@ -313,15 +312,15 @@ public without sharing class PDS_DocGenController {
                     totalSIC = productLineItems[0].PDS_Total_SIC__c;
 
                     String totalSICString1 = String.valueOf(totalSIC);
-                    // String decimalPart = '';
+                    String decimalPart = '';
 
-                    // Integer decimalIndex = totalSICString1.indexOf('.');
-                    // if (decimalIndex != -1) {
-                    //     decimalPart = '.'+totalSICString1.substring(decimalIndex + 1);
-                    // }
-                    // totalSICString = totalSIC.format() + decimalPart;
-                    // totalSICString = totalSIC.format();
-                    totalSICString = String.format('{0,number,0.00}', new Object[]{ totalSIC });
+                    Integer decimalIndex = totalSICString1.indexOf('.');
+                    if (decimalIndex != -2) {
+                        decimalPart = '.'+totalSICString1.substring(decimalIndex + 1);
+                    }
+                    totalSICString = totalSIC.format() + decimalPart;
+
+                    
                     if (approvedQuantity != null && totalSIC != null) {
                         quantityAndSIC = String.valueOf(approvedQuantity) + ' - Value US $' + String.valueOf(totalMarketValue);
                     } else if (approvedQuantity != null) {
@@ -354,7 +353,7 @@ public without sharing class PDS_DocGenController {
                     certBodyAA = String.format(System.label.PDS_AACertBody,cb);
                     
                     //Approval Memo
-                    List<String> params = new List<String>{productName, doneeName, lineItemCountry, totalSICString};
+                    List<String> params = new List<String>{productName, doneeName, lineItemCountry};
                     approvalMemoContent = String.format(System.label.PDS_AMemo_Content, params);
                 }
             }

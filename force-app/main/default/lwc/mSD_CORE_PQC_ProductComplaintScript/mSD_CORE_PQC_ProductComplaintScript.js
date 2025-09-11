@@ -1,7 +1,8 @@
 import { LightningElement, track, wire } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
- 
+import { IsConsoleNavigation, getFocusedTabInfo, closeTab } from 'lightning/platformWorkspaceApi';
+
 import getScriptQuestions from '@salesforce/apex/MSD_CORE_PQC_ProductComplaintController.getScriptQuestions';
 import getCaseNumber from '@salesforce/apex/MSD_CORE_PQC_ProductComplaintController.getCaseNumber';
 import submitScript from '@salesforce/apex/MSD_CORE_PQC_ProductComplaintController.submitScript';
@@ -16,14 +17,16 @@ import scriptResponsesLabel from '@salesforce/label/c.MSD_CORE_PQC_Script_Respon
 import productTypeLabel from '@salesforce/label/c.MSD_CORE_PQC_Script_Product_Type_Label';
 import scriptQuestionsSection from '@salesforce/label/c.MSD_CORE_PQC_Script_Questions_Section';
 import recommendedScriptLabel from '@salesforce/label/c.MSD_CORE_PQC_Recommended_Script_Label';
+
 import submitButtonLabel from '@salesforce/label/c.MSD_CORE_PQC_Submit_Button_Label';
-import submitNotificationLabel from '@salesforce/label/c.MSD_CORE_PQC_Script_Submission_Message';
+import submitSuccessLabel from '@salesforce/label/c.MSD_CORE_PQC_Script_Submission_Message';
+import submitErrorLabel from '@salesforce/label/c.MSD_CORE_PQC_Script_Submission_Err_Message';
+import pdfErrorLabel from '@salesforce/label/c.MSD_CORE_PQC_PDF_Generation_Err_Message';
 
 export default class MSD_CORE_PQC_ProductComplaintScript extends NavigationMixin(LightningElement) {
     // Core data properties
     @track surveyData;
     @track questions = [];
-    @track groupedQuestions = [];
     @track responses = {};
     @track surveyAnswersFormatted = [];
 
@@ -38,8 +41,11 @@ export default class MSD_CORE_PQC_ProductComplaintScript extends NavigationMixin
     @track isReadOnlyMode = false;
     @track isLoading = false;
     @track questionVisibility = {};
-    @track openHeadsUp = false;
-    @track overlayMessage = '';
+
+    @track scriptSubmission = false;
+    @track scriptSubmissionSuccessMsg = '';
+    @track scriptSubmissionErrorMsg = '';
+    @track pdfGenerationErrorMsg = '';
 
     // Internal maps for optimization
     @track surveyAnswers = {};
@@ -57,13 +63,45 @@ export default class MSD_CORE_PQC_ProductComplaintScript extends NavigationMixin
         scriptQuestionsSection,
         recommendedScriptLabel,
         submitButtonLabel,
-        submitNotificationLabel
+        submitSuccessLabel,
+        submitErrorLabel,
+        pdfErrorLabel
     };
 
+    /**
+    * Component initialization lifecycle hook
+    * Loads survey data from session storage when component is connected to DOM
+    */
     connectedCallback() {
         this.loadSurveyData();
     }
+    
+    @wire(IsConsoleNavigation) isConsoleNavigation;
 
+    /**
+     * Closes the current tab
+     */
+    async closeCurrentTab() {
+        if (this.isConsoleNavigation) {
+            try {
+                const tabInfo = await getFocusedTabInfo();
+                await closeTab(tabInfo.tabId);
+                console.log('Tab closed successfully');
+            } catch (error) {
+                console.error('Error closing tab:', error);
+            }
+        } else {
+            console.log('Not in console - cannot close tab');
+            window.close();
+        }
+    }
+
+
+
+    /**
+     * Loads and parses survey data from browser session storage
+     * Extracts survey properties and formats answers for display
+     */
     loadSurveyData() {
         const data = sessionStorage.getItem('surveyData');
         if (!data) {
@@ -73,25 +111,18 @@ export default class MSD_CORE_PQC_ProductComplaintScript extends NavigationMixin
 
         try {
             this.surveyData = JSON.parse(data);
-            console.log('Raw survey data from sessionStorage:', JSON.stringify(this.surveyData, null, 2));
-
             this.extractSurveyProperties();
-            console.log('Extracted survey properties:', {
-                scriptType: this.scriptType,
-                productType: this.productType,
-                caseId: this.caseId,
-                surveyAnswers: JSON.stringify(this.surveyAnswers, null, 2)
-            });
-
             this.formatSurveyAnswers();
             console.log('Formatted survey answers:', JSON.stringify(this.surveyAnswersFormatted, null, 2));
-            console.log('Survey data loaded successfully');
         } catch (error) {
             console.error('Error parsing survey data from sessionStorage:', error);
         }
     }
 
-
+    /**
+     * Extracts key properties from survey data object
+     * Maps survey data fields to component properties
+     */
     extractSurveyProperties() {
         const { selectedScript, selectedScriptId, selectedProduct, recordId, answers } = this.surveyData;
         this.scriptType = selectedScript;
@@ -101,16 +132,18 @@ export default class MSD_CORE_PQC_ProductComplaintScript extends NavigationMixin
         this.surveyAnswers = answers || {};
     }
 
-
+    /**
+     * Formats survey answers for display in the UI
+     * Converts raw survey data into structured format with proper styling classes
+     */
     formatSurveyAnswers() {
         if (!this.surveyAnswers || typeof this.surveyAnswers !== 'object') return;
 
         this.surveyAnswersFormatted = Object.entries(this.surveyAnswers).map(([key, data], index) => {
             const isObject = typeof data === 'object' && data !== null;
             const rawAnswer = isObject ? (data.response || data.answer || data.value || 'Not Applicable') : (data || 'Not Applicable');
-
             const formattedAnswer = rawAnswer ? rawAnswer.toString().charAt(0).toUpperCase() + rawAnswer.toString().slice(1).toLowerCase() : 'Not Applicable';
-            const answerClass  = this.getAnswerClass(formattedAnswer );
+            const answerClass = this.getAnswerClass(formattedAnswer);
 
             return {
                 key: `survey-${index}`,
@@ -122,34 +155,44 @@ export default class MSD_CORE_PQC_ProductComplaintScript extends NavigationMixin
             };
         });
     }
-        
+
+    /**
+     * Returns CSS class based on answer value for styling purposes
+     * @param {string} answer - The answer value to classify
+     * @returns {string} CSS class name for styling
+     */
     getAnswerClass(answer) {
-
         if (!answer) return 'Not Applicable';
-
         if (answer === 'Yes') return 'survey-answer survey-answer-yes';
         if (answer === 'No') return 'survey-answer survey-answer-no';
         return 'survey-answer';
     }
 
+    /**
+     * Formats camelCase or underscore keys into readable question text
+     * @param {string} key - The raw key to format
+     * @returns {string} Formatted question text
+     */
     formatQuestionKey(key) {
         return key
-            .replace(/([A-Z])/g, ' $1')  // Add space before capital letters
-            .replace(/_/g, ' ')  // Replace underscores with spaces
-            .replace(/^\w/, c => c.toUpperCase()) // Capitalize first letter
-            .trim();  // Remove extra spaces
+            .replace(/([A-Z])/g, ' $1')
+            .replace(/_/g, ' ')
+            .replace(/^\w/, c => c.toUpperCase())
+            .trim();
     }
 
+    /**
+     * Wire service to fetch script questions from Apex controller
+     * Processes and initializes questions with field types and dependencies
+     */
     @wire(getScriptQuestions, { scriptType: '$scriptType' })
     wiredQuestions({ data, error }) {
         console.log('Wire method called with scriptType:', this.scriptType);
 
         if (data) {
-            // Process questions and add field type indicators
             this.questions = data.map(q => {
                 const fieldType = q.MSD_CORE_PQC_Field_Type__c || '';
                 const isPicklist = fieldType.toLowerCase() === 'picklist';
-
                 const picklistValues = isPicklist && q.MSD_CORE_PQC_Picklist_Values__c
                     ? q.MSD_CORE_PQC_Picklist_Values__c.split('~').map(val => val.trim())
                     : [];
@@ -159,22 +202,27 @@ export default class MSD_CORE_PQC_ProductComplaintScript extends NavigationMixin
                     isTextarea: fieldType.includes('1500'),
                     isText: fieldType.includes('Text') && !fieldType.includes('1500'),
                     isPicklist: isPicklist,
-                    picklistOptions: picklistValues
+                    response: '',
+                    picklistOptions: picklistValues,
+                    isVisible: true
                 };
             });
 
             this.buildQuestionKeyMap();
             this.buildDependencyMap();
             this.initializeQuestionVisibility();
-            this.groupQuestionsByHeader();
             this.initializeResponses();
+            this.updateQuestionVisibilityInArray();
         } else if (error) {
             this.error = error;
             this.questions = [];
-            this.groupedQuestions = [];
         }
     }
 
+    /**
+     * Builds mapping between question IDs and their keys for quick lookup
+     * Used for efficient question identification during processing
+     */
     buildQuestionKeyMap() {
         this.questionKeyMap = {};
         this.questions.forEach(question => {
@@ -183,22 +231,29 @@ export default class MSD_CORE_PQC_ProductComplaintScript extends NavigationMixin
         console.log('Question Key Map:', JSON.stringify(this.questionKeyMap));
     }
 
+    /**
+     * Parses and builds dependency relationships between questions
+     * Creates mapping for conditional question visibility logic
+     */
+
     buildDependencyMap() {
         this.dependencyMap = {};
-
         this.questions.forEach(question => {
             const dependency = question.MSD_CORE_PQC_Dependency__c;
             const questionKey = question.MSD_CORE_PQC_Question_Key__c;
 
             if (this.isValidDependency(dependency)) {
-                console.log(`Processing dependency for ${questionKey}: ${dependency}`);
                 this.dependencyMap[questionKey] = this.parseDependency(dependency);
             }
         });
-
         console.log('Dependency Map:', JSON.stringify(this.dependencyMap, null, 2));
     }
 
+    /**
+    * Validates if a dependency string is properly formatted
+    * @param {string} dependency - Dependency string to validate
+    * @returns {boolean} True if dependency is valid
+    */
     isValidDependency(dependency) {
         return dependency &&
             dependency !== 'N/A' &&
@@ -206,46 +261,44 @@ export default class MSD_CORE_PQC_ProductComplaintScript extends NavigationMixin
             dependency.includes('=');
     }
 
+    /**
+     * Parses dependency string into structured object
+     * @param {string} dependencyString - Raw dependency string from database
+     * @returns {Object|null} Parsed dependency object or null if invalid
+     */
     parseDependency(dependencyString) {
         try {
-            // FIXED: Normalize the dependency string to handle extra spaces
             const normalizedDependency = dependencyString.replace(/\s+/g, ' ').trim();
-
             const parts = normalizedDependency.split('=');
             if (parts.length !== 2) {
                 console.error('Invalid dependency format:', dependencyString);
                 return null;
             }
-
             const parentKey = parts[0].trim();
             const valuesString = parts[1].trim();
-
             // Split by '||' 
             const values = valuesString.split('||').map(value => value.trim());
-
             console.log(`Parsed dependency - Parent: ${parentKey}, Values: [${values.join(', ')}]`);
-
 
             return {
                 parentKey: parentKey,
                 requiredValues: values
             };
-
         } catch (error) {
             console.error('Error parsing dependency:', dependencyString, error);
             return null;
         }
     }
 
+    /**
+     * Initializes visibility state for all questions based on dependencies
+     * Shows independent questions, hides dependent questions initially
+    */
     initializeQuestionVisibility() {
         this.questionVisibility = {};
-
         this.questions.forEach(question => {
             const questionKey = question.MSD_CORE_PQC_Question_Key__c;
             const dependency = question.MSD_CORE_PQC_Dependency__c;
-
-            // Show only questions that don't have dependencies or have dependency = 'N/A'
-            // Hide all questions with valid dependencies initially
             if (this.isValidDependency(dependency)) {
                 this.questionVisibility[questionKey] = false;
                 console.log(`Hiding dependent question: ${questionKey} (dependency: ${dependency})`);
@@ -254,80 +307,34 @@ export default class MSD_CORE_PQC_ProductComplaintScript extends NavigationMixin
                 console.log(`Showing independent question: ${questionKey}`);
             }
         });
-
         console.log('Initial Question Visibility:', JSON.stringify(this.questionVisibility));
     }
 
-    groupQuestionsByHeader() {
-        const grouped = {};
-
-        this.questions.forEach(q => {
-            const header = q.MSD_CORE_PQC_Section_Header__c;
-            if (!grouped[header]) {
-                grouped[header] = [];
-            }
-
-            const questionKey = q.MSD_CORE_PQC_Question_Key__c;
-            // FIXED: Now visibility is properly initialized before this method is called
-            const isVisible = this.questionVisibility[questionKey] === true;
-
-            grouped[header].push({
-                ...q,
-                isVisible: isVisible
-            });
-        });
-
-        this.groupedQuestions = Object.keys(grouped).map(header => ({
-            header,
-            questions: grouped[header]
-        }));
-
-        console.log('Grouped questions with visibility:', JSON.stringify(this.groupedQuestions, null, 2));
-    }
-
+    /**
+     * Initializes response array structure for data collection
+     * Creates structured array to store question responses
+     */
     initializeResponses() {
-        // const formattedResponses = {};
-
-        // this.groupedQuestions.forEach(group => {
-        //     const headerKey = group.header;
-        //     formattedResponses[headerKey] = [];
-
-        //     group.questions.forEach(question => {
-        //         formattedResponses[headerKey].push({
-        //             questionId: question.Id,
-        //             questionKey: question.MSD_CORE_PQC_Question_Key__c,
-        //             questionText: question.MSD_CORE_PQC_Question__c,
-        //             questionNumber: question.MSD_CORE_PQC_Question_Number__c,
-        //             helpText: question.MSD_CORE_PQC_Help_Text__c || '',
-        //             answer: ''
-        //         });
-        //     });
-        // });
-
-        // this.responses = formattedResponses;
-        // console.log('Initialized responses:', JSON.stringify(this.responses));
         this.responsesArray = [];
 
-        this.groupedQuestions.forEach(group => {
-            const header = group.header;
-
-            group.questions.forEach(question => {
-                this.responsesArray.push({
-                    header: header,
-                    questionId: question.Id,
-                    questionKey: question.MSD_CORE_PQC_Question_Key__c,
-                    questionText: question.MSD_CORE_PQC_Question__c,
-                    questionNumber: question.MSD_CORE_PQC_Question_Number__c,
-                    helpText: question.MSD_CORE_PQC_Help_Text__c || '',
-                    answer: ''
-                });
+        this.questions.forEach(question => {
+            this.responsesArray.push({
+                header: question.MSD_CORE_PQC_Section_Header__c,
+                questionId: question.Id,
+                questionKey: question.MSD_CORE_PQC_Question_Key__c,
+                questionText: question.MSD_CORE_PQC_Question__c,
+                questionNumber: question.MSD_CORE_PQC_Question_Number__c,
+                helpText: question.MSD_CORE_PQC_Help_Text__c || '',
+                answer: ''
             });
         });
-
         console.log('Initialized responses as array:', JSON.stringify(this.responsesArray));
-
     }
 
+    /**
+     * Wire service to fetch case number from Apex controller
+     * Updates case number property for display
+     */
     @wire(getCaseNumber, { caseId: '$caseId' })
     wiredCaseNumber({ data, error }) {
         if (data) {
@@ -340,6 +347,11 @@ export default class MSD_CORE_PQC_ProductComplaintScript extends NavigationMixin
         }
     }
 
+    /**
+     * Handles input events for character limit enforcement
+     * Prevents exceeding maximum character limit for text inputs
+     * @param {Event} event - Input event from form element
+     */
     handleInput(event) {
         const max = 1500;
         let value = event.target.value;
@@ -349,81 +361,51 @@ export default class MSD_CORE_PQC_ProductComplaintScript extends NavigationMixin
         }
 
         const questionId = event.target.dataset.questionId;
-        //const value = event.target.value;
-
         // Update the corresponding question value
-        this.groupedQuestions = this.groupedQuestions.map(group => {
-            return {
-                ...group,
-                questions: group.questions.map(q => {
-                    if (q.Id === questionId) {
-                        return { ...q, response: value };
-                    }
-                    return q;
-                })
-            };
+        this.questions = this.questions.map(q => {
+            if (q.Id === questionId) {
+                return { ...q, response: value };
+            }
+            return q;
         });
-
     }
 
-    // handleInputChange(event) {
-    //     const questionId = event.target.dataset.questionId;
-    //     const header = event.target.dataset.header || 'General';
-    //     const questionText = event.target.dataset.question;
-    //     const value = event.target.value;
-
-    //     const questionKey = this.questionKeyMap[questionId];
-
-    //     if (this.responses[header]) {
-    //         const questionIndex = this.responses[header].findIndex(q => q.questionId === questionId);
-    //         if (questionIndex !== -1) {
-    //             this.responses[header][questionIndex].answer = value;
-    //             console.log(`Updated response for "${questionText}" (${questionKey}) under "${header}" to: ${value}`);
-
-    //             // Evaluate dependencies after updating the response
-    //             this.evaluateDependencies(questionKey, value);
-    //         }
-    //     }
-
-    //     this.handleInput(event); // Reuse logic to store values
-    // }
+    /**
+     * Handles input change events and updates response data
+     * Triggers dependency evaluation for conditional question visibility
+     * @param {Event} event - Change event from form element
+     */
     handleInputChange(event) {
         const questionId = event.target.dataset.questionId;
         const value = event.target.value;
 
-        // Update the array response
         const questionIndex = this.responsesArray.findIndex(q => q.questionId === questionId);
         if (questionIndex !== -1) {
             const questionKey = this.responsesArray[questionIndex].questionKey;
             this.responsesArray[questionIndex].answer = value;
             console.log(`Updated response for question ${questionKey} to: ${value}`);
 
-            // Also update the groupedQuestions for UI display
-            this.updateGroupedQuestionResponse(questionId, value);
+            // Also update the questions array for UI display
+            this.questions = this.questions.map(q => {
+                if (q.Id === questionId) {
+                    return { ...q, response: value };
+                }
+                return q;
+            });
 
-            // Evaluate dependencies
             this.evaluateDependencies(questionKey, value);
         }
 
         this.handleInput(event);
     }
 
-    updateGroupedQuestionResponse(questionId, value) {
-        this.groupedQuestions = this.groupedQuestions.map(group => ({
-            ...group,
-            questions: group.questions.map(q => {
-                if (q.Id === questionId) {
-                    return { ...q, response: value };
-                }
-                return q;
-            })
-        }));
-    }
-
-
+    /**
+     * Evaluates question dependencies and updates visibility
+     * Shows/hides dependent questions based on parent question responses
+     * @param {string} changedQuestionKey - Key of question that changed
+     * @param {string} newValue - New value of the changed question
+     */
     evaluateDependencies(changedQuestionKey, newValue) {
-        console.log(`Evaluating dependencies for ${changedQuestionKey} = "${newValue}"`);
-
         let visibilityChanged = false;
 
         // Check all dependent questions
@@ -437,9 +419,12 @@ export default class MSD_CORE_PQC_ProductComplaintScript extends NavigationMixin
                     const cleanRequired = requiredValue.trim().toLowerCase();
                     const cleanSelected = newValue.trim().toLowerCase();
 
-                    const match = cleanSelected === cleanRequired || cleanSelected.includes(cleanRequired);
+                    console.log('391 Clean Required', cleanRequired);
+                    console.log('392 Clean Selected', cleanSelected);
 
-                    console.log(`  Checking: "${newValue}" contains "${requiredValue.trim()}"? ${match}`);
+                    // const match = cleanSelected === cleanRequired || cleanSelected.includes(cleanRequired);
+                    const match = cleanSelected === cleanRequired;
+                    console.log(`  395 Checking: "${newValue}" contains "${requiredValue.trim()}"? ${match}`);
                     return match;
                 });
 
@@ -470,38 +455,23 @@ export default class MSD_CORE_PQC_ProductComplaintScript extends NavigationMixin
 
         // Update the UI if visibility changed
         if (visibilityChanged) {
-            this.updateQuestionVisibility();
+            this.updateQuestionVisibilityInArray();
             console.log('✓ UI updated with new question visibility');
         }
     }
 
-    // clearQuestionAnswer(questionKey) {
-    //     // Clear from responses object
-    //     Object.keys(this.responses).forEach(headerKey => {
-    //         const questionIndex = this.responses[headerKey].findIndex(q => q.questionKey === questionKey);
-    //         if (questionIndex !== -1) {
-    //             this.responses[headerKey][questionIndex].answer = '';
-    //             console.log(`Cleared answer for hidden question: ${questionKey}`);
-
-    //             // Clear UI element
-    //             const questionId = this.responses[headerKey][questionIndex].questionId;
-    //             const questionElement = this.template.querySelector(`[data-question-id="${questionId}"]`);
-    //             if (questionElement) {
-    //                 questionElement.value = '';
-    //             }
-    //         }
-    //     });
-    // }
-
+    /**
+     * Clears answer for hidden questions
+     * Removes response data when question becomes invisible
+     * @param {string} questionKey - Key of question to clear
+     */
     clearQuestionAnswer(questionKey) {
         // Clear from array response
         const questionIndex = this.responsesArray.findIndex(q => q.questionKey === questionKey);
         if (questionIndex !== -1) {
             this.responsesArray[questionIndex].answer = '';
-            
-            // Also clear from groupedQuestions for UI
+
             const questionId = this.responsesArray[questionIndex].questionId;
-            this.updateGroupedQuestionResponse(questionId, '');
 
             // Clear UI element
             const questionElement = this.template.querySelector(`[data-question-id="${questionId}"]`);
@@ -511,82 +481,53 @@ export default class MSD_CORE_PQC_ProductComplaintScript extends NavigationMixin
         }
     }
 
-    updateQuestionVisibility() {
-        // Update the grouped questions with new visibility
-        this.groupedQuestions = this.groupedQuestions.map(group => ({
-            ...group,
-            questions: group.questions.map(question => ({
-                ...question,
-                isVisible: this.questionVisibility[question.MSD_CORE_PQC_Question_Key__c] === true
-            }))
+    /**
+     * Updates question visibility in the questions array
+     * Synchronizes visibility state with UI rendering
+     */
+    updateQuestionVisibilityInArray() {
+        // Update visibility in the questions array
+        this.questions = this.questions.map(question => ({
+            ...question,
+            isVisible: this.questionVisibility[question.MSD_CORE_PQC_Question_Key__c] === true
         }));
-
-        console.log('Updated question visibility');
-
-        // Force reactivity by creating new array reference
-        this.groupedQuestions = [...this.groupedQuestions];
     }
 
+    /**
+     * Handles review button click
+     * Switches to read-only mode and expands all accordion sections
+     */
     handleReviewClick() {
         this.isReadOnlyMode = true;
         this.activeSections = ['caseDetails', 'pqcscriptDetails', 'scriptDetails'];
     }
 
-    // handleBackClick() {
-    //     this.isReadOnlyMode = false;
-
-    //     // Now this will work, because `responses` is kept updated
-    //     this.groupedQuestions = this.groupedQuestions.map(group => {
-    //         const updatedQuestions = group.questions.map(question => {
-    //             const responseEntry = this.responses[group.header]?.find(
-    //                 r => r.questionId === question.Id
-    //             );
-
-    //             return {
-    //                 ...question,
-    //                 response: responseEntry?.answer || ''
-    //             };
-    //         });
-
-    //         return {
-    //             ...group,
-    //             questions: updatedQuestions
-    //         };
-    //     });
-
-    //     this.groupedQuestions = [...this.groupedQuestions];
-    // }
-
-    handleBackClick(event) {
+    /**
+     * Handles back button click from review mode
+     * Returns to edit mode and restores form values
+     */
+    handleBackClick() {
         this.isReadOnlyMode = false;
-        // Restore values from responses back to the question objects
-        this.groupedQuestions = this.groupedQuestions.map(group => {
-            const updatedQuestions = group.questions.map(question => {
-                // Find the stored response for this question
-                const responseEntry = this.responses[group.header]?.find(
-                    r => r.questionId === question.Id
-                );
-                return {
-                    ...question,
-                    response: responseEntry?.answer || '' // Restore the stored value
-                };
-            });
 
+        // Restore values from responses back to the question objects
+        this.questions = this.questions.map(question => {
+            const responseEntry = this.responsesArray.find(
+                r => r.questionId === question.Id
+            );
             return {
-                ...group,
-                questions: updatedQuestions
+                ...question,
+                response: responseEntry?.answer || ''
             };
         });
 
         // Force reactivity by creating new array reference
-        this.groupedQuestions = [...this.groupedQuestions];
-        // Optional: Force UI refresh after a brief delay to ensure DOM is updated
+        this.questions = [...this.questions];
+
         setTimeout(() => {
             this.template.querySelectorAll('input, textarea, select').forEach(element => {
                 const questionId = element.dataset.questionId;
                 if (questionId) {
-                    // Find the question and set its value
-                    const question = this.findQuestionById(questionId);
+                    const question = this.questions.find(q => q.Id === questionId);
                     if (question && question.response) {
                         element.value = question.response;
                     }
@@ -595,65 +536,62 @@ export default class MSD_CORE_PQC_ProductComplaintScript extends NavigationMixin
         }, 100);
     }
 
-    // Helper method to find question by ID
-    findQuestionById(questionId) {
-        for (let group of this.groupedQuestions) {
-            const question = group.questions.find(q => q.Id === questionId);
-            if (question) return question;
-        }
-        return null;
-    }
-
+    /**
+     * Handles form submission
+     * Collects all responses, submits to server, and monitors PDF generation status
+     */
     handleSubmit() {
-            this.isLoading = true;
-            this.overlayMessage = this.labels.submitNotificationLabel;
-            this.openHeadsUp = true;
+        this.isLoading = true;
+        this.scriptSubmissionSuccessMsg = this.labels.submitSuccessLabel;
+        this.scriptSubmissionErrorMsg = this.labels.submitErrorLabel;
+        this.pdfGenerationErrorMsg = this.labels.pdfErrorLabel;
 
-            // Sort by question number
-            const sortedResponses = [...this.responsesArray].sort((a, b) => a.questionNumber - b.questionNumber);
+        this.scriptSubmission = true;
 
-            console.log('Sorted responses for submission:', JSON.stringify(sortedResponses, null, 2));
+        // Sort by question number
+        const sortedResponses = [...this.responsesArray].sort((a, b) => a.questionNumber - b.questionNumber);
 
-            console.log('Check Survey Responses:', JSON.stringify(this.surveyAnswers));
+        console.log('Sorted responses for submission:', JSON.stringify(sortedResponses, null, 2));
 
-            // Format the data with extracted properties instead of nested JSON
-            const scriptData = {
-                caseId: this.caseId,
-                caseNumber: this.caseNumber,
-                productType: this.productType,
-                scriptType: this.scriptType,
-                scriptid: this.scriptid,
-                surveyAnswers: this.surveyAnswers,
-                scriptAnswers: sortedResponses
-            };
-           console.log('Formatted Data:', JSON.stringify(scriptData , null, 2));
+        console.log('Check Survey Responses:', JSON.stringify(this.surveyAnswers));
 
-           submitScript({ scriptData: JSON.stringify(scriptData) })
+        // Format the data with extracted properties instead of nested JSON
+        const scriptData = {
+            caseId: this.caseId,
+            caseNumber: this.caseNumber,
+            productType: this.productType,
+            scriptType: this.scriptType,
+            scriptid: this.scriptid,
+            surveyAnswers: this.surveyAnswers,
+            scriptAnswers: sortedResponses
+        };
+        console.log('Formatted Data:', JSON.stringify(scriptData, null, 2));
+
+        submitScript({ scriptData: JSON.stringify(scriptData) })
             .then((result) => {
                 console.log('Case Script ID:', result.caseScriptId);
                 console.log('Job ID:', result.jobId);
                 console.log('Initiated Job Status:', result.jobStatus);
 
-                if (result.caseScriptId) { 
+                if (result.caseScriptId) {
                     const url = `/apex/MSD_CORE_PQC_PDFScriptPage?` +
-                            `caseId=${this.caseId}` +
-                            `&caseNumber=${encodeURIComponent(this.caseNumber)}` +
-                            `&scriptid=${encodeURIComponent(this.scriptid)}` +
-                            `&scriptType=${encodeURIComponent(this.scriptType)}` +
-                            `&productType=${encodeURIComponent(this.productType)}` +
-                            `&caseScriptId=${encodeURIComponent(result.caseScriptId)}`; 
+                        `caseId=${this.caseId}` +
+                        `&caseNumber=${encodeURIComponent(this.caseNumber)}` +
+                        `&scriptid=${encodeURIComponent(this.scriptid)}` +
+                        `&scriptType=${encodeURIComponent(this.scriptType)}` +
+                        `&productType=${encodeURIComponent(this.productType)}` +
+                        `&caseScriptId=${encodeURIComponent(result.caseScriptId)}`;
                     console.log('PDF URL:', url);
                 }
-                        
+
                 // Check if there's a job and its status
                 if (result.jobId && result.jobStatus) {
                     const statusInterval = setInterval(() => {
                         checkJobStatus({ jobId: result.jobId })
                             .then((status) => {
                                 console.log('Polled Job Status:', status);
-
                                 if (status === 'Completed') {
-                                    clearInterval(statusInterval);   
+                                    clearInterval(statusInterval);
                                     this[NavigationMixin.Navigate]({
                                         type: 'standard__recordPage',
                                         attributes: {
@@ -662,30 +600,24 @@ export default class MSD_CORE_PQC_ProductComplaintScript extends NavigationMixin
                                             actionName: 'view'
                                         }
                                     });
-                                    this.isLoading = false;
-                                    this.openHeadsUp = false;
+                                    this.closeCurrentTab();
                                 } else if (status === 'Failed' || status === 'Aborted') {
                                     clearInterval(statusInterval);
-                                    this.isLoading = false;
-                                    this.openHeadsUp = false;
-                                    this.showToast('Error', 'PDF generation failed. Please try again.', 'error');
+                                    this.showToast('Error', this.labels.pdfErrorLabel, 'error');
                                 }
                             })
                             .catch(err => {
                                 console.error('Error checking job status:', err);
                                 clearInterval(statusInterval);
-                                this.isLoading = false;
-                                this.openHeadsUp = false;
-                                this.showToast('Error', 'Failed to check job status.', 'error');
                             });
                     }, 1000);
                 }
             })
             .catch(error => {
-                console.error('Error saving responses:', error);
+                console.error('Error saving script responses:', error);
                 this.isLoading = false;
-                this.openHeadsUp = false;
-                this.showToast('Error', 'Failed to save responses. Please try again.', 'error');
+                this.scriptSubmission = false;
+                this.showToast('Error', this.labels.submitErrorLabel, 'error');
             });
     }
 

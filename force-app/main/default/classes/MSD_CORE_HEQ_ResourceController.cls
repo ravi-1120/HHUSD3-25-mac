@@ -83,6 +83,29 @@ public class MSD_CORE_HEQ_ResourceController {
     @AuraEnabled
     public static String sendEmailNotification(
         List<map<String, String>> userInfoMapList, String orderNum, String resourceName, String resourceID, String username, String recordID, String userId, String externallink, String accountName, String videoLink) {
+        String publicUrlOfResource = '';
+        String btnname;
+
+        // A list to hold the names of customers without an email.
+        List<String> customersWithoutEmail = new List<String>();
+
+        // Step 1: Pre-validation to check for missing emails.
+        // This loop ensures we catch all recipients with missing emails before proceeding.
+        for (map<String, String> userInfoMap : userInfoMapList) {
+            String emailAddress = userInfoMap.get('email');
+            Boolean isSelf = Boolean.valueOf(userInfoMap.get('self'));
+        
+            // If a customer is not "self" and has no email, add their name to the error list.
+            if (!isSelf && String.isBlank(emailAddress)) {
+                customersWithoutEmail.add(userInfoMap.get('name'));
+            }
+        }
+
+        // Step 2: If any customers are missing an email, stop the process and return a specific error message.
+        if (!customersWithoutEmail.isEmpty()) {
+            return 'Please update the email address(es) in Veeva Online and resend the resource.';
+        }
+
             try {
                 if (userInfoMapList == null || userInfoMapList.size() == 0) {
                     return System.label.MSD_CORE_HEQ_No_Users_Selected;
@@ -116,8 +139,6 @@ public class MSD_CORE_HEQ_ResourceController {
                 // Prepare Email Message
                 List<Messaging.SingleEmailMessage> emails = new List<Messaging.SingleEmailMessage>();
                 List<MSD_CORE_HEQ_Order_History__c> orderRecords = new List<MSD_CORE_HEQ_Order_History__c>();
-                String publicUrlOfResource = '';
-                String btnname;
                 
                 System.debug('%%% orderNum ' + orderNum);
                 
@@ -207,7 +228,7 @@ public class MSD_CORE_HEQ_ResourceController {
                 for (MSD_CORE_HEQ_Order_History__c record : orderRecords) {
                     insertedIds.add(record.Id);
                 }
-                SendAEConfirmationEmail(insertedIds, userId);
+                SendAEConfirmationEmail(insertedIds, userId, publicUrlOfResource, btnname);
 
                 String jsonString = JSON.serialize(userInfoMapList);
                 MSD_CORE_HEQ_ResourceController.reportingLogger(jsonString, orderNum);
@@ -539,8 +560,8 @@ public class MSD_CORE_HEQ_ResourceController {
         }
         return s3URL;
     }
-    
-    public static void SendAEConfirmationEmail(List<Id> orderRecordIds, String userId) {
+
+    public static void SendAEConfirmationEmail(List<Id> orderRecordIds, String userId, String publicUrlOfResource, String btnname) {
         try {
             if (orderRecordIds == null || orderRecordIds.isEmpty()) {
                 System.debug('No order records found to process confirmation email.');
@@ -569,36 +590,34 @@ public class MSD_CORE_HEQ_ResourceController {
                 System.debug('AE Confirmation Email Template not found.');
                 return;
             }
+
+            // Fetch Org Wide Email Address
+            MSD_CORE_HEQ_Portal_Setting__mdt[] heqSettings = [
+                SELECT Id, MSD_CORE_HEQ_ORG_Wide_Address__c, MSD_CORE_Expiry_Days__c
+                FROM MSD_CORE_HEQ_Portal_Setting__mdt
+                WHERE DeveloperName = 'MSD_CORE_Health_EQ_Portal'
+            ];
+            if (heqSettings.isEmpty()) {
+                System.debug('heq settings not found');
+                return;
+            }
+            
+            String orgwideadd = heqSettings[0].MSD_CORE_HEQ_ORG_Wide_Address__c;
+            Integer expiryInDays = (Integer) heqSettings[0].MSD_CORE_Expiry_Days__c;
+            Id orgWideId;
+
+            OrgWideEmailAddress[] owea = [SELECT Id FROM OrgWideEmailAddress WHERE Address = :orgwideadd LIMIT 1];
+            if (!owea.isEmpty()) {
+                orgWideId = owea[0].Id;
+            }
             
             // Loop through the order records and send individual emails
             List<Messaging.SingleEmailMessage> emailMessages = new List<Messaging.SingleEmailMessage>();
             for (MSD_CORE_HEQ_Order_History__c orderRecord : orderRecords) {
-                String publicUrlOfResource = '';
-                String btnname;
                 String resourceID = orderRecord.MSD_CORE_HEQ_Resource_ID__c;
-                /*  if (String.isNotBlank(resourceID)) {
-publicUrlOfResource = MSD_CORE_HEQ_Utility.createContentDistributionLink(resourceID, 30);
-} */
-                
-                if (String.isNotBlank(resourceID)) {
-                    // Query for existing ContentDistribution URL based on resource ID
-                    List<ContentDistribution> existingContentDistributions = [
-                        SELECT Id, DistributionPublicUrl, ContentDownloadUrl 
-                        FROM ContentDistribution 
-                        WHERE ContentVersionId = :resourceID 
-                        LIMIT 1
-                    ];
-                    
-                    if (!existingContentDistributions.isEmpty()) {
-                        // Use the existing URL
-                        publicUrlOfResource = existingContentDistributions[0].ContentDownloadUrl;
-                    } else {
-                        // If no URL exists, create a new one
-                        publicUrlOfResource = MSD_CORE_HEQ_Utility.createContentDistributionLink(resourceID, 30);
-                    }
-                }
-                
-                btnname = 'DOWNLOAD';
+                // if (String.isNotBlank(resourceID)) {
+                //     publicUrlOfResource = MSD_CORE_HEQ_Utility.createContentDistributionLink(resourceID, expiryInDays);
+                // }
                 
                 String aeEmailBody = aeEmailTemplate.HtmlValue;
                 aeEmailBody = aeEmailBody.replace('{customerName}', orderRecord.MSD_CORE_HEQ_Customer_Name__c)
@@ -618,6 +637,7 @@ publicUrlOfResource = MSD_CORE_HEQ_Utility.createContentDistributionLink(resourc
                 confirmationEmail.setSubject(aeSubject);
                 confirmationEmail.setHtmlBody(aeEmailBody);
                 confirmationEmail.setSaveAsActivity(false);
+                confirmationEmail.setOrgWideEmailAddressId(orgWideId);
                 
                 emailMessages.add(confirmationEmail);
                 System.debug('Confirmation email queued to AE: ' + orderRecord.CreatedBy.Email);

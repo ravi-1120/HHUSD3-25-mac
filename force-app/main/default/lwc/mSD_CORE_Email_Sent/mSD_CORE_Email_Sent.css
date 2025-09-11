@@ -225,6 +225,38 @@
 .logo{
     display: block !important;
 }
+.emailexistsdiv {
+    margin-top: 16px;
+}
+
+.emailexistsdiv {
+    display: flex;
+    width: 100%;
+    height: auto;
+    padding: 16px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border-radius: 5px;
+    background: rgba(204, 229, 249, 0.30);
+}
+
+.emailexiststext {
+    flex: 1 0 0;
+    color: var(--Alerts-neutral-dark, #007DE1);
+    font-feature-settings: 'liga' off, 'clig' off;
+    font-family: Invention;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.close-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
 
 @media only screen and (min-width: 768px) and (max-width: 1170px) {
 
