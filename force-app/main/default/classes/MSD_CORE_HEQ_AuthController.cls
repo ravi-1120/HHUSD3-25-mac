@@ -61,7 +61,26 @@ public without sharing class MSD_CORE_HEQ_AuthController {
             /* Customize Email Body and Subject */
             String emailBody = emailTemplate.HtmlValue
                 .replace('{aeName}', aeUser.FirstName + ' ' + aeuser.LastName)
-                .replace('{registerBtn}', '<a href="' + System.Label.MSD_CORE_HEQ_RegisterLink + '?uid=' + EncodingUtil.urlEncode(userAccount.MSD_CORE_HEQ_Email__c, 'UTF-8') + '" style="display: inline-block; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; line-height: 20px; text-align: center; background-color: #00857C; padding: 8px 16px; border-radius: 5px; font-family: Arial, sans-serif; margin-bottom:15px;">REGISTER</a>')
+                // .replace('{registerBtn}', '<a href="' + System.Label.MSD_CORE_HEQ_RegisterLink + '?uid=' + EncodingUtil.urlEncode(userAccount.MSD_CORE_HEQ_Email__c, 'UTF-8') + '" style="display: inline-block; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; line-height: 20px; text-align: center; background-color: #00857C; padding: 8px 16px; border-radius: 5px; font-family: Arial, sans-serif; margin-bottom:15px;">REGISTER</a>')
+                .replace('{registerBtn}', 
+                    '<table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="margin-bottom:15px;">' +
+                    '<tr>' +
+                        '<td align="center" bgcolor="#00857C" style="border-radius: 5px;">' +
+                        '<table role="presentation" border="0" cellpadding="0" cellspacing="0">' +
+                            '<tr>' +
+                            '<td align="center" style="padding: 8px 16px;">' +
+                                '<a href="' + System.Label.MSD_CORE_HEQ_RegisterLink + '?uid=' 
+                                    + EncodingUtil.urlEncode(userAccount.MSD_CORE_HEQ_Email__c, 'UTF-8') 
+                                    + '" style="font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; line-height: 20px; text-decoration: none; color: #ffffff; display: block;">' 
+                                    + 'REGISTER' +
+                                '</a>' +
+                            '</td>' +
+                            '</tr>' +
+                        '</table>' +
+                        '</td>' +
+                    '</tr>' +
+                    '</table>'
+                )
                 .replace('{privacyLink}', '<a href="' + System.Label.MSD_CORE_HEQ_PrivacyLink + '"> Merck Privacy Statement. </a>');
 
             String formattedSubject = emailTemplate.Subject.replace('{aeName}', aeUser.FirstName + ' ' + aeuser.LastName);

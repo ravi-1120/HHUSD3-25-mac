@@ -4,6 +4,7 @@ import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 //Apex
 import getFilterOptions from '@salesforce/apex/MSD_CORE_HEQ_ContentVersionController.getFilterOptions';
 import searchContentVersions from '@salesforce/apex/MSD_CORE_HEQ_ContentVersionController.searchContentVersions';
+import getCollaborationGroups from '@salesforce/apex/MSD_CORE_HEQ_ContentVersionController.getCollaborationGroups';
 import getColumnConfig from '@salesforce/apex/MSD_CORE_HEQ_ContentVersionController.getColumnConfig';
 import getPrintFileColumnConfig from '@salesforce/apex/MSD_CORE_HEQ_ContentVersionController.getPrintFileColumnConfig';
 import getRecordsByResourceCode from '@salesforce/apex/MSD_CORE_HEQ_ContentVersionController.getRecordsByResourceCode';
@@ -44,6 +45,7 @@ export default class MSD_CORE_HEQ_FileSearcher extends LightningElement {
         { label: 'Both', value: 'Both' }
     ];
     @track contentVersions = [];
+    @track allcontentVersions = [];
     @track matchingRecords = [];
     @track hasSearched = false;
     @track useDefaultSearch = false;
@@ -57,10 +59,10 @@ export default class MSD_CORE_HEQ_FileSearcher extends LightningElement {
 
     @track pageSize = 10;
     @track pageNumber = 1;
-    @track contentVersions = [];
     @track isEndOfResults = false;
     @track hasSearched = false;
     @track pageSizeOptions;
+    @track showCollaborationGroups = false;
 
     columns;
     modalColumns;
@@ -141,6 +143,7 @@ export default class MSD_CORE_HEQ_FileSearcher extends LightningElement {
     updateColumns() {
         getColumnConfig()
             .then(result => {
+                console.log('result of column>>>',result);
                 this.columns = result
                     .filter(col => {
                         // Exclude 'linkButton' column when isPrintFileReady is true
@@ -169,7 +172,7 @@ export default class MSD_CORE_HEQ_FileSearcher extends LightningElement {
                                     label: { fieldName: 'linkedFileText' },
                                     target: '_blank'
                                 };
-                            }
+                            } 
                         }
                         
                         if(col.Data_Type__c === 'date') {
@@ -370,6 +373,55 @@ export default class MSD_CORE_HEQ_FileSearcher extends LightningElement {
         console.log('Manual Upload Filter updated:', JSON.stringify(this.filters));
     }
 
+    // Used for get all the collaboration Groups for the resources
+    handelGetCollaborationGroups(event) {
+        const { name, type, value, checked } = event.target;
+        console.log({checked});
+        if (type === 'checkbox') {
+            this.showCollaborationGroups = checked;
+        }
+        console.log('this.showCollaborationGroups>>'+JSON.stringify(this.showCollaborationGroups))
+        console.log('this.:showCollaborationGroups>>'+JSON.stringify(this.contentVersions.length))
+
+        if(this.showCollaborationGroups && this.contentVersions.length != 0){
+            this.isLoading = true;
+            let versiondocIds = [];
+            this.contentVersions.forEach(item => {
+                versiondocIds.push(item.ContentDocumentId);
+            });
+            console.log({versiondocIds});
+
+            getCollaborationGroups({docIds: versiondocIds})
+                .then(result => {
+                    console.log('Result of GetCollaborationGroups:::>>',result);
+                    if(result) {
+                        let updatedData = this.contentVersions.map(item => {
+                            return { ...item, GroupNames: result[item.ContentDocumentId] || '' };
+                        });
+
+                        this.contentVersions = [];  
+                        this.contentVersions = updatedData;
+
+                        console.log('this.contentVersions>>'+JSON.stringify(this.contentVersions));
+                        this.isLoading = false;
+                    }
+                })
+                .catch(error =>{
+                    console.log('Error of GetCollaborationGroups:::>>',error);
+                    this.isLoading = false;
+                });
+        } else {
+            this.isLoading = true;
+            let updatedData = this.contentVersions.map(item => {
+                return { ...item, GroupNames: '' };
+            });
+
+            this.contentVersions = [];  
+            this.contentVersions = updatedData;
+            this.isLoading = false;
+        }
+    }
+
     resetFilters() {
         this.filters = {
             contentType: '',
@@ -422,7 +474,7 @@ export default class MSD_CORE_HEQ_FileSearcher extends LightningElement {
 
     handleSearch() {
         this.isLoading = true;
-
+        this.showCollaborationGroups = false;
         console.log('Filters Sent >>>', JSON.stringify(this.filters));
 
         this.updateColumns();
@@ -430,21 +482,20 @@ export default class MSD_CORE_HEQ_FileSearcher extends LightningElement {
         searchContentVersions({
             filters: this.filters,
             defaultSearch: this.useDefaultSearch,
-            pageSize: this.pageSize,
-            pageNumber: this.pageNumber
+            // pageSize: this.pageSize,
+            // pageNumber: this.pageNumber
         })
             .then(result => {
                 console.log('result>>>>',result);
                 console.log('Search Result >>>', JSON.stringify(result));
 
-                this.contentVersions = result.map(row => {
+                this.allcontentVersions = result.map(row => {
                     const version = row.version;
                     return {
                         ...version,
                         titleText: version.Title,
                         titleLink: `/lightning/r/ContentDocument/${version.ContentDocumentId}/view`,
                         OwnerName: row.ownerName || '',
-                        GroupNames: row.groupNames || '',
                         Channel: row.channel,
                         isActive: row.isActive,
                         linkedFileText: row.printVersionFileName,
@@ -455,13 +506,16 @@ export default class MSD_CORE_HEQ_FileSearcher extends LightningElement {
                     };
                 });
                 
-                this.contentVersions.forEach(row => {
+                this.allcontentVersions.forEach(row => {
                     if(row.MSD_CORE_Expiration_Date__c) {
                         row.MSD_CORE_Expiration_Date__c = this.formateDateToString(row.MSD_CORE_Expiration_Date__c);
                     }
                 })
-                this.isEndOfResults = this.contentVersions.length < this.pageSize;
+
+                this.pageNumber = 1;
+                this.updatePaginatedContent();
                 this.hasSearched = true;
+
                 console.log('Result >>> ' + JSON.stringify(this.contentVersions));
                 console.log('Result Count>>> ' + this.contentVersions.length);
             })
@@ -480,22 +534,32 @@ export default class MSD_CORE_HEQ_FileSearcher extends LightningElement {
 
         this.sortedBy = fieldName;
         this.sortDirection = sortDirection;
-        console.log('Sorting by:', fieldName);
+        console.log('Sorting by:', fieldName, 'Direction:', sortDirection);
 
-        this.contentVersions = [...this.contentVersions].sort((a, b) => {
+        this.allcontentVersions.sort((a, b) => {
             let valA = a[sortField] || '';
             let valB = b[sortField] || '';
+
+            if (sortField === 'MSD_CORE_Expiration_Date__c') {
+                valA = valA ? new Date(valA) : new Date(0);
+                valB = valB ? new Date(valB) : new Date(0);
+            }
 
             if (typeof valA === 'string' && typeof valB === 'string') {
                 return sortDirection === 'asc'
                     ? valA.localeCompare(valB)
                     : valB.localeCompare(valA);
             }
+
             return sortDirection === 'asc'
-                ? valA > valB ? 1 : -1
-                : valA < valB ? 1 : -1;
+                ? valA > valB ? 1 : (valA < valB ? -1 : 0)
+                : valA < valB ? 1 : (valA > valB ? -1 : 0);
         });
+
+        this.updatePaginatedContent();
     }
+
+
 
     handleExport() {
         if (!this.contentVersions || this.contentVersions.length === 0) {
@@ -555,23 +619,33 @@ export default class MSD_CORE_HEQ_FileSearcher extends LightningElement {
         downloadLink.click();
         document.body.removeChild(downloadLink);
     }
+    
+    updatePaginatedContent() {
+        this.showCollaborationGroups = false;
+        const startIndex = (this.pageNumber - 1) * this.pageSize;
+        const endIndex = startIndex + this.pageSize;
+        this.contentVersions = this.allcontentVersions.slice(startIndex, endIndex);
+        this.isEndOfResults = endIndex >= this.allcontentVersions.length;
+    }
 
     handlePageSizeChange(event) {
         this.pageSize = parseInt(event.target.value, 10);
         this.pageNumber = 1;
-        this.handleSearch();
+        this.updatePaginatedContent();
     }
 
     handlePreviousPage() {
         if (this.pageNumber > 1) {
             this.pageNumber--;
-            this.handleSearch();
+            this.updatePaginatedContent();
         }
     }
 
     handleNextPage() {
-        this.pageNumber++;
-        this.handleSearch();
+        if (!this.isEndOfResults) {
+            this.pageNumber++;
+            this.updatePaginatedContent();
+        }
     }
 
     formatDateMMDDYYYY(dateStr, isExpiry) {

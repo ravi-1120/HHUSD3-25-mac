@@ -1007,7 +1007,7 @@ public class MSD_CORE_HEQ_OrderStatusHandler {
                         .replace('{privacyLink}', '<a href="' + System.Label.MSD_CORE_HEQ_PrivacyLink + '">Merck Privacy Statement</a>')
                         .replace('{AcceptBtn}', 
                                  (String.isNotBlank(System.Label.MSD_CORE_HEQ_Customer_Button) 
-                                  ? '<a href="' + System.Label.MSD_CORE_HEQ_Customer_Button + '" style="display: inline-block; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; line-height: 20px; text-align: center; background-color: #00857C; padding: 8px 16px; border-radius: 5px; font-family: Arial, sans-serif;">' + btnname + '</a>' 
+                                  ? '<a href="' + System.Label.MSD_CORE_HEQ_Customer_Button + '" style="display: inline-block; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700 !important; line-height: 20px; text-align: center; background-color: #00857C; padding: 8px 16px !important; border-radius: 5px; font-family: Arial !important;">' + btnname + '</a>' 
                                   : ''));
                     
                     System.debug('Email Body for customer ' + customerId + ': ' + emailBody);
@@ -1157,13 +1157,34 @@ public class MSD_CORE_HEQ_OrderStatusHandler {
                             .replace('{aeEmail}', aeEmail)
                             .replace('{orderNum}', orderNumbers)
                             .replace('{privacyLink}', '<a href="' + System.Label.MSD_CORE_HEQ_PrivacyLink + '">Merck Privacy Statement</a>')
+                            // .replace('{AcceptBtn}', 
+                            //          ('<a href="' + System.Label.MSD_CORE_HEQ_Site_URL + '/unregistered-terms-and-conditions?Id=' 
+                            //           + EncodingUtil.urlEncode(MSD_CORE_HEQ_UnregisteredCustomerHandler.getEncryptedAccountId(String.valueOf(customerId)), 'UTF-8')
+                            //            + '&orderId=' + EncodingUtil.urlEncode(String.valueOf(orderIds), 'UTF-8') 
+                            //           + '" style="display: inline-block; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700 !important; line-height: 20px; text-align: center; background-color: #00857C; padding: 8px 16px !important; border-radius: 5px; font-family: Arial !important;">' 
+                            //           + 'Review Attestation' + '</a>'));
                             .replace('{AcceptBtn}', 
-                                     ('<a href="' + System.Label.MSD_CORE_HEQ_Site_URL + '/unregistered-terms-and-conditions?Id=' 
-                                      + EncodingUtil.urlEncode(MSD_CORE_HEQ_UnregisteredCustomerHandler.getEncryptedAccountId(String.valueOf(customerId)), 'UTF-8')
-                                       + '&orderId=' + EncodingUtil.urlEncode(String.valueOf(orderIds), 'UTF-8') 
-                                      + '" style="display: inline-block; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; line-height: 20px; text-align: center; background-color: #00857C; padding: 8px 16px; border-radius: 5px; font-family: Arial, sans-serif;">' 
-                                      + 'Review Attestation' + '</a>'));
-                        System.debug('emailBody===>>' +emailBody);
+                                    '<table role="presentation" border="0" cellpadding="0" cellspacing="0" align="left">' +
+                                    '<tr>' +
+                                        '<td align="left" bgcolor="#00857C" style="border-radius: 5px;">' +
+                                        '<table role="presentation" border="0" cellpadding="0" cellspacing="0">' +
+                                            '<tr>' +
+                                            '<td align="left" style="padding: 8px 16px; border-radius: 5px;">' +
+                                                '<a href="' + System.Label.MSD_CORE_HEQ_Site_URL + '/unregistered-terms-and-conditions?Id=' 
+                                                    + EncodingUtil.urlEncode(MSD_CORE_HEQ_UnregisteredCustomerHandler.getEncryptedAccountId(String.valueOf(customerId)), 'UTF-8')
+                                                    + '&orderId=' + EncodingUtil.urlEncode(String.valueOf(orderIds), 'UTF-8') 
+                                                    + '" style="font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; line-height: 20px; text-decoration: none; color: #ffffff; display: block;">' 
+                                                    + 'Review Attestation' +
+                                                '</a>' +
+                                            '</td>' +
+                                            '</tr>' +
+                                        '</table>' +
+                                        '</td>' +
+                                    '</tr>' +
+                                    '</table>'
+                                );
+                                
+                            System.debug('emailBody===>>' +emailBody);
                         
                         // Customize the email subject
                         String emailSubject = aeTemplate.Subject.replace('{aeName}', aeName);

@@ -57,6 +57,12 @@
                         checked={isManualUploaded} onchange={handleManualUploadChange}>
                     </lightning-input>
                 </div>
+                
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-m-bottom_small">
+                    <lightning-input type="checkbox" label="Show Collaboration Groups" name="showCollaborationGroups"
+                        checked={showCollaborationGroups} onchange={handelGetCollaborationGroups} value={showCollaborationGroups}>
+                    </lightning-input>
+                </div>
 
                 <div class="slds-col slds-size_1-of-1 slds-clearfix">
                     <div class="slds-float_right">

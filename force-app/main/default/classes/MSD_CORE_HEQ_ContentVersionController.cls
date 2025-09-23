@@ -996,7 +996,8 @@ public without sharing class MSD_CORE_HEQ_ContentVersionController {
                 query += ' AND CreatedBy.Username != \'' +integrationusername+ '\' ';
             }
 
-            query += ' ORDER BY LastModifiedDate DESC LIMIT :pageSize OFFSET :offset';
+            // query += ' ORDER BY LastModifiedDate DESC LIMIT :pageSize OFFSET :offset';
+            query += ' ORDER BY LastModifiedDate DESC';
 
             System.debug('query ::>>'+query);
 
@@ -1007,40 +1008,40 @@ public without sharing class MSD_CORE_HEQ_ContentVersionController {
 
             Boolean enableCollabGroupSearch = String.valueOf(Label.MSD_CORE_HEQ_Enable_CollabGroup_Search).toLowerCase() == 'true';
 
-            Map<Id, String> docIdToGroupNames = new Map<Id, String>();
-            if (enableCollabGroupSearch) {
-                Set<Id> docIds = new Set<Id>();
-                for (ContentVersion cv : contentVersions) {
-                    docIds.add(cv.ContentDocumentId);
-                }
+            // Map<Id, String> docIdToGroupNames = new Map<Id, String>();
+            // if (enableCollabGroupSearch) {
+            //     Set<Id> docIds = new Set<Id>();
+            //     for (ContentVersion cv : contentVersions) {
+            //         docIds.add(cv.ContentDocumentId);
+            //     }
 
-                List<ContentDocumentLink> links = [
-                    SELECT ContentDocumentId, LinkedEntityId
-                    FROM ContentDocumentLink
-                    WHERE ContentDocumentId IN :docIds
-                ];
+            //     List<ContentDocumentLink> links = [
+            //         SELECT ContentDocumentId, LinkedEntityId
+            //         FROM ContentDocumentLink
+            //         WHERE ContentDocumentId IN :docIds
+            //     ];
 
-                Set<Id> groupIds = new Set<Id>();
-                for (ContentDocumentLink link : links) {
-                    groupIds.add(link.LinkedEntityId);
-                }
+            //     Set<Id> groupIds = new Set<Id>();
+            //     for (ContentDocumentLink link : links) {
+            //         groupIds.add(link.LinkedEntityId);
+            //     }
 
-                Map<Id, String> groupIdToName = new Map<Id, String>();
-                for (CollaborationGroup g : [SELECT Id, Name FROM CollaborationGroup WHERE Id IN :groupIds]) {
-                    groupIdToName.put(g.Id, g.Name);
-                }
+            //     Map<Id, String> groupIdToName = new Map<Id, String>();
+            //     for (CollaborationGroup g : [SELECT Id, Name FROM CollaborationGroup WHERE Id IN :groupIds]) {
+            //         groupIdToName.put(g.Id, g.Name);
+            //     }
 
-                for (ContentDocumentLink link : links) {
-                    String groupName = groupIdToName.get(link.LinkedEntityId);
-                    if (String.isNotBlank(groupName)) {
-                        if (!docIdToGroupNames.containsKey(link.ContentDocumentId)) {
-                            docIdToGroupNames.put(link.ContentDocumentId, groupName);
-                        } else {
-                            docIdToGroupNames.put(link.ContentDocumentId, docIdToGroupNames.get(link.ContentDocumentId) + ', ' + groupName);
-                        }
-                    }
-                }
-            }
+            //     for (ContentDocumentLink link : links) {
+            //         String groupName = groupIdToName.get(link.LinkedEntityId);
+            //         if (String.isNotBlank(groupName)) {
+            //             if (!docIdToGroupNames.containsKey(link.ContentDocumentId)) {
+            //                 docIdToGroupNames.put(link.ContentDocumentId, groupName);
+            //             } else {
+            //                 docIdToGroupNames.put(link.ContentDocumentId, docIdToGroupNames.get(link.ContentDocumentId) + ', ' + groupName);
+            //             }
+            //         }
+            //     }
+            // }
 
             Set<Id> versionIds = new Set<Id>();
             Set<Id> documentIds = new Set<Id>();
@@ -1076,7 +1077,7 @@ public without sharing class MSD_CORE_HEQ_ContentVersionController {
                 // cv.MSD_CORE_Expiration_Date__c = (cv.MSD_CORE_Expiration_Date__c != null) ? cv.MSD_CORE_Expiration_Date__c.addDays(1) : null;
                 wrap.version = cv;
                 wrap.ownerName = cv.Owner != null ? cv.Owner.Name : '';
-                wrap.groupNames = enableCollabGroupSearch ? (docIdToGroupNames.get(cv.ContentDocumentId) != null ? docIdToGroupNames.get(cv.ContentDocumentId) : '') : '';
+                // wrap.groupNames = enableCollabGroupSearch ? (docIdToGroupNames.get(cv.ContentDocumentId) != null ? docIdToGroupNames.get(cv.ContentDocumentId) : '') : '';
                 wrap.channel = cv.MSD_CORE_HEQ_is_Print_File__c ? 'Print' : 'Digital';
                 wrap.isActive = cv.MSD_CORE_Is_Active__c ? 'Active' : 'Inactive';
                 
@@ -1101,6 +1102,43 @@ public without sharing class MSD_CORE_HEQ_ContentVersionController {
 
         } catch (Exception e) {
             throw new AuraHandledException('Error while searching content: ' + e.getMessage());
+        }
+    }
+
+    @AuraEnabled
+    public static Map<Id, String> getCollaborationGroups(List<Id> docIds) {
+        try {
+            Map<Id, String> docIdToGroupNames = new Map<Id, String>();
+            List<ContentDocumentLink> links = [
+                SELECT ContentDocumentId, LinkedEntityId
+                FROM ContentDocumentLink
+                WHERE ContentDocumentId IN :docIds
+            ];
+
+            Set<Id> groupIds = new Set<Id>();
+            for (ContentDocumentLink link : links) {
+                groupIds.add(link.LinkedEntityId);
+            }
+
+            Map<Id, String> groupIdToName = new Map<Id, String>();
+            for (CollaborationGroup g : [SELECT Id, Name FROM CollaborationGroup WHERE Id IN :groupIds]) {
+                groupIdToName.put(g.Id, g.Name);
+            }
+
+            for (ContentDocumentLink link : links) {
+                String groupName = groupIdToName.get(link.LinkedEntityId);
+                if (String.isNotBlank(groupName)) {
+                    if (!docIdToGroupNames.containsKey(link.ContentDocumentId)) {
+                        docIdToGroupNames.put(link.ContentDocumentId, groupName);
+                    } else {
+                        docIdToGroupNames.put(link.ContentDocumentId, docIdToGroupNames.get(link.ContentDocumentId) + ', ' + groupName);
+                    }
+                }
+            }
+            return docIdToGroupNames;
+        } catch(Exception e) {
+            System.debug('Error in Exception>> '+e.getMessage() + '---' +e.getLineNumber());
+            return null;
         }
     }
 

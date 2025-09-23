@@ -103,11 +103,29 @@ global class MSD_CORE_HEQ_UserPrefTnCEmailBatch implements Database.Batchable<SO
                                         //   (String.isNotBlank(System.Label.MSD_CORE_HEQ_Customer_Button) 
                                         //    ? '<a href="' + System.Label.MSD_CORE_HEQ_Customer_Button + '" style="display: inline-block; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; line-height: 20px; text-align: center; background-color: #00857C; padding: 8px 16px; border-radius: 5px; font-family: Arial, sans-serif;">' + btnname + '</a>' 
                                         //    : ''))
-                                        ('<a href="' + System.Label.MSD_CORE_HEQ_Site_URL + '/unregistered-terms-and-conditions?Id=' 
-                                        + EncodingUtil.urlEncode(MSD_CORE_HEQ_UnregisteredCustomerHandler.getEncryptedAccountId(String.valueOf(userPref.MSD_CORE_Account__c)), 'UTF-8')
-                                        + '&orderId=' + EncodingUtil.urlEncode(String.valueOf(orderdetail.Id), 'UTF-8') 
-                                        + '" style="display: inline-block; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; line-height: 20px; text-align: center; background-color: #00857C; padding: 8px 16px; border-radius: 5px; font-family: Arial, sans-serif;">' 
-                                        + 'Review Attestation' + '</a>'))
+                                        // ('<a href="' + System.Label.MSD_CORE_HEQ_Site_URL + '/unregistered-terms-and-conditions?Id=' 
+                                        // + EncodingUtil.urlEncode(MSD_CORE_HEQ_UnregisteredCustomerHandler.getEncryptedAccountId(String.valueOf(userPref.MSD_CORE_Account__c)), 'UTF-8')
+                                        // + '&orderId=' + EncodingUtil.urlEncode(String.valueOf(orderdetail.Id), 'UTF-8') 
+                                        // + '" style="display: inline-block; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; line-height: 20px; text-align: center; background-color: #00857C; padding: 8px 16px; border-radius: 5px; font-family: Arial, sans-serif;">' 
+                                        // + 'Review Attestation' + '</a>'))
+                                        '<table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center">' +
+                                        '<tr>' +
+                                            '<td align="center" bgcolor="#00857C" style="border-radius: 5px;">' +
+                                            '<table role="presentation" border="0" cellpadding="0" cellspacing="0">' +
+                                                '<tr>' +
+                                                '<td align="center" style="padding: 8px 16px;">' +
+                                                    '<a href="' + System.Label.MSD_CORE_HEQ_Site_URL + '/unregistered-terms-and-conditions?Id=' 
+                                                        + EncodingUtil.urlEncode(MSD_CORE_HEQ_UnregisteredCustomerHandler.getEncryptedAccountId(String.valueOf(userPref.MSD_CORE_Account__c)), 'UTF-8')
+                                                        + '&orderId=' + EncodingUtil.urlEncode(String.valueOf(orderdetail.Id), 'UTF-8') 
+                                                        + '" style="font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; line-height: 20px; text-decoration: none; color: #ffffff; display: block;">' 
+                                                        + 'Review Attestation' +
+                                                    '</a>' +
+                                                '</td>' +
+                                                '</tr>' +
+                                            '</table>' +
+                                            '</td>' +
+                                        '</tr>' +
+                                        '</table>')
                 .replace('{aeName}', aeName)
                 .replace('{orderNum}', orderNumber)
                 .replace('{aeEmail}', aeEmail)
